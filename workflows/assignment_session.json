@@ -1,0 +1,41 @@
+{
+  "intent": "ASSIGNMENT_WORKFLOW",
+  "description": "Prepare for assignment work",
+  "steps": [
+    {
+      "id": 1,
+      "action": "open_folder",
+      "params": { "path_config_key": "assignment_folder" },
+      "critical": false,
+      "description": "Open assignment folder"
+    },
+    {
+      "id": 2,
+      "action": "open_application",
+      "params": { "app": "winword" },
+      "critical": false,
+      "description": "Open Microsoft Word"
+    },
+    {
+      "id": 3,
+      "action": "open_browser_url",
+      "params": { "url": "https://scholar.google.com" },
+      "critical": false,
+      "description": "Open research references"
+    },
+    {
+      "id": 4,
+      "action": "show_checklist",
+      "params": { "checklist_config_key": "assignment_checklist" },
+      "critical": false,
+      "description": "Display assignment checklist"
+    },
+    {
+      "id": 5,
+      "action": "log_session",
+      "params": { "workflow_type": "ASSIGNMENT_WORKFLOW" },
+      "critical": true,
+      "description": "Log session start to database"
+    }
+  ]
+}

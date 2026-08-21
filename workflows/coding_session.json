@@ -1,0 +1,41 @@
+{
+  "intent": "CODING_WORKFLOW",
+  "description": "Start a complete coding session",
+  "steps": [
+    {
+      "id": 1,
+      "action": "open_application",
+      "params": { "app": "vscode", "args": ["."] },
+      "critical": true,
+      "description": "Open VS Code in project directory"
+    },
+    {
+      "id": 2,
+      "action": "open_terminal",
+      "params": {},
+      "critical": false,
+      "description": "Open system terminal"
+    },
+    {
+      "id": 3,
+      "action": "open_browser_url",
+      "params": { "url": "https://docs.python.org" },
+      "critical": false,
+      "description": "Open documentation"
+    },
+    {
+      "id": 4,
+      "action": "start_timer",
+      "params": { "duration_seconds": 3600, "label": "Coding Session" },
+      "critical": false,
+      "description": "Start 60-min focus timer"
+    },
+    {
+      "id": 5,
+      "action": "log_session",
+      "params": { "workflow_type": "CODING_WORKFLOW" },
+      "critical": true,
+      "description": "Log session start to database"
+    }
+  ]
+}

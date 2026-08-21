@@ -1,0 +1,18 @@
+{
+  "vscode_path": "code",
+  "notion_path": "notion",
+  "winword_path": "winword",
+  "project_folder": "C:/Users/Immortal/Desktop/Projects",
+  "assignment_folder": "C:/Users/Immortal/Desktop/Assignments",
+  "downloads_folder": "C:/Users/Immortal/Downloads",
+  "lms_url": "https://classroom.google.com",
+  "docs_url": "https://docs.python.org/3/",
+  "assignment_checklist": [
+    "Read assignment requirements carefully",
+    "Gather all references and resources",
+    "Create a document outline",
+    "Write the first draft",
+    "Proofread and format",
+    "Submit before deadline"
+  ]
+}

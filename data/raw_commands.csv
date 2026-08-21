@@ -1,0 +1,201 @@
+text,label
+start study session,STUDY_WORKFLOW
+begin learning mode,STUDY_WORKFLOW
+i want to study now,STUDY_WORKFLOW
+let me study,STUDY_WORKFLOW
+open my study environment,STUDY_WORKFLOW
+time to study,STUDY_WORKFLOW
+start my study routine,STUDY_WORKFLOW
+begin study mode,STUDY_WORKFLOW
+study time,STUDY_WORKFLOW
+lets start studying,STUDY_WORKFLOW
+open study tools,STUDY_WORKFLOW
+prepare for study,STUDY_WORKFLOW
+set up study session,STUDY_WORKFLOW
+launch study environment,STUDY_WORKFLOW
+get ready to study,STUDY_WORKFLOW
+initiate study session,STUDY_WORKFLOW
+activate study mode,STUDY_WORKFLOW
+open learning tools,STUDY_WORKFLOW
+i need to study,STUDY_WORKFLOW
+start revision session,STUDY_WORKFLOW
+start coding session,CODING_WORKFLOW
+open development environment,CODING_WORKFLOW
+lets write some code,CODING_WORKFLOW
+begin programming,CODING_WORKFLOW
+start programming session,CODING_WORKFLOW
+open my coding setup,CODING_WORKFLOW
+launch vscode,CODING_WORKFLOW
+time to code,CODING_WORKFLOW
+begin coding mode,CODING_WORKFLOW
+start development session,CODING_WORKFLOW
+lets start coding,CODING_WORKFLOW
+set up coding environment,CODING_WORKFLOW
+open code editor,CODING_WORKFLOW
+prepare coding session,CODING_WORKFLOW
+activate coding mode,CODING_WORKFLOW
+launch development tools,CODING_WORKFLOW
+i want to code,CODING_WORKFLOW
+begin development,CODING_WORKFLOW
+start my coding routine,CODING_WORKFLOW
+open programming tools,CODING_WORKFLOW
+prepare assignment,ASSIGNMENT_WORKFLOW
+work on my assignment,ASSIGNMENT_WORKFLOW
+open assignment tools,ASSIGNMENT_WORKFLOW
+start assignment work,ASSIGNMENT_WORKFLOW
+begin assignment session,ASSIGNMENT_WORKFLOW
+time for assignment,ASSIGNMENT_WORKFLOW
+lets do the assignment,ASSIGNMENT_WORKFLOW
+open homework tools,ASSIGNMENT_WORKFLOW
+start homework session,ASSIGNMENT_WORKFLOW
+work on homework,ASSIGNMENT_WORKFLOW
+prepare for assignment,ASSIGNMENT_WORKFLOW
+set up assignment work,ASSIGNMENT_WORKFLOW
+begin working on assignment,ASSIGNMENT_WORKFLOW
+launch assignment tools,ASSIGNMENT_WORKFLOW
+start essay writing,ASSIGNMENT_WORKFLOW
+open assignment folder,ASSIGNMENT_WORKFLOW
+i need to do my assignment,ASSIGNMENT_WORKFLOW
+begin homework,ASSIGNMENT_WORKFLOW
+start report writing,ASSIGNMENT_WORKFLOW
+open my assignment,ASSIGNMENT_WORKFLOW
+take a break,BREAK_WORKFLOW
+rest for a while,BREAK_WORKFLOW
+pause session,BREAK_WORKFLOW
+i need a break,BREAK_WORKFLOW
+lets take a break,BREAK_WORKFLOW
+break time,BREAK_WORKFLOW
+time for a break,BREAK_WORKFLOW
+pause for a moment,BREAK_WORKFLOW
+rest now,BREAK_WORKFLOW
+short break please,BREAK_WORKFLOW
+lets rest,BREAK_WORKFLOW
+stop and rest,BREAK_WORKFLOW
+need to relax,BREAK_WORKFLOW
+chill for a bit,BREAK_WORKFLOW
+take five minutes,BREAK_WORKFLOW
+pause everything,BREAK_WORKFLOW
+give me a break,BREAK_WORKFLOW
+relax time,BREAK_WORKFLOW
+step away for a moment,BREAK_WORKFLOW
+pause my session,BREAK_WORKFLOW
+end session,END_SESSION
+stop working,END_SESSION
+close everything,END_SESSION
+finish session,END_SESSION
+shut down workspace,END_SESSION
+im done for today,END_SESSION
+end my session,END_SESSION
+stop the session,END_SESSION
+close all tools,END_SESSION
+wrap up session,END_SESSION
+quit working,END_SESSION
+done for now,END_SESSION
+finish working,END_SESSION
+end work session,END_SESSION
+close workspace,END_SESSION
+shut everything down,END_SESSION
+thats enough for today,END_SESSION
+stop all workflows,END_SESSION
+terminate session,END_SESSION
+log off session,END_SESSION
+open youtube,OPEN_YOUTUBE
+go to youtube,OPEN_YOUTUBE
+launch youtube,OPEN_YOUTUBE
+play youtube,OPEN_YOUTUBE
+i want to watch youtube,OPEN_YOUTUBE
+open youtube in browser,OPEN_YOUTUBE
+lets watch something,OPEN_YOUTUBE
+browse youtube,OPEN_YOUTUBE
+start youtube,OPEN_YOUTUBE
+go to youtube website,OPEN_YOUTUBE
+watch some videos,OPEN_YOUTUBE
+open video site,OPEN_YOUTUBE
+youtube please,OPEN_YOUTUBE
+take me to youtube,OPEN_YOUTUBE
+navigate to youtube,OPEN_YOUTUBE
+show me youtube,OPEN_YOUTUBE
+head to youtube,OPEN_YOUTUBE
+fire up youtube,OPEN_YOUTUBE
+load youtube,OPEN_YOUTUBE
+access youtube,OPEN_YOUTUBE
+open chatgpt,OPEN_CHATGPT
+go to chatgpt,OPEN_CHATGPT
+launch chatgpt,OPEN_CHATGPT
+open ai assistant,OPEN_CHATGPT
+start chatgpt,OPEN_CHATGPT
+i need chatgpt,OPEN_CHATGPT
+open gpt,OPEN_CHATGPT
+launch ai chat,OPEN_CHATGPT
+go to ai assistant,OPEN_CHATGPT
+open chat assistant,OPEN_CHATGPT
+take me to chatgpt,OPEN_CHATGPT
+navigate to chatgpt,OPEN_CHATGPT
+fire up chatgpt,OPEN_CHATGPT
+access chatgpt,OPEN_CHATGPT
+load chatgpt,OPEN_CHATGPT
+open openai chat,OPEN_CHATGPT
+start ai chat,OPEN_CHATGPT
+chat with ai,OPEN_CHATGPT
+open gpt assistant,OPEN_CHATGPT
+use chatgpt,OPEN_CHATGPT
+search google for python tutorials,SEARCH_GOOGLE
+open google,SEARCH_GOOGLE
+search the web,SEARCH_GOOGLE
+google something,SEARCH_GOOGLE
+look up on google,SEARCH_GOOGLE
+search online,SEARCH_GOOGLE
+open google search,SEARCH_GOOGLE
+launch google,SEARCH_GOOGLE
+go to google,SEARCH_GOOGLE
+i need to search something,SEARCH_GOOGLE
+find on google,SEARCH_GOOGLE
+web search,SEARCH_GOOGLE
+google search,SEARCH_GOOGLE
+browse google,SEARCH_GOOGLE
+navigate to google,SEARCH_GOOGLE
+look something up,SEARCH_GOOGLE
+search for information,SEARCH_GOOGLE
+open search engine,SEARCH_GOOGLE
+take me to google,SEARCH_GOOGLE
+access google,SEARCH_GOOGLE
+create a folder,CREATE_FOLDER
+make a new folder,CREATE_FOLDER
+create new folder on desktop,CREATE_FOLDER
+make folder,CREATE_FOLDER
+new folder please,CREATE_FOLDER
+create directory,CREATE_FOLDER
+make a directory,CREATE_FOLDER
+set up a new folder,CREATE_FOLDER
+create project folder,CREATE_FOLDER
+new folder on desktop,CREATE_FOLDER
+make new directory,CREATE_FOLDER
+create a new directory,CREATE_FOLDER
+generate a folder,CREATE_FOLDER
+set up folder,CREATE_FOLDER
+build new folder,CREATE_FOLDER
+folder creation,CREATE_FOLDER
+make me a folder,CREATE_FOLDER
+create folder for me,CREATE_FOLDER
+new project folder,CREATE_FOLDER
+organize into folder,CREATE_FOLDER
+take a screenshot,TAKE_SCREENSHOT
+capture my screen,TAKE_SCREENSHOT
+screenshot please,TAKE_SCREENSHOT
+take screen capture,TAKE_SCREENSHOT
+grab screenshot,TAKE_SCREENSHOT
+save my screen,TAKE_SCREENSHOT
+capture screen now,TAKE_SCREENSHOT
+screenshot the screen,TAKE_SCREENSHOT
+snap a screenshot,TAKE_SCREENSHOT
+take a screen shot,TAKE_SCREENSHOT
+capture display,TAKE_SCREENSHOT
+screen capture please,TAKE_SCREENSHOT
+save screenshot,TAKE_SCREENSHOT
+grab my screen,TAKE_SCREENSHOT
+capture the screen,TAKE_SCREENSHOT
+print screen,TAKE_SCREENSHOT
+snap the screen,TAKE_SCREENSHOT
+screengrab,TAKE_SCREENSHOT
+screenshot now,TAKE_SCREENSHOT
+take screenshot please,TAKE_SCREENSHOT

@@ -1,0 +1,41 @@
+{
+  "intent": "STUDY_WORKFLOW",
+  "description": "Start a complete study session",
+  "steps": [
+    {
+      "id": 1,
+      "action": "open_browser_url",
+      "params": { "url": "https://classroom.google.com" },
+      "critical": false,
+      "description": "Open Learning Management System"
+    },
+    {
+      "id": 2,
+      "action": "open_application",
+      "params": { "app": "notion" },
+      "critical": false,
+      "description": "Open Notes Application"
+    },
+    {
+      "id": 3,
+      "action": "start_timer",
+      "params": { "duration_seconds": 1500, "label": "Study Session" },
+      "critical": false,
+      "description": "Start 25-min Pomodoro Timer"
+    },
+    {
+      "id": 4,
+      "action": "load_tasks",
+      "params": {},
+      "critical": false,
+      "description": "Load Today's Task List"
+    },
+    {
+      "id": 5,
+      "action": "log_session",
+      "params": { "workflow_type": "STUDY_WORKFLOW" },
+      "critical": true,
+      "description": "Log session start to database"
+    }
+  ]
+}

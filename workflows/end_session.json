@@ -1,0 +1,13 @@
+{
+  "intent": "END_SESSION",
+  "description": "End the current working session",
+  "steps": [
+    {
+      "id": 1,
+      "action": "log_session",
+      "params": { "workflow_type": "END_SESSION" },
+      "critical": true,
+      "description": "Log session end to database"
+    }
+  ]
+}
