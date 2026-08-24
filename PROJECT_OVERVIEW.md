@@ -13,7 +13,7 @@ The core processing pipeline is:
 ### A. Automatic Speech Recognition (ASR)
 * **Status:** Completed (`core/asr.py`)
 * **Algorithm/Library:** Uses `faster-whisper`.
-* **Details:** Captures voice from the microphone offline and transcribes it into text. It uses the `base` model running on `int8` for fast CPU inference.
+* **Details:** Captures voice from the microphone offline and transcribes it into text. It uses the `large-v3` model running on `int8` for high accuracy on CPU.
 
 ### B. NLP & Semantic Processing
 * **Status:** Completed (`core/nlp.py`)

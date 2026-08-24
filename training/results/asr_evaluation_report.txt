@@ -1,0 +1,19 @@
+IAWOS -- Whisper ASR Evaluation Report
+==================================================
+
+Model Size: large-v3
+Dataset: Synthetic audio (gTTS) based on 20 commands
+
+OVERALL METRICS:
+  Word Error Rate (WER): 3.12%
+  Word Accuracy (1-WER): 96.88%
+  Match Error Rate (MER): 3.12%
+  Word Info Lost (WIL): 4.66%
+
+DETAILED ERRORS (WER > 0):
+--------------------------------------------------
+File: sample_004.mp3
+  Truth: go to ai assistant
+  Pred:  go to iassistant
+  WER:   50.00%
+
