@@ -64,7 +64,7 @@ def main():
     print("[3/5] Loading ASR module...")
     try:
         from core.asr import ASRModule
-        asr = ASRModule(model_size="base", device="cpu", compute_type="int8")
+        asr = ASRModule(model_size="large-v3", device="cpu", compute_type="int8")
         # #region agent log
         import json as _json, time as _time
         open(r"c:\Users\Immortal\Desktop\Test Project\IAWOS\debug-b7e7f8.log", "a", encoding="utf-8").write(_json.dumps({"sessionId": "b7e7f8", "runId": "pre-fix", "hypothesisId": "A", "location": "main.py:asr_init", "message": "ASR constructed in main", "data": {"asr_is_none": asr is None, "available": bool(asr and asr.is_available)}, "timestamp": int(_time.time() * 1000)}) + "\n")
