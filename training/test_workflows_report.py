@@ -84,7 +84,10 @@ def main():
         config = json.load(f)
 
     nlp = NLPProcessor()
-    clf = IntentClassifier(model_dir=os.path.join(PROJECT_ROOT, "models"))
+    clf = IntentClassifier(
+        model_dir=os.path.join(PROJECT_ROOT, "models"),
+        bert_confidence_threshold=float(config.get("bert_confidence_threshold", 0.55)),
+    )
 
     study_results = []
     wf_results = []
@@ -149,6 +152,10 @@ def main():
             stack.enter_context(patch("core.automation.pyautogui.screenshot"))
             stack.enter_context(patch("core.automation.psutil.process_iter", return_value=[_FakeProc()]))
             stack.enter_context(patch("core.web_automation.webbrowser.open"))
+            stack.enter_context(patch.object(engine, "_request_window_close", return_value=0))
+            stack.enter_context(patch.object(engine, "_open_recycle_bin", return_value=(True, "Opened the Recycle Bin.")))
+            stack.enter_context(patch.object(engine, "_empty_recycle_bin", return_value=(True, "Emptied the Recycle Bin.")))
+            stack.enter_context(patch.object(engine, "_skip_media", return_value=(True, "Skipped.")))
             stack.enter_context(patch.object(WebAutomation, "_fetch_with_playwright", return_value=fake_html))
             stack.enter_context(patch.object(engine, "_start_timer", return_value=(True, "Started timer.")))
             stack.enter_context(patch.object(engine, "_load_tasks", return_value=(True, "Loaded tasks.")))
@@ -163,6 +170,7 @@ def main():
             print("\n=== PART 1: STUDY SESSION VARIATIONS ===")
             for cmd in STUDY_VARIATIONS:
                 t0 = time.perf_counter()
+                orch = WorkflowOrchestrator(engine, tts=None)   # each variation starts from idle
                 norm, emb = nlp.process(cmd)
                 intent, conf, method = clf.predict(norm, emb, return_method=True)
                 ok, steps = orch.dispatch(intent, conf, cmd, extract_entities(norm, cmd))
@@ -181,6 +189,7 @@ def main():
                 study_results.append(rec)
                 print(f"  [{'PASS' if rec['success'] else 'FAIL'}] '{cmd}' -> {intent} ({rec['steps_completed']}, {ms:.1f} ms)")
 
+            orch = WorkflowOrchestrator(engine, tts=None)
             print("\n=== PART 4: 30 CORE WORKFLOW COMMANDS ===")
             for category, expected, cmd in WORKFLOW_COMMANDS:
                 t0 = time.perf_counter()
@@ -190,13 +199,14 @@ def main():
                 ok, steps = orch.dispatch(pred, conf, cmd, entities)
                 ms = (time.perf_counter() - t0) * 1000.0
                 intent_ok = (pred == expected)
-                overall_ok = bool(ok)
+                overall_ok = bool(ok and intent_ok)   # a successful but wrong action is a failure
                 wf_results.append({
                     "category": category,
                     "command": cmd,
                     "expected_intent": expected,
                     "predicted_intent": pred,
                     "intent_match": intent_ok,
+                    "executed_ok": bool(ok),
                     "confidence": round(float(conf), 3),
                     "method": method,
                     "status": "PASS" if overall_ok else "FAIL",

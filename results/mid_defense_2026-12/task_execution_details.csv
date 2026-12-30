@@ -1,0 +1,206 @@
+category,command,expected_intent,predicted_intent,confidence,method,intent_correct,executed_ok,overall_success,error_type,response
+WEB,open link https://nodejs.org,OPEN_URL,OPEN_URL,0.9,Keyword (disambiguated),True,True,True,,Opened https://nodejs.org.
+UNKNOWN,nothing really just checking,UNKNOWN,UNKNOWN,0.0,none,True,True,True,,Correctly rejected unsupported command.
+WEB,go to http://127.0.0.1:5000,OPEN_URL,OPEN_URL,0.872,Semantic,True,True,True,,Opened http://127.0.0.1:5000.
+DESKTOP,open explorer to downloads,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.968,Semantic,True,True,True,,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Downloads.
+WEB,search youtube for car restoration,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.9,Keyword (disambiguated),True,True,True,,Searching YouTube for 'car restoration'.
+STUDENT,launch my python editor vs code,OPEN_VSCODE,OPEN_VSCODE,0.86,Semantic,True,True,True,,Opened vscode.
+DESKTOP,launch spotify,OPEN_APP,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'launch spotify'. Please try rephrasing your command.
+DESKTOP,capture the screen,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.973,Semantic,True,True,True,,Screenshot saved to C:\Users\Immortal\Desktop\screenshot_20261229_083944.png.
+WEB,search google for tailwind css,SEARCH_GOOGLE,SEARCH_GOOGLE,0.9,Keyword (disambiguated),True,True,True,,Searching Google for 'tailwind css'.
+DESKTOP,build a new txt file,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.972,Semantic,True,False,False,Task execution failure,Failed to create text file: [Errno 13] Permission denied: 'C:\\Users\\Immortal\\Desktop\\note_20261229_083945.txt'
+WEB,look up indie games on youtube,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.604,Semantic,True,True,True,,Searching YouTube for 'indie games'.
+DESKTOP,mute speakers,ADJUST_VOLUME,ADJUST_VOLUME,0.894,Semantic,True,True,True,,Adjusted volume.
+WEB,open email inbox,OPEN_GMAIL,OPEN_GMAIL,0.9,Keyword (disambiguated),True,True,True,,Opened https://mail.google.com.
+STUDENT,find youtube lecture about computer networks,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.673,Semantic,True,True,True,,Searching YouTube for 'youtube lecture about computer networks'.
+WEB,give me summarized search results for jwt auth,SEARCH_AND_SUMMARIZE,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'give me summarized search results for jwt auth'. Please try rephrasing your command.
+WEB,load webpage https://coursera.org,OPEN_URL,OPEN_URL,0.926,RF,True,True,True,,Opened https://coursera.org.
+STUDENT,show me the calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.937,Semantic,True,True,True,,Opened calculator.
+WEB,find videos on youtube about chess openings,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.688,Semantic,True,True,True,,Searching YouTube for 'chess openings'.
+DESKTOP,open path C:/Users/Immortal/Downloads,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.85,Semantic,True,True,True,,Opened C:\Users\Immortal\Downloads.
+DESKTOP,create directory called reports,CREATE_FOLDER,CREATE_FOLDER,0.9,Keyword (disambiguated),True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\reports'
+STUDENT,open my lecture document,READ_DOCUMENT,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open my lecture document'. Please try rephrasing your command.
+STUDENT,make notes on database normalization,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.564,Semantic,True,True,True,,Study note saved to C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study\Notes\database_normalization.md.
+DESKTOP,open videos folder,OPEN_FILE_EXPLORER,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open videos folder'. Please try rephrasing your command.
+MACRO,put me in focus study mode,STUDY_WORKFLOW,STUDY_WORKFLOW,0.9,Keyword (disambiguated),True,True,True,,Completed Start a complete study session (4/4 steps).
+WEB,launch youtube site,OPEN_YOUTUBE,OPEN_YOUTUBE,0.9,Keyword (disambiguated),True,True,True,,Opened https://youtube.com.
+DESKTOP,create text file notes.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.9,Keyword (disambiguated),True,False,False,Task execution failure,Failed to create text file: [Errno 13] Permission denied: 'C:\\Users\\Immortal\\Desktop\\notes.txt'
+DESKTOP,end application powerpoint,CLOSE_APP,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'end application powerpoint'. Please try rephrasing your command.
+DESKTOP,create a directory named thesis,CREATE_FOLDER,CREATE_FOLDER,0.867,Semantic,True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\thesis'
+DESKTOP,open my computer,OPEN_FILE_EXPLORER,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open my computer'. Please try rephrasing your command.
+STUDENT,open calculator for calculations,OPEN_CALCULATOR,OPEN_CALCULATOR,0.504,BERT+Keyword,True,True,True,,Opened calculator.
+DESKTOP,open edge browser,OPEN_APP,OPEN_APP,0.728,Semantic,True,True,True,,Opened edge.
+UNKNOWN,maybe do something later,UNKNOWN,UNKNOWN,0.0,none,True,True,True,,Correctly rejected unsupported command.
+DESKTOP,open downloads folder,OPEN_FILE_EXPLORER,OPEN_DOWNLOADS,0.95,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Downloads.
+STUDENT,open youtube tutorials for operating systems,STUDENT_EDU_YOUTUBE,OPEN_YOUTUBE,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Opened https://youtube.com.
+DESKTOP,start system settings,OPEN_APP,OPEN_APP,0.563,Semantic,True,True,True,,Opened settings.
+DESKTOP,press tab,GUI_AUTOMATION,GUI_AUTOMATION,0.984,Semantic,True,True,True,,Pressed tab.
+DESKTOP,open paint program,OPEN_APP,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open paint program'. Please try rephrasing your command.
+MACRO,initiate revision session,STUDY_WORKFLOW,STUDY_WORKFLOW,0.66,Semantic,True,True,True,,Completed Start a complete study session (4/4 steps).
+DESKTOP,switch window,GUI_AUTOMATION,GUI_AUTOMATION,0.9,Keyword (disambiguated),True,True,True,,Pressed shortcut alt + tab.
+MACRO,start coding session,CODING_WORKFLOW,CODING_WORKFLOW,0.95,Keyword (disambiguated),True,True,True,,Completed Start a complete coding session (4/4 steps).
+STUDENT,read out the date and time,GET_DATE_TIME,GET_DATE_TIME,0.9,Keyword (disambiguated),True,True,True,,"It is Tuesday, December 29, 2026 at 08:39 AM."
+WEB,search and give summary of docker containers,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.838,Semantic,True,False,False,Task execution failure,Please specify a topic to search and summarize.
+WEB,start chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.975,Semantic,True,True,True,,Opened https://chatgpt.com.
+DESKTOP,close installed app paint,CLOSE_APP,CLOSE_APP,0.827,Semantic,True,False,False,Task execution failure,'paint' does not appear to be running.
+WEB,look up and give me a summary of transformers,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.618,Semantic,True,True,True,,Summary for 'transformers' (via Playwright): 1. Test Result: Sample search snippet returned for automated test.
+DESKTOP,force close word,CLOSE_APP,CLOSE_APP,0.827,Semantic,True,False,False,Task execution failure,'word' does not appear to be running.
+STUDENT,open notepad for quick notes,OPEN_NOTEPAD,OPEN_NOTEPAD,0.561,BERT+Keyword,True,True,True,,Opened notepad.
+MACRO,begin homework,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.847,Semantic,True,True,True,,Completed Prepare for assignment work (4/4 steps).
+WEB,visit gmail.com,OPEN_GMAIL,OPEN_GMAIL,0.847,Semantic,True,True,True,,Opened https://mail.google.com.
+STUDENT,what month and year is it,GET_DATE_TIME,GET_DATE_TIME,0.55,RF,True,True,True,,"It is Tuesday, December 29, 2026 at 08:39 AM."
+STUDENT,browse my study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.952,Semantic,True,True,True,,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study.
+STUDENT,create a 45 minute focus reminder,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.946,Semantic,True,True,True,,Started timer.
+WEB,access google,SEARCH_GOOGLE,OPEN_GOOGLE,0.868,Semantic,False,True,False,Incorrect command interpretation,Opened https://google.com.
+DESKTOP,open folder path ~/Desktop,OPEN_FILE_OR_DIR,OPEN_FILE_EXPLORER,0.675,Semantic,False,True,False,Incorrect command interpretation,Opened folder: C:\Users\Immortal\Desktop.
+WEB,take me to chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.924,Semantic,True,True,True,,Opened https://chatgpt.com.
+MACRO,thats enough for today,END_SESSION,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'thats enough for today'. Please try rephrasing your command.
+WEB,navigate to google,SEARCH_GOOGLE,OPEN_GOOGLE,0.814,Semantic,False,True,False,Incorrect command interpretation,Opened https://google.com.
+STUDENT,find and open my study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.9,Keyword (disambiguated),True,True,True,,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study.
+MACRO,end my coding session,END_SESSION,CODING_WORKFLOW,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Completed Start a complete coding session (4/4 steps).
+STUDENT,open classic notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.568,BERT+Keyword,True,True,True,,Opened notepad.
+MACRO,please begin coding workflow,CODING_WORKFLOW,CODING_WORKFLOW,0.95,Keyword (disambiguated),True,True,True,,Completed Start a complete coding session (4/4 steps).
+WEB,visit edx website,OPEN_WEBSITE,OPEN_WEBSITE,0.63,RF,True,True,True,,Opened https://www.edx.org.
+MACRO,prepare research and writing tools,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.721,Semantic,True,True,True,,Completed Prepare for assignment work (4/4 steps).
+DESKTOP,mute the sound,ADJUST_VOLUME,ADJUST_VOLUME,0.945,Semantic,True,True,True,,Adjusted volume.
+DESKTOP,screenshot the screen,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.986,Semantic,True,True,True,,Screenshot saved to C:\Users\Immortal\Desktop\screenshot_20261229_083952.png.
+WEB,start gmail,OPEN_GMAIL,OPEN_GMAIL,0.919,Semantic,True,True,True,,Opened https://mail.google.com.
+MACRO,time to study,STUDY_WORKFLOW,STUDY_WORKFLOW,0.779,Semantic,True,True,True,,Completed Start a complete study session (4/4 steps).
+DESKTOP,create a folder,CREATE_FOLDER,CREATE_FOLDER,0.9,Keyword (disambiguated),True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\New_Folder_20261229_083953'
+STUDENT,write a new study note about neural networks,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.647,Semantic,True,True,True,,Study note saved to C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study\Notes\neural_networks.md.
+MACRO,start preparing my submission,ASSIGNMENT_WORKFLOW,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'start preparing my submission'. Please try rephrasing your command.
+WEB,search on google for git rebase,SEARCH_GOOGLE,SEARCH_GOOGLE,0.768,RF,True,True,True,,Searching Google for 'git rebase'.
+WEB,search google for python tutorials,SEARCH_GOOGLE,SEARCH_GOOGLE,0.9,Keyword (disambiguated),True,True,True,,Searching Google for 'python tutorials'.
+DESKTOP,trigger lock screen,LOCK_COMPUTER,LOCK_COMPUTER,0.514,BERT+Keyword,True,True,True,,Computer locked.
+MACRO,lets take a break,BREAK_WORKFLOW,BREAK_WORKFLOW,0.9,Keyword (disambiguated),True,True,True,,Completed Take a short break from work (2/2 steps).
+STUDENT,display the current clock time,GET_DATE_TIME,GET_DATE_TIME,0.841,Semantic,True,True,True,,"It is Tuesday, December 29, 2026 at 08:39 AM."
+WEB,search for information,SEARCH_GOOGLE,SEARCH_GOOGLE,0.642,Semantic,True,True,True,,Opened https://google.com.
+STUDENT,announce date and time,GET_DATE_TIME,GET_DATE_TIME,0.9,Keyword (disambiguated),True,True,True,,"It is Tuesday, December 29, 2026 at 08:39 AM."
+DESKTOP,make a directory,CREATE_FOLDER,CREATE_FOLDER,0.978,Semantic,True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\New_Folder_20261229_083954'
+STUDENT,search google for concept of recursion,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Searching Google for 'concept of recursion'.
+DESKTOP,create txt document output.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.976,Semantic,True,False,False,Task execution failure,Failed to create text file: [Errno 13] Permission denied: 'C:\\Users\\Immortal\\Desktop\\output.txt'
+MACRO,end my session,END_SESSION,END_SESSION,0.946,Semantic,True,True,True,,Closed active workflow sessions.
+WEB,look up on google,SEARCH_GOOGLE,SEARCH_GOOGLE,0.649,Semantic,True,True,True,,Searching Google for 'on google'.
+STUDENT,i need vs code open,OPEN_VSCODE,OPEN_VSCODE,0.917,Semantic,True,True,True,,Opened vscode.
+WEB,load google homepage,OPEN_GOOGLE,OPEN_GOOGLE,0.9,Keyword (disambiguated),True,True,True,,Opened https://google.com.
+MACRO,open word and scholar for assignment,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.856,Semantic,True,True,True,,Completed Prepare for assignment work (4/4 steps).
+DESKTOP,make a screen capture,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.9,Keyword (disambiguated),True,True,True,,Screenshot saved to C:\Users\Immortal\Desktop\screenshot_20261229_083955.png.
+DESKTOP,terminate process notepad.exe,CLOSE_APP,CLOSE_APP,0.933,Semantic,True,True,True,,Closed 1 process(es) for notepad.
+STUDENT,schedule a study reminder for 40 minutes,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.951,Semantic,True,True,True,,Started timer.
+DESKTOP,i am stepping away lock pc,LOCK_COMPUTER,LOCK_COMPUTER,0.459,BERT,True,True,True,,Computer locked.
+DESKTOP,bring up file explorer,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.952,Semantic,True,True,True,,Opened File Explorer.
+WEB,find a video on youtube about space exploration,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.764,Semantic,True,True,True,,Searching YouTube for 'space exploration'.
+MACRO,ready to work on assignment checklist,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.921,Semantic,True,True,True,,Completed Prepare for assignment work (4/4 steps).
+WEB,do an internet search for healthy recipes,WEB_SEARCH_INFO,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'do an internet search for healthy recipes'. Please try rephrasing your command.
+WEB,go to gmail,OPEN_GMAIL,OPEN_GMAIL,0.921,Semantic,True,True,True,,Opened https://mail.google.com.
+WEB,go to openai chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.958,Semantic,True,True,True,,Opened https://chatgpt.com.
+MACRO,start a five minute break timer,BREAK_WORKFLOW,BREAK_WORKFLOW,0.716,Semantic,True,True,True,,Completed Take a short break from work (2/2 steps).
+DESKTOP,set volume to 50 percent,ADJUST_VOLUME,ADJUST_VOLUME,0.909,Semantic,True,True,True,,Adjusted volume.
+MACRO,finish working,END_SESSION,END_SESSION,0.936,Semantic,True,True,True,,Closed active workflow sessions.
+UNKNOWN,send an email to bob about lunch,UNKNOWN,UNKNOWN,0.0,none,True,True,True,,Correctly rejected unsupported command.
+MACRO,enable coding workspace,CODING_WORKFLOW,CODING_WORKFLOW,0.847,Semantic,True,True,True,,Completed Start a complete coding session (4/4 steps).
+MACRO,stop and rest,BREAK_WORKFLOW,BREAK_WORKFLOW,0.901,Semantic,True,True,True,,Completed Take a short break from work (2/2 steps).
+MACRO,need a pause from studying,BREAK_WORKFLOW,STUDY_WORKFLOW,0.5,Keyword fallback,False,True,False,Incorrect command interpretation,Completed Start a complete study session (4/4 steps).
+DESKTOP,create file called meeting.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.919,Semantic,True,False,False,Task execution failure,Failed to create text file: [Errno 13] Permission denied: 'C:\\Users\\Immortal\\Desktop\\meeting.txt'
+STUDENT,open lecture notes folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.805,Semantic,True,True,True,,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study.
+MACRO,pause for a moment,BREAK_WORKFLOW,BREAK_WORKFLOW,0.933,Semantic,True,True,True,,Completed Take a short break from work (2/2 steps).
+WEB,do a web search for tallest mountain,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.58,Semantic,True,True,True,,Searching Google for 'tallest mountain'.
+MACRO,rest now,BREAK_WORKFLOW,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'rest now'. Please try rephrasing your command.
+MACRO,start a focused learning session,STUDY_WORKFLOW,STUDY_WORKFLOW,0.713,Semantic,True,True,True,,Completed Start a complete study session (4/4 steps).
+MACRO,ready to start studying,STUDY_WORKFLOW,STUDY_WORKFLOW,0.9,Keyword (disambiguated),True,True,True,,Completed Start a complete study session (4/4 steps).
+STUDENT,open youtube study videos on data structures,STUDENT_EDU_YOUTUBE,OPEN_YOUTUBE,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Opened https://youtube.com.
+DESKTOP,open folder C:/Temp,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.713,Semantic,True,False,False,Task execution failure,File or directory not found: 'C:/Temp'.
+STUDENT,ping me to study in 35 minutes,SET_STUDY_REMINDER,STUDY_WORKFLOW,0.5,Keyword fallback,False,True,False,Incorrect command interpretation,Completed Start a complete study session (4/4 steps).
+STUDENT,open scientific calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.51,BERT+Keyword,True,True,True,,Opened calculator.
+DESKTOP,open pycharm,OPEN_APP,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open pycharm'. Please try rephrasing your command.
+MACRO,put on break timer,BREAK_WORKFLOW,BREAK_WORKFLOW,0.617,Semantic,True,True,True,,Completed Take a short break from work (2/2 steps).
+STUDENT,write down revision note about probability rules,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.614,Semantic,True,True,True,,Study note saved to C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study\Notes\probability_rules.md.
+WEB,open stack overflow website,OPEN_WEBSITE,OPEN_WEBSITE,0.89,Semantic,True,True,True,,Opened https://stackoverflow.com.
+STUDENT,open my university study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.962,Semantic,True,True,True,,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study.
+MACRO,begin software engineering session,CODING_WORKFLOW,CODING_WORKFLOW,0.824,Semantic,True,True,True,,Completed Start a complete coding session (4/4 steps).
+WEB,find online and summarize cpu vs gpu,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.464,BERT,True,True,True,,Summary for 'cpu vs gpu' (via Playwright): 1. Test Result: Sample search snippet returned for automated test.
+STUDENT,save a revision note for midterms,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.784,Semantic,True,True,True,,Study note saved to C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study\Notes\midterms.md.
+WEB,search google for top universities,SEARCH_GOOGLE,SEARCH_GOOGLE,0.9,Keyword (disambiguated),True,True,True,,Searching Google for 'top universities'.
+MACRO,launch assignment tools,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.705,Semantic,True,True,True,,Completed Prepare for assignment work (4/4 steps).
+WEB,search web for fast charging standards,WEB_SEARCH_INFO,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'search web for fast charging standards'. Please try rephrasing your command.
+DESKTOP,create folder for me,CREATE_FOLDER,CREATE_FOLDER,0.9,Keyword (disambiguated),True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\New_Folder_20261229_084001'
+MACRO,setup my project coding session,CODING_WORKFLOW,CODING_WORKFLOW,0.9,Keyword (disambiguated),True,True,True,,Completed Start a complete coding session (4/4 steps).
+MACRO,stop working,END_SESSION,END_SESSION,0.9,Keyword (disambiguated),True,True,True,,Closed active workflow sessions.
+MACRO,begin learning mode,STUDY_WORKFLOW,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'begin learning mode'. Please try rephrasing your command.
+STUDENT,start up notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.586,BERT+Keyword,True,True,True,,Opened notepad.
+WEB,open ai chat assistant,OPEN_CHATGPT,OPEN_CHATGPT,0.952,Semantic,True,True,True,,Opened https://chatgpt.com.
+WEB,open whatsapp web,OPEN_WEBSITE,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open whatsapp web'. Please try rephrasing your command.
+DESKTOP,drop the volume,ADJUST_VOLUME,ADJUST_VOLUME,0.948,Semantic,True,True,True,,Adjusted volume.
+WEB,open email in browser,OPEN_GMAIL,OPEN_GMAIL,0.9,Keyword (disambiguated),True,True,True,,Opened https://mail.google.com.
+STUDENT,open the vscode program,OPEN_VSCODE,OPEN_VSCODE,0.92,Semantic,True,True,True,,Opened vscode.
+MACRO,log off my session,END_SESSION,END_SESSION,0.905,Semantic,True,True,True,,Closed active workflow sessions.
+MACRO,done studying for now,END_SESSION,STUDY_WORKFLOW,0.5,Keyword fallback,False,True,False,Incorrect command interpretation,Completed Start a complete study session (4/4 steps).
+WEB,launch youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.9,Keyword (disambiguated),True,True,True,,Opened https://youtube.com.
+WEB,go directly to https://cloudflare.com,OPEN_URL,OPEN_URL,0.676,RF,True,True,True,,Opened https://cloudflare.com.
+STUDENT,find examples of greedy algorithms,STUDENT_SEARCH_TOPIC,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'find examples of greedy algorithms'. Please try rephrasing your command.
+STUDENT,search topic convolutional neural networks,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.749,Semantic,True,True,True,,Searching Google for 'convolutional neural networks'.
+WEB,access chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.984,Semantic,True,True,True,,Opened https://chatgpt.com.
+WEB,open chatgpt in browser,OPEN_CHATGPT,OPEN_CHATGPT,0.9,Keyword (disambiguated),True,True,True,,Opened https://chatgpt.com.
+WEB,open google main page,OPEN_GOOGLE,OPEN_GOOGLE,0.9,Keyword (disambiguated),True,True,True,,Opened https://google.com.
+WEB,find out online who invented python,WEB_SEARCH_INFO,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'find out online who invented python'. Please try rephrasing your command.
+DESKTOP,scroll up a little,GUI_AUTOMATION,GUI_AUTOMATION,0.9,Keyword (disambiguated),True,True,True,,Scrolled up.
+DESKTOP,generate a folder screenshots,CREATE_FOLDER,CREATE_FOLDER,0.632,Semantic,True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\screenshots'
+WEB,launch google drive,OPEN_WEBSITE,OPEN_GOOGLE,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Opened https://google.com.
+STUDENT,write down a study note about deadlock conditions,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.701,Semantic,True,True,True,,Study note saved to C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study\Notes\deadlock_conditions.md.
+DESKTOP,type hello world,GUI_AUTOMATION,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'type hello world'. Please try rephrasing your command.
+STUDENT,set a 25 minute study timer,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.849,Semantic,True,True,True,,Started timer.
+WEB,search internet for wifi 7 speed,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.687,Semantic,True,True,True,,Searching Google for 'wifi 7 speed'.
+STUDENT,tell me the date please,GET_DATE_TIME,GET_DATE_TIME,0.949,Semantic,True,True,True,,"It is Tuesday, December 29, 2026 at 08:40 AM."
+STUDENT,open youtube for exam prep tutorials,STUDENT_EDU_YOUTUBE,OPEN_YOUTUBE,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Opened https://youtube.com.
+WEB,play youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.92,Semantic,True,True,True,,Opened https://youtube.com.
+DESKTOP,save current screen,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.714,Semantic,True,True,True,,Screenshot saved to C:\Users\Immortal\Desktop\screenshot_20261229_084005.png.
+MACRO,i want to code,CODING_WORKFLOW,CODING_WORKFLOW,0.584,Semantic,True,True,True,,Completed Start a complete coding session (4/4 steps).
+DESKTOP,volume higher,ADJUST_VOLUME,ADJUST_VOLUME,0.923,Semantic,True,True,True,,Adjusted volume.
+STUDENT,open youtube to learn linear algebra,STUDENT_EDU_YOUTUBE,OPEN_YOUTUBE,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Opened https://youtube.com.
+MACRO,get vscode and console ready,CODING_WORKFLOW,OPEN_VSCODE,0.5,Keyword fallback,False,True,False,Incorrect command interpretation,Opened vscode.
+WEB,access youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.933,Semantic,True,True,True,,Opened https://youtube.com.
+WEB,find out on the internet about solid state batteries,WEB_SEARCH_INFO,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'find out on the internet about solid state batteries'. Please try rephrasing your command.
+MACRO,open assignment folder word and checklist,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.721,Semantic,True,True,True,,Completed Prepare for assignment work (4/4 steps).
+STUDENT,launch the pdf document summary.pdf,READ_DOCUMENT,READ_DOCUMENT,0.918,Semantic,True,False,False,Task execution failure,"Document 'summary.pdf' was not found in your study, Desktop, Documents, or Downloads folders."
+DESKTOP,protect screen lock pc,LOCK_COMPUTER,LOCK_COMPUTER,0.488,BERT,True,True,True,,Computer locked.
+DESKTOP,take screenshot please,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.9,Keyword (disambiguated),True,True,True,,Screenshot saved to C:\Users\Immortal\Desktop\screenshot_20261229_084006.png.
+UNKNOWN,decode the json payload carefully,UNKNOWN,UNKNOWN,0.0,none,True,True,True,,Correctly rejected unsupported command.
+STUDENT,read document study_guide.pdf,READ_DOCUMENT,READ_DOCUMENT,0.9,Keyword (disambiguated),True,False,False,Task execution failure,"Document 'study_guide.pdf' was not found in your study, Desktop, Documents, or Downloads folders."
+DESKTOP,lock the device,LOCK_COMPUTER,LOCK_COMPUTER,0.463,BERT,True,True,True,,Computer locked.
+WEB,search youtube for video editing tricks,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.9,Keyword (disambiguated),True,True,True,,Searching YouTube for 'video editing tricks'.
+WEB,open github,OPEN_WEBSITE,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open github'. Please try rephrasing your command.
+WEB,open link https://arxiv.org,OPEN_URL,OPEN_URL,0.9,Keyword (disambiguated),True,True,True,,Opened https://arxiv.org.
+STUDENT,please open my study pdf,READ_DOCUMENT,READ_DOCUMENT,0.716,Semantic,True,False,False,Task execution failure,"Please specify which PDF or document to read (for example, 'read report.pdf')."
+STUDENT,set a quick study reminder for 1 minute,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.951,Semantic,True,True,True,,Started timer.
+DESKTOP,make new directory,CREATE_FOLDER,CREATE_FOLDER,0.983,Semantic,True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\New_Folder_20261229_084008'
+WEB,take me to google.com,OPEN_GOOGLE,OPEN_GOOGLE,0.597,Semantic,True,True,True,,Opened https://google.com.
+DESKTOP,create folder called backups,CREATE_FOLDER,CREATE_FOLDER,0.9,Keyword (disambiguated),True,False,False,Task execution failure,Folder creation failed: [WinError 5] Access is denied: 'C:\\Users\\Immortal\\Desktop\\backups'
+MACRO,end work for the day,END_SESSION,END_SESSION,0.915,Semantic,True,True,True,,Closed active workflow sessions.
+MACRO,help me get ready to study,STUDY_WORKFLOW,STUDY_WORKFLOW,0.921,Semantic,True,True,True,,Completed Start a complete study session (4/4 steps).
+WEB,search and read out summary of deepfake detection,SEARCH_AND_SUMMARIZE,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'search and read out summary of deepfake detection'. Please try rephrasing your command.
+DESKTOP,make text document reminders.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.603,Semantic,True,False,False,Task execution failure,Failed to create text file: [Errno 13] Permission denied: 'C:\\Users\\Immortal\\Desktop\\reminders.txt'
+WEB,open https://redis.io,OPEN_URL,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'open https://redis.io'. Please try rephrasing your command.
+STUDENT,find notes about compiler design phases,STUDENT_SEARCH_TOPIC,CREATE_STUDY_NOTE,0.592,Semantic,False,True,False,Incorrect command interpretation,Study note saved to C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study\Notes\compiler_design_phases.md.
+DESKTOP,close vs code,CLOSE_APP,OPEN_VSCODE,0.5,Keyword fallback,False,True,False,Incorrect command interpretation,Opened vscode.
+UNKNOWN,what is two plus two,UNKNOWN,UNKNOWN,0.0,none,True,True,True,,Correctly rejected unsupported command.
+DESKTOP,open specified file data.json,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.871,Semantic,True,False,False,Task execution failure,File or directory not found: 'data.json'.
+DESKTOP,scroll down the page,GUI_AUTOMATION,GUI_AUTOMATION,0.9,Keyword (disambiguated),True,True,True,,Scrolled down.
+STUDENT,open my exam prep folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.73,Semantic,True,True,True,,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmpjo2x6848\Study.
+STUDENT,read the contents of notes.docx,READ_DOCUMENT,UNKNOWN,0.0,none,False,False,False,Command not recognized,I could not understand 'read the contents of notes.docx'. Please try rephrasing your command.
+WEB,open google search engine homepage,OPEN_GOOGLE,OPEN_GOOGLE,0.9,Keyword (disambiguated),True,True,True,,Opened https://google.com.
+STUDENT,i need a calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.909,Semantic,True,True,True,,Opened calculator.
+DESKTOP,create file todo.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.851,Semantic,True,False,False,Task execution failure,Failed to create text file: [Errno 13] Permission denied: 'C:\\Users\\Immortal\\Desktop\\todo.txt'
+STUDENT,run vscode please,OPEN_VSCODE,OPEN_VSCODE,0.849,Semantic,True,True,True,,Opened vscode.
+MACRO,activate developer environment,CODING_WORKFLOW,CODING_WORKFLOW,0.881,Semantic,True,True,True,,Completed Start a complete coding session (4/4 steps).
+MACRO,start assignment work,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.9,Keyword (disambiguated),True,True,True,,Completed Prepare for assignment work (4/4 steps).
+DESKTOP,show windows lock screen,LOCK_COMPUTER,LOCK_COMPUTER,0.517,BERT+Keyword,True,True,True,,Computer locked.
+WEB,summarize search results for global warming,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.9,Keyword (disambiguated),True,True,True,,Summary for 'global warming' (via Playwright): 1. Test Result: Sample search snippet returned for automated test.
+DESKTOP,screenshot my desktop,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.963,Semantic,True,True,True,,Screenshot saved to C:\Users\Immortal\Desktop\screenshot_20261229_084011.png.
+WEB,open video platform youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.786,Semantic,True,True,True,,Opened https://youtube.com.
+DESKTOP,open file presentation.pptx,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.859,Semantic,True,False,False,Task execution failure,File or directory not found: 'presentation.pptx'.
+STUDENT,search google for study topic normalization in dbms,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.9,Keyword (disambiguated),False,True,False,Incorrect command interpretation,Searching Google for 'normalization in dbms'.
+MACRO,take a mental rest,BREAK_WORKFLOW,BREAK_WORKFLOW,0.82,Semantic,True,True,True,,Completed Take a short break from work (2/2 steps).
+MACRO,get my study tools ready,STUDY_WORKFLOW,STUDY_WORKFLOW,0.851,Semantic,True,True,True,,Completed Start a complete study session (4/4 steps).
+WEB,bring up youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.828,Semantic,True,True,True,,Opened https://youtube.com.
+STUDENT,give me the calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.929,Semantic,True,True,True,,Opened calculator.
+STUDENT,turn on notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.577,BERT+Keyword,True,True,True,,Opened notepad.

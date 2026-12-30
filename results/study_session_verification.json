@@ -3,77 +3,77 @@
     "command": "Start studying session",
     "normalized": "start studying session",
     "predicted_intent": "STUDY_WORKFLOW",
-    "confidence": 0.95,
-    "method": "Keyword (disambiguated)",
+    "confidence": 0.99,
+    "method": "BERT+Keyword",
     "success": true,
-    "steps_completed": "4/4",
-    "exec_time_ms": 233.74,
-    "response": "Completed Start a complete study session (4/4 steps)."
+    "steps_completed": "5/5",
+    "exec_time_ms": 272.78,
+    "response": "Study session started (5/5 steps). Say 'pause study session' or 'stop study session' anytime."
   },
   {
     "command": "Start study session",
     "normalized": "start study session",
     "predicted_intent": "STUDY_WORKFLOW",
-    "confidence": 0.9,
-    "method": "Keyword (disambiguated)",
+    "confidence": 0.99,
+    "method": "BERT+Keyword",
     "success": true,
-    "steps_completed": "4/4",
-    "exec_time_ms": 115.16,
-    "response": "Completed Start a complete study session (4/4 steps)."
+    "steps_completed": "5/5",
+    "exec_time_ms": 100.51,
+    "response": "Study session started (5/5 steps). Say 'pause study session' or 'stop study session' anytime."
   },
   {
     "command": "I want to study",
     "normalized": "study",
     "predicted_intent": "STUDY_WORKFLOW",
-    "confidence": 0.897,
-    "method": "Semantic",
+    "confidence": 0.987,
+    "method": "BERT+Keyword",
     "success": true,
-    "steps_completed": "4/4",
-    "exec_time_ms": 323.01,
-    "response": "Completed Start a complete study session (4/4 steps)."
+    "steps_completed": "5/5",
+    "exec_time_ms": 97.19,
+    "response": "Study session started (5/5 steps). Say 'pause study session' or 'stop study session' anytime."
   },
   {
     "command": "Let's begin studying",
     "normalized": "let us begin studying",
     "predicted_intent": "STUDY_WORKFLOW",
-    "confidence": 0.9,
-    "method": "Keyword (disambiguated)",
+    "confidence": 0.99,
+    "method": "BERT+Keyword",
     "success": true,
-    "steps_completed": "4/4",
-    "exec_time_ms": 108.55,
-    "response": "Completed Start a complete study session (4/4 steps)."
+    "steps_completed": "5/5",
+    "exec_time_ms": 93.35,
+    "response": "Study session started (5/5 steps). Say 'pause study session' or 'stop study session' anytime."
   },
   {
     "command": "Activate study mode",
     "normalized": "activate study mode",
     "predicted_intent": "STUDY_WORKFLOW",
-    "confidence": 0.9,
-    "method": "Keyword (disambiguated)",
+    "confidence": 0.99,
+    "method": "BERT+Keyword",
     "success": true,
-    "steps_completed": "4/4",
-    "exec_time_ms": 110.17,
-    "response": "Completed Start a complete study session (4/4 steps)."
+    "steps_completed": "5/5",
+    "exec_time_ms": 93.45,
+    "response": "Study session started (5/5 steps). Say 'pause study session' or 'stop study session' anytime."
   },
   {
     "command": "Prepare my study environment",
     "normalized": "prepare my study environment",
     "predicted_intent": "STUDY_WORKFLOW",
-    "confidence": 0.95,
-    "method": "Keyword (disambiguated)",
+    "confidence": 0.99,
+    "method": "BERT+Keyword",
     "success": true,
-    "steps_completed": "4/4",
-    "exec_time_ms": 103.29,
-    "response": "Completed Start a complete study session (4/4 steps)."
+    "steps_completed": "5/5",
+    "exec_time_ms": 109.28,
+    "response": "Study session started (5/5 steps). Say 'pause study session' or 'stop study session' anytime."
   },
   {
     "command": "Begin my study session",
     "normalized": "begin my study session",
     "predicted_intent": "STUDY_WORKFLOW",
-    "confidence": 0.95,
-    "method": "Keyword (disambiguated)",
+    "confidence": 0.99,
+    "method": "BERT+Keyword",
     "success": true,
-    "steps_completed": "4/4",
-    "exec_time_ms": 106.28,
-    "response": "Completed Start a complete study session (4/4 steps)."
+    "steps_completed": "5/5",
+    "exec_time_ms": 107.59,
+    "response": "Study session started (5/5 steps). Say 'pause study session' or 'stop study session' anytime."
   }
 ]

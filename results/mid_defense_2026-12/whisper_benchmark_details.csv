@@ -1,0 +1,41 @@
+model,condition,filename,reference,prediction,exact_match,wer,cer,time_sec
+small.en,normal,sample_000.mp3,shut everything down,shut everything down,True,0.0,0.0,3.914
+small.en,normal,sample_001.mp3,initiate study session,initiate study session,True,0.0,0.0,3.36
+small.en,normal,sample_002.mp3,lets start coding,lets start coding,True,0.0,0.0,3.335
+small.en,normal,sample_003.mp3,take me to google,take me to google,True,0.0,0.0,3.517
+small.en,normal,sample_004.mp3,go to ai assistant,gotoeye assistant,False,0.75,0.2222,3.284
+small.en,normal,sample_005.mp3,show me youtube,show me youtube,True,0.0,0.0,2.372
+small.en,normal,sample_006.mp3,short break please,short break please,True,0.0,0.0,2.432
+small.en,normal,sample_007.mp3,make new directory,make new directory,True,0.0,0.0,2.337
+small.en,normal,sample_008.mp3,build new folder,build new folder,True,0.0,0.0,2.379
+small.en,normal,sample_009.mp3,time for assignment,time for assignment,True,0.0,0.0,2.625
+small.en,noisy,sample_000.mp3,shut everything down,shut everything down,True,0.0,0.0,2.393
+small.en,noisy,sample_001.mp3,initiate study session,initiate study session,True,0.0,0.0,2.36
+small.en,noisy,sample_002.mp3,lets start coding,lets start coding,True,0.0,0.0,2.242
+small.en,noisy,sample_003.mp3,take me to google,take me to google,True,0.0,0.0,2.388
+small.en,noisy,sample_004.mp3,go to ai assistant,gotoeye assistant,False,0.75,0.2222,2.393
+small.en,noisy,sample_005.mp3,show me youtube,show me youtube,True,0.0,0.0,2.225
+small.en,noisy,sample_006.mp3,short break please,short break please,True,0.0,0.0,2.193
+small.en,noisy,sample_007.mp3,make new directory,make new directory,True,0.0,0.0,2.256
+small.en,noisy,sample_008.mp3,build new folder,build new folder,True,0.0,0.0,2.259
+small.en,noisy,sample_009.mp3,time for assignment,time for assignment,True,0.0,0.0,2.314
+large-v3,normal,sample_000.mp3,shut everything down,shut everything down,True,0.0,0.0,11.478
+large-v3,normal,sample_001.mp3,initiate study session,initiate study session,True,0.0,0.0,8.6
+large-v3,normal,sample_002.mp3,lets start coding,lets start coding,True,0.0,0.0,8.712
+large-v3,normal,sample_003.mp3,take me to google,take me to google,True,0.0,0.0,8.736
+large-v3,normal,sample_004.mp3,go to ai assistant,go to iassistant,False,0.5,0.1111,8.69
+large-v3,normal,sample_005.mp3,show me youtube,show me youtube,True,0.0,0.0,8.705
+large-v3,normal,sample_006.mp3,short break please,short break please,True,0.0,0.0,8.83
+large-v3,normal,sample_007.mp3,make new directory,make new directory,True,0.0,0.0,10.252
+large-v3,normal,sample_008.mp3,build new folder,build new folder,True,0.0,0.0,12.831
+large-v3,normal,sample_009.mp3,time for assignment,time for assignment,True,0.0,0.0,10.264
+large-v3,noisy,sample_000.mp3,shut everything down,shut everything down,True,0.0,0.0,9.813
+large-v3,noisy,sample_001.mp3,initiate study session,initiate study session,True,0.0,0.0,9.891
+large-v3,noisy,sample_002.mp3,lets start coding,lets start coding,True,0.0,0.0,9.914
+large-v3,noisy,sample_003.mp3,take me to google,take me to google,True,0.0,0.0,10.015
+large-v3,noisy,sample_004.mp3,go to ai assistant,go to eye assistant,False,0.25,0.1667,13.126
+large-v3,noisy,sample_005.mp3,show me youtube,show me youtube,True,0.0,0.0,20.732
+large-v3,noisy,sample_006.mp3,short break please,short break please,True,0.0,0.0,20.2
+large-v3,noisy,sample_007.mp3,make new directory,make new directory,True,0.0,0.0,20.123
+large-v3,noisy,sample_008.mp3,build new folder,build new folder,True,0.0,0.0,20.691
+large-v3,noisy,sample_009.mp3,time for assignment,time for assignment,True,0.0,0.0,21.086

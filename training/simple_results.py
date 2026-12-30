@@ -91,7 +91,10 @@ def run_task_execution_evaluation() -> dict:
 
     df = pd.read_csv(TEST_CSV)
     nlp = NLPProcessor()
-    classifier = IntentClassifier(model_dir=os.path.join(PROJECT_ROOT, "models"))
+    classifier = IntentClassifier(
+        model_dir=os.path.join(PROJECT_ROOT, "models"),
+        bert_confidence_threshold=float(config.get("bert_confidence_threshold", 0.55)),
+    )
 
     details = []
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -139,6 +142,16 @@ def run_task_execution_evaluation() -> dict:
             mock_shot = stack.enter_context(patch("core.automation.pyautogui.screenshot"))
             stack.enter_context(patch("core.automation.psutil.process_iter", return_value=[_FakeProc()]))
             stack.enter_context(patch("core.web_automation.webbrowser.open"))
+            stack.enter_context(patch.object(engine, "_request_window_close", return_value=0))
+            stack.enter_context(patch.object(engine, "_open_recycle_bin", return_value=(True, "Opened the Recycle Bin.")))
+            stack.enter_context(patch.object(engine, "_empty_recycle_bin", return_value=(True, "Emptied the Recycle Bin.")))
+            stack.enter_context(patch.object(engine, "_skip_media", return_value=(True, "Skipped.")))
+            # Create files in the temp folder, never on the real Desktop
+            real_folder, real_text = engine._create_folder, engine._create_text_file
+            stack.enter_context(patch.object(
+                engine, "_create_folder", side_effect=lambda p: real_folder({**p, "base_dir": tmpdir, "silent": True})))
+            stack.enter_context(patch.object(
+                engine, "_create_text_file", side_effect=lambda p: real_text({**p, "base_dir": tmpdir, "silent": True})))
             stack.enter_context(patch.object(WebAutomation, "_fetch_with_playwright", return_value=fake_ddg_html))
             stack.enter_context(patch.object(engine, "_start_timer", return_value=(True, "Started timer.")))
             stack.enter_context(patch.object(engine, "_load_tasks", return_value=(True, "Loaded tasks.")))
@@ -162,6 +175,7 @@ def run_task_execution_evaluation() -> dict:
                     exec_ok = (predicted_intent == "UNKNOWN")
                     response = "Correctly rejected unsupported command." if exec_ok else f"Incorrectly matched as {predicted_intent}"
                 else:
+                    orch = WorkflowOrchestrator(engine, tts=None)   # commands are independent
                     exec_ok, steps = orch.dispatch(predicted_intent, conf, raw_text, entities=entities)
                     response = orch.last_response
 

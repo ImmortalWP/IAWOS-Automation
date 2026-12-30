@@ -6,9 +6,11 @@
 # tokenizer, label_map.json, training history, and untouched test-set predictions.
 
 import argparse
+import gc
 import json
 import os
 import random
+import shutil
 import sys
 import time
 
@@ -24,9 +26,54 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
+from core.nlp import normalize_text
+
 SPLITS_DIR = os.path.join(PROJECT_ROOT, "data", "splits")
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "models", "bert_intent_classifier")
 RESULTS_DIR = os.path.join(PROJECT_ROOT, "training", "results")
+
+
+def load_splits():
+    """Read the splits with the text cleaned exactly as the running app cleans it."""
+    frames = {}
+    for name in ("train", "val", "test"):
+        df = pd.read_csv(os.path.join(SPLITS_DIR, f"{name}.csv"))
+        df["normalized"] = df["text"].astype(str).map(normalize_text)
+        frames[name] = df
+    held_out = set(frames["val"]["normalized"]) | set(frames["test"]["normalized"])
+    train = frames["train"]
+    frames["train"] = train[~train["normalized"].isin(held_out)].drop_duplicates("normalized").reset_index(drop=True)
+    return frames["train"], frames["val"], frames["test"]
+
+
+def current_model_val_f1(model_dir, val_df, max_len, device):
+    """Macro F1 of the model the app uses now, on the same validation rows (None if absent)."""
+    label_path = os.path.join(model_dir, "label_map.json")
+    if not os.path.exists(label_path):
+        return None
+    with open(label_path, "r", encoding="utf-8") as f:
+        labels = {int(k): v for k, v in json.load(f).items()}
+    tok = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
+    model = AutoModelForSequenceClassification.from_pretrained(model_dir, local_files_only=True).to(device).eval()
+    preds = []
+    texts = val_df["normalized"].tolist()
+    with torch.no_grad():
+        for i in range(0, len(texts), 32):
+            enc = tok(texts[i:i + 32], return_tensors="pt", padding=True, truncation=True, max_length=max_len).to(device)
+            preds.extend(labels[j] for j in model(**enc).logits.argmax(-1).tolist())
+    return float(f1_score(val_df["intent"], preds, average="macro", zero_division=0))
+
+
+def promote(candidate_dir, live_dir):
+    """Swap the new model in and keep the old one beside it."""
+    previous = live_dir + "_previous"
+    if os.path.isdir(live_dir):
+        if os.path.isdir(previous):
+            stamp = time.strftime("%Y%m%d_%H%M%S")
+            previous = f"{previous}_{stamp}"
+        shutil.move(live_dir, previous)
+        print(f"  Previous model kept in: {previous}")
+    shutil.move(candidate_dir, live_dir)
 
 
 def set_seed(seed: int = 42):
@@ -122,17 +169,24 @@ def evaluate_loader(model, loader, criterion, device):
 def main():
     parser = argparse.ArgumentParser(description="Fine-tune BERT for IAWOS 36-intent classification")
     parser.add_argument("--model", default="bert-base-uncased", help="HF pretrained model checkpoint")
-    parser.add_argument("--epochs", type=int, default=6)
+    parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--lr", type=float, default=3e-5)
     parser.add_argument("--max-len", type=int, default=40)
-    parser.add_argument("--patience", type=int, default=3)
+    parser.add_argument("--patience", type=int, default=5)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output-dir", default=OUTPUT_DIR, help="where the app's model lives")
+    parser.add_argument("--results-dir", default=RESULTS_DIR)
+    parser.add_argument("--force", action="store_true", help="use the new model even if it is not better on validation")
     args = parser.parse_args()
+    live_dir = os.path.abspath(args.output_dir)
+    candidate_dir = live_dir + "_candidate"
+    results_dir = args.results_dir
+    shutil.rmtree(candidate_dir, ignore_errors=True)
 
     set_seed(args.seed)
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    os.makedirs(RESULTS_DIR, exist_ok=True)
+    os.makedirs(candidate_dir, exist_ok=True)
+    os.makedirs(results_dir, exist_ok=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cpu":
@@ -143,9 +197,7 @@ def main():
     print("=" * 68)
     print(f"  Device: {device} | Threads: {torch.get_num_threads()} | Epochs: {args.epochs} | Batch: {args.batch_size}")
 
-    train_df = pd.read_csv(os.path.join(SPLITS_DIR, "train.csv"))
-    val_df = pd.read_csv(os.path.join(SPLITS_DIR, "val.csv"))
-    test_df = pd.read_csv(os.path.join(SPLITS_DIR, "test.csv"))
+    train_df, val_df, test_df = load_splits()
 
     le = LabelEncoder()
     y_train = le.fit_transform(train_df["intent"]).tolist()
@@ -167,6 +219,8 @@ def main():
         model = AutoModelForSequenceClassification.from_pretrained(
             args.model, num_labels=num_labels
         )
+    model.config.id2label = label_map
+    model.config.label2id = {v: k for k, v in label_map.items()}
     model.to(device)
 
     train_texts = train_df["normalized"].astype(str).tolist()
@@ -256,9 +310,9 @@ def main():
             best_val_f1 = val_res["f1_macro"]
             best_epoch = epoch
             no_improve = 0
-            model.save_pretrained(OUTPUT_DIR)
-            tokenizer.save_pretrained(OUTPUT_DIR)
-            with open(os.path.join(OUTPUT_DIR, "label_map.json"), "w", encoding="utf-8") as f:
+            model.save_pretrained(candidate_dir)
+            tokenizer.save_pretrained(candidate_dir)
+            with open(os.path.join(candidate_dir, "label_map.json"), "w", encoding="utf-8") as f:
                 json.dump(label_map, f, indent=2)
         else:
             no_improve += 1
@@ -269,7 +323,7 @@ def main():
     total_train_sec = time.time() - t_start
 
     # Reload best checkpoint and evaluate on untouched TEST set
-    best_model = AutoModelForSequenceClassification.from_pretrained(OUTPUT_DIR, local_files_only=True).to(device)
+    best_model = AutoModelForSequenceClassification.from_pretrained(candidate_dir, local_files_only=True).to(device)
     test_res = evaluate_loader(best_model, test_loader, criterion, device)
 
     # Latency benchmark (single query CPU inference)
@@ -282,11 +336,18 @@ def main():
             best_model(**sample_inp)
         avg_latency_ms = ((time.time() - lat_t0) / 25.0) * 1000.0
 
+    # Keep the new model only if it beats the current one on validation
+    old_val_f1 = current_model_val_f1(live_dir, val_df, args.max_len, device)
+    better = args.force or old_val_f1 is None or best_val_f1 > old_val_f1
+    print(f"\n  Validation macro F1: new {best_val_f1:.4f} | current {old_val_f1 if old_val_f1 is None else round(old_val_f1, 4)}")
+    if not better:
+        results_dir = candidate_dir   # leave the published results alone
+
     # Save history, metrics, metadata, and test predictions
     history["best_epoch"] = best_epoch
     history["best_val_f1_macro"] = float(best_val_f1)
     history["total_train_seconds"] = float(total_train_sec)
-    with open(os.path.join(RESULTS_DIR, "bert_history.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(results_dir, "bert_history.json"), "w", encoding="utf-8") as f:
         json.dump(history, f, indent=2)
 
     pred_df = pd.DataFrame({
@@ -299,7 +360,7 @@ def main():
         "second_confidence": test_res["second_confs"],
     })
     pred_df["correct"] = pred_df["actual"] == pred_df["predicted"]
-    pred_df.to_csv(os.path.join(RESULTS_DIR, "bert_test_predictions.csv"), index=False, encoding="utf-8")
+    pred_df.to_csv(os.path.join(results_dir, "bert_test_predictions.csv"), index=False, encoding="utf-8")
 
     metrics = {
         "model_name": args.model,
@@ -311,6 +372,8 @@ def main():
         "epochs_run": len(history["epochs"]),
         "total_train_seconds": float(total_train_sec),
         "avg_inference_latency_ms": float(avg_latency_ms),
+        "val_f1_macro": float(best_val_f1),
+        "previous_model_val_f1_macro": old_val_f1,
         "test_loss": test_res["loss"],
         "test_accuracy": test_res["accuracy"],
         "test_precision_macro": test_res["precision_macro"],
@@ -318,10 +381,10 @@ def main():
         "test_f1_macro": test_res["f1_macro"],
         "test_errors": int((~pred_df["correct"]).sum()),
     }
-    with open(os.path.join(RESULTS_DIR, "bert_metrics.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(results_dir, "bert_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
 
-    with open(os.path.join(OUTPUT_DIR, "metadata.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(candidate_dir, "metadata.json"), "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
 
     print("\n" + "=" * 68)
@@ -332,7 +395,13 @@ def main():
     print(f"  Macro Recall    : {test_res['recall_macro']:.4f}")
     print(f"  Macro F1        : {test_res['f1_macro']:.4f}")
     print(f"  Total Train Time: {total_train_sec:.1f}s | Avg Latency: {avg_latency_ms:.1f} ms/query")
-    print(f"  Saved checkpoint: {OUTPUT_DIR}/")
+    del best_model   # Windows cannot move a file that is still mapped
+    gc.collect()
+    if better:
+        promote(candidate_dir, live_dir)
+        print(f"  New model is now used by the app: {live_dir}")
+    else:
+        print(f"  New model was NOT better on validation; the app keeps the current one. Candidate: {candidate_dir}")
 
 
 if __name__ == "__main__":

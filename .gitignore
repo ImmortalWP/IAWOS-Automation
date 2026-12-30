@@ -18,3 +18,15 @@ venv.bak/
 
 # Cursor IDE
 .cursor/
+
+# Private voice recordings
+data/voice_test/
+
+# Local backups and private data
+database/iawos.db-*
+database/backup_before_fix/
+config.before_fix.json
+gui/backup_before_redesign/
+models/bert_intent_classifier_previous*/
+models/bert_intent_classifier_candidate*/
+.claude/

@@ -9,6 +9,14 @@ import time
 
 from database.db import end_session, log_command, start_session
 
+# Spoken names for the sessions that stay open until they are ended
+SESSION_NAMES = {
+    "STUDY_WORKFLOW": "Study session",
+    "CODING_WORKFLOW": "Coding session",
+    "ASSIGNMENT_WORKFLOW": "Assignment session",
+    "BREAK_WORKFLOW": "Break",
+}
+
 WORKFLOW_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "workflows")
 
 # Maps intents to their high-level workflow category
@@ -22,6 +30,8 @@ INTENT_CATEGORY = {
     "ASSIGNMENT_WORKFLOW": "MACRO",
     "BREAK_WORKFLOW": "MACRO",
     "END_SESSION": "MACRO",
+    "PAUSE_SESSION": "MACRO",
+    "RESUME_SESSION": "MACRO",
     # Student (10)
     "OPEN_VSCODE": "STUDENT",
     "OPEN_CALCULATOR": "STUDENT",
@@ -55,6 +65,12 @@ INTENT_CATEGORY = {
     "LOCK_COMPUTER": "DESKTOP",
     "OPEN_FILE_OR_DIR": "DESKTOP",
     "GUI_AUTOMATION": "DESKTOP",
+    # Rule-handled extras (no trained class)
+    "ASK_CHATGPT": "WEB",
+    "SUMMARIZE_YOUTUBE": "WEB",
+    "SKIP_MEDIA": "WEB",
+    "OPEN_RECYCLE_BIN": "DESKTOP",
+    "EMPTY_RECYCLE_BIN": "DESKTOP",
     # Backwards-compatible aliases
     "OPEN_CHROME": "DESKTOP",
     "OPEN_TERMINAL": "DESKTOP",
@@ -67,8 +83,16 @@ class WorkflowOrchestrator:
         self.engine = automation_engine
         self.tts = tts
         self.registry = self._load_registry()
-        self.current_session_id = None
+        self.current_session_id = None      # open Coding / Assignment / Break session
+        self.current_intent = None
+        self.current_paused = False
         self.study_session_id = None
+        self._started_at: dict[int, float] = {}
+        self._pause_started: dict[int, float] = {}   # session id -> when the pause began
+        self._pause_total: dict[int, float] = {}     # session id -> paused seconds so far
+        self._study_timer_left: int | None = None    # study timer set aside during a break
+        self._windows: dict = {}                     # session id -> windows that session opened
+        self._closed_windows = 0
         self.study_state = "IDLE"   # IDLE | STUDY_ACTIVE | STUDY_PAUSED | STUDY_COMPLETED
         self.last_response = ""
         print(f"[Orchestrator] Loaded {len(self.registry)} workflow definitions.")
@@ -113,6 +137,7 @@ class WorkflowOrchestrator:
             return False, [{"id": 1, "description": msg, "success": False}]
 
         entities = entities or {}
+        self._closed_windows = 0
         self._log_command(raw_text, intent, confidence)
 
         # Study session lifecycle control handlers (state machine)
@@ -122,6 +147,14 @@ class WorkflowOrchestrator:
             return self._handle_pause_study_session()
         if intent == "RESUME_STUDY_SESSION":
             return self._handle_resume_study_session()
+        if intent in ("PAUSE_SESSION", "RESUME_SESSION"):
+            return self._handle_pause_resume(pause=intent == "PAUSE_SESSION")
+
+        # Repeating a start command must not open everything a second time
+        if intent in ("CODING_WORKFLOW", "ASSIGNMENT_WORKFLOW") and intent == self.current_intent:
+            msg = f"{SESSION_NAMES[intent]} is already active. Say 'end session' to finish it."
+            self._respond(msg)
+            return True, [{"id": 1, "description": msg, "success": True}]
 
         # Prevent duplicate STUDY_WORKFLOW starts when already active/paused
         if intent == "STUDY_WORKFLOW" and self.study_state in ("STUDY_ACTIVE", "STUDY_PAUSED"):
@@ -144,11 +177,31 @@ class WorkflowOrchestrator:
         workflow = self.registry[intent]
         print(f"\n[Orchestrator] --- Dispatching: {workflow['description']} ---")
 
-        manage_session_row = intent != "END_SESSION"
-        session_id = self._start_session(intent) if manage_session_row else None
-        if manage_session_row:
-            self.current_session_id = session_id
+        if intent == "END_SESSION":
+            return self._handle_end_session(workflow)
 
+        self._prepare_new_session(intent)
+        session_id = self._start_session(intent)
+        started_at = time.time()
+        if session_id is not None and intent != "STUDY_WORKFLOW":
+            self.current_session_id = session_id
+            self.current_intent = intent
+            self.current_paused = False
+        if session_id is not None:
+            self._started_at[session_id] = started_at
+
+        begin = getattr(self.engine, "begin_session_windows", None)
+        tracker = begin() if begin and session_id is not None else None
+        if tracker is not None:
+            self._windows[session_id] = tracker
+        try:
+            return self._run_steps(intent, workflow, session_id)
+        finally:
+            if tracker is not None:
+                self.engine.finish_session_windows()
+
+    def _run_steps(self, intent: str, workflow: dict, session_id):
+        """Run the steps of a macro workflow and report how it went."""
         success_count = 0
         total_steps = len(workflow["steps"])
         step_results = []
@@ -159,7 +212,7 @@ class WorkflowOrchestrator:
             action = step.get("action")
             print(f"[Orchestrator] Step {step_id}/{total_steps}: {step_desc}")
 
-            if action == "log_session" and manage_session_row and session_id is not None:
+            if action == "log_session" and session_id is not None:
                 success, step_msg = True, f"Session recorded (id={session_id})."
             else:
                 success, step_msg = self._execute_step(step)
@@ -175,9 +228,9 @@ class WorkflowOrchestrator:
             if success:
                 success_count += 1
             elif step.get("critical", False):
-                if manage_session_row:
-                    self._end_session(session_id, completed=False)
-                    self.current_session_id = None
+                self._end_session(session_id, completed=False)
+                self.current_session_id = None
+                self.current_intent = None
                 msg = f"{workflow['description']} stopped: '{step_desc}' failed ({step_msg})."
                 self._respond(msg)
                 return False, step_results
@@ -185,14 +238,7 @@ class WorkflowOrchestrator:
                 print(f"[Orchestrator]   [FAIL] Non-critical step failed: {step_msg}")
 
         failed_steps = [r for r in step_results if not r["success"]]
-        if intent == "END_SESSION":
-            self.current_session_id = None
-            if self.study_session_id is not None:
-                self._end_session(self.study_session_id, completed=True)
-                self.study_session_id = None
-            self.study_state = "STUDY_COMPLETED" if self.study_state in ("STUDY_ACTIVE", "STUDY_PAUSED") else "IDLE"
-            msg = "Closed active workflow sessions."
-        elif intent == "STUDY_WORKFLOW":
+        if intent == "STUDY_WORKFLOW":
             # Keep STUDY_WORKFLOW open in STUDY_ACTIVE state until STOP_STUDY_SESSION!
             self.study_session_id = session_id
             self.study_state = "STUDY_ACTIVE"
@@ -203,11 +249,9 @@ class WorkflowOrchestrator:
                 msg = f"Study session started ({success_count}/{total_steps} steps). Say 'pause study session' or 'stop study session' anytime."
         elif failed_steps:
             failed_names = "; ".join(r["description"] for r in failed_steps)
-            msg = f"{workflow['description']}: {success_count}/{total_steps} steps succeeded. Failed: {failed_names}"
-            self._end_session(session_id, completed=False)
+            msg = f"{SESSION_NAMES.get(intent, workflow['description'])} started ({success_count}/{total_steps} steps succeeded). Failed: {failed_names}"
         else:
-            msg = f"Completed {workflow['description']} ({success_count}/{total_steps} steps)."
-            self._end_session(session_id, completed=True)
+            msg = f"{SESSION_NAMES.get(intent, workflow['description'])} started ({success_count}/{total_steps} steps). Say 'end session' when you finish."
 
         self._respond(msg)
         return len(failed_steps) == 0, step_results
@@ -219,19 +263,17 @@ class WorkflowOrchestrator:
             self._respond(msg)
             return True, [{"id": 1, "description": msg, "success": True}]
 
-        timer_ok, timer_msg = self.engine.execute_with_message("stop_timer", {})
-        duration_sec = 0
-        if self.study_session_id is not None:
-            try:
-                duration_sec = end_session(self.study_session_id, completed=True)
-            except Exception as e:
-                print(f"[Orchestrator] DB session end error: {e}")
-            self.study_session_id = None
-        self.current_session_id = None
+        # During a break the running timer belongs to the break, so leave it alone
+        timer_ok, timer_msg = (False, "")
+        if self.current_session_id is None:
+            timer_ok, timer_msg = self.engine.execute_with_message("stop_timer", {})
+        duration_sec = self._end_session(self.study_session_id, completed=True)
+        self.study_session_id = None
+        self._study_timer_left = None
         self.study_state = "STUDY_COMPLETED"
 
         mins, secs = divmod(int(duration_sec), 60)
-        msg = f"Study session stopped and saved (duration: {mins}m {secs}s)."
+        msg = f"Study session stopped and saved (duration: {mins}m {secs}s)." + self._closed_note()
         self._respond(msg)
         return True, [
             {"id": 1, "description": timer_msg if timer_ok else "Timer stopped (no running timer found)", "success": True},
@@ -249,6 +291,7 @@ class WorkflowOrchestrator:
             return False, [{"id": 1, "description": msg, "success": False}]
 
         ok, timer_msg = self.engine.execute_with_message("pause_timer", {})
+        self._pause_clock(self.study_session_id)
         self.study_state = "STUDY_PAUSED"
         msg = f"Study session paused. {timer_msg}"
         self._respond(msg)
@@ -264,11 +307,127 @@ class WorkflowOrchestrator:
             self._respond(msg)
             return False, [{"id": 1, "description": msg, "success": False}]
 
-        ok, timer_msg = self.engine.execute_with_message("resume_timer", {})
+        self._finish_current_session()   # a break ends when studying resumes
+        if self._study_timer_left:
+            ok, timer_msg = self.engine.execute_with_message(
+                "start_timer", {"duration_seconds": self._study_timer_left, "label": "Study Session"}
+            )
+            self._study_timer_left = None
+        else:
+            ok, timer_msg = self.engine.execute_with_message("resume_timer", {})
+        self._resume_clock(self.study_session_id)
         self.study_state = "STUDY_ACTIVE"
         msg = f"Study session resumed. {timer_msg}"
         self._respond(msg)
         return True, [{"id": 1, "description": msg, "success": ok}]
+
+    # ── Session Lifecycle Helpers ───────────────────────────────────────────
+    def _pause_clock(self, session_id) -> None:
+        if session_id is not None:
+            self._pause_started.setdefault(session_id, time.time())
+
+    def _resume_clock(self, session_id) -> None:
+        started = self._pause_started.pop(session_id, None)
+        if started is not None:
+            self._pause_total[session_id] = self._pause_total.get(session_id, 0.0) + time.time() - started
+
+    def _closed_note(self) -> str:
+        n = self._closed_windows
+        return f" Closed {n} window{'' if n == 1 else 's'} it had opened." if n else ""
+
+    def _finish_current_session(self) -> int | None:
+        """End the open Coding / Assignment / Break session and stop its timer."""
+        if self.current_session_id is None:
+            return None
+        self.engine.execute_with_message("stop_timer", {})
+        duration = self._end_session(self.current_session_id, completed=True)
+        self.current_session_id = None
+        self.current_intent = None
+        self.current_paused = False
+        return duration
+
+    def _finish_study_session(self) -> int | None:
+        if self.study_session_id is None:
+            return None
+        self.engine.execute_with_message("stop_timer", {})
+        duration = self._end_session(self.study_session_id, completed=True)
+        self.study_session_id = None
+        self._study_timer_left = None
+        self.study_state = "STUDY_COMPLETED"
+        return duration
+
+    def _prepare_new_session(self, intent: str) -> None:
+        """Only one session counts time at once. A break pauses studying; other work ends it."""
+        self._finish_current_session()
+        if intent == "BREAK_WORKFLOW" and self.study_session_id is not None:
+            if self._study_timer_left is None:
+                timer = getattr(self.engine, "active_timer", None)
+                self._study_timer_left = timer["remaining"] if timer else None
+            self._pause_clock(self.study_session_id)
+            self.study_state = "STUDY_PAUSED"
+        elif intent != "STUDY_WORKFLOW":
+            self._finish_study_session()
+
+    def _handle_end_session(self, workflow: dict):
+        finished = []
+        for name, finish in (
+            (SESSION_NAMES.get(self.current_intent, "Session"), self._finish_current_session),
+            (SESSION_NAMES["STUDY_WORKFLOW"], self._finish_study_session),
+        ):
+            duration = finish()
+            if duration is not None:
+                mins, secs = divmod(int(duration), 60)
+                finished.append(f"{name} ended ({mins}m {secs}s)")
+        # Registry step closes anything another run of the app left open
+        results = []
+        for step in workflow["steps"]:
+            ok, step_msg = self._execute_step(step)
+            results.append({
+                "id": step["id"], "description": step["description"] if ok else step_msg,
+                "success": ok, "error": "" if ok else step_msg,
+            })
+        msg = ". ".join(finished) + "." if finished else "There was no active session to end."
+        msg += self._closed_note()
+        self._respond(msg)
+        return all(r["success"] for r in results), results
+
+    def _handle_pause_resume(self, pause: bool):
+        """'pause coding session' / 'resume session' for the session that is open now."""
+        if self.current_session_id is None:
+            return self._handle_pause_study_session() if pause else self._handle_resume_study_session()
+        # "resume session" during a break means going back to studying
+        if not pause and not self.current_paused and self.study_state == "STUDY_PAUSED":
+            return self._handle_resume_study_session()
+        name = SESSION_NAMES.get(self.current_intent, "Session")
+        if pause == self.current_paused:
+            msg = f"{name} is already {'paused' if pause else 'running'}."
+            self._respond(msg)
+            return True, [{"id": 1, "description": msg, "success": True}]
+        _, timer_msg = self.engine.execute_with_message("pause_timer" if pause else "resume_timer", {})
+        (self._pause_clock if pause else self._resume_clock)(self.current_session_id)
+        self.current_paused = pause
+        msg = f"{name} {'paused' if pause else 'resumed'}. {timer_msg}"
+        self._respond(msg)
+        return True, [{"id": 1, "description": msg, "success": True}]
+
+    def active_focus_seconds(self) -> int:
+        """Focus time of the sessions still running, for the live dashboard."""
+        total = 0.0
+        for sid in {self.study_session_id, self.current_session_id} - {None}:
+            if sid == self.current_session_id and self.current_intent == "BREAK_WORKFLOW":
+                continue
+            now = self._pause_started.get(sid, time.time())
+            total += max(0.0, now - self._started_at.get(sid, now) - self._pause_total.get(sid, 0.0))
+        return int(total)
+
+    def shutdown(self) -> None:
+        """Close open sessions when the app window closes, so no session is left running.
+
+        The windows a session opened stay open: closing the assistant is not ending the work.
+        """
+        self._windows.clear()
+        self._finish_current_session()
+        self._finish_study_session()
 
     def _execute_step(self, step: dict, max_retries: int = 1) -> tuple[bool, str]:
         action = step["action"]
@@ -289,6 +448,14 @@ class WorkflowOrchestrator:
                 if attempt < max_retries:
                     time.sleep(0.4)
         return False, last_msg
+
+    @staticmethod
+    def _educational_query(query: str) -> str:
+        """Keep YouTube results educational when the topic alone would not."""
+        if not query:
+            return "educational videos"
+        words = ("tutorial", "lecture", "lesson", "course", "educational", "explained")
+        return query if any(w in query for w in words) else f"{query} tutorial"
 
     def _dispatch_single_action(self, intent: str, entities: dict) -> tuple[bool, str]:
         cfg = getattr(self.engine, "config", {}) or {}
@@ -314,7 +481,7 @@ class WorkflowOrchestrator:
             "OPEN_NOTEPAD":         ("open_application", {"app": "notepad"}),
             "OPEN_STUDY_FOLDER":    ("open_folder", {"path_config_key": "study_folder"}),
             "STUDENT_SEARCH_TOPIC": ("search_google", {"query": query}),
-            "STUDENT_EDU_YOUTUBE":  ("search_youtube", {"query": query or "educational videos"}),
+            "STUDENT_EDU_YOUTUBE":  ("search_youtube", {"query": self._educational_query(query)}),
             "CREATE_STUDY_NOTE":    ("create_study_note", {"note_text": note_text}),
             "READ_DOCUMENT":        ("read_document", {"file_name": file_name or target_path}),
             "SET_STUDY_REMINDER":   ("set_reminder", {"duration_seconds": duration_seconds or 1500, "reminder_text": reminder_text or "Study Reminder"}),
@@ -346,9 +513,15 @@ class WorkflowOrchestrator:
                 "keys": entities.get("keys"),
                 "type_text": entities.get("type_text"),
             }),
+            # Rule-handled extras
+            "ASK_CHATGPT":          ("ask_chatgpt", {"prompt": entities.get("ai_prompt") or ""}),
+            "SUMMARIZE_YOUTUBE":    ("summarize_youtube", {"query": query}),
+            "SKIP_MEDIA":           ("skip_media", {"seconds": duration_seconds or 10, "back": entities.get("skip_back")}),
+            "OPEN_RECYCLE_BIN":     ("open_recycle_bin", {}),
+            "EMPTY_RECYCLE_BIN":    ("empty_recycle_bin", {}),
             # Legacy aliases
             "OPEN_CHROME":          ("open_chrome", {"url": cfg.get("google_url", "https://www.google.com")}),
-            "OPEN_TERMINAL":        ("open_terminal", {}),
+            "OPEN_TERMINAL":        ("open_terminal", {"path_config_key": "project_folder"}),
             "OPEN_DOWNLOADS":       ("open_file_explorer", {"target_path": "downloads"}),
         }
 
@@ -373,13 +546,23 @@ class WorkflowOrchestrator:
             print(f"[Orchestrator] DB session start error: {e}")
             return None
 
-    def _end_session(self, session_id, completed: bool = True):
+    def _end_session(self, session_id, completed: bool = True) -> int:
         if session_id is None:
-            return
+            return 0
+        self._resume_clock(session_id)
+        self._started_at.pop(session_id, None)
+        tracker = self._windows.pop(session_id, None)
+        if tracker is not None:
+            try:
+                self._closed_windows += tracker.close()
+            except Exception as e:
+                print(f"[Orchestrator] Could not close the session windows: {e}")
+        paused = self._pause_total.pop(session_id, 0.0)
         try:
-            end_session(session_id, completed=completed)
+            return end_session(session_id, completed=completed, paused_seconds=paused)
         except Exception as e:
             print(f"[Orchestrator] DB session end error: {e}")
+            return 0
 
     def _log_command(self, raw_text: str, intent: str, confidence: float):
         try:

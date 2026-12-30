@@ -1,11 +1,24 @@
 # database/db.py — SQLite persistence layer with safe concurrency & helpers
 
+import json
 import os
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta
 
 DB_PATH = os.path.join(os.path.dirname(__file__), "iawos.db")
+
+# Weights of the cumulative productivity score S = sum(w_j * D_j), D_j in hours
+PRODUCTIVITY_WEIGHTS = {
+    "STUDY_WORKFLOW": 1.0,
+    "CODING_WORKFLOW": 1.0,
+    "ASSIGNMENT_WORKFLOW": 0.9,
+    "BREAK_WORKFLOW": 0.1,
+}
+# END_SESSION rows were written by early versions; they are not work sessions
+_NOT_A_SESSION = "END_SESSION"
+# No single session realistically lasts longer than this
+MAX_SESSION_SECONDS = 12 * 3600
 
 
 def get_connection(db_path: str | None = None) -> sqlite3.Connection:
@@ -111,8 +124,10 @@ def start_session(workflow_type: str, db_path: str | None = None) -> int:
         return int(cur.lastrowid)
 
 
-def end_session(session_id: int, completed: bool = True, db_path: str | None = None) -> int:
-    """Close a session, compute duration_seconds, and return the duration."""
+def end_session(
+    session_id: int, completed: bool = True, db_path: str | None = None, paused_seconds: float = 0,
+) -> int:
+    """Close a session and return its duration in seconds, without the paused time."""
     now = datetime.now().isoformat()
     with db_session(db_path) as conn:
         row = conn.execute(
@@ -120,6 +135,7 @@ def end_session(session_id: int, completed: bool = True, db_path: str | None = N
             (session_id,),
         ).fetchone()
         duration = _compute_duration_seconds(row["start_time"], now) if row else 0
+        duration = max(0, int(duration - paused_seconds))
         conn.execute(
             """
             UPDATE sessions
@@ -151,6 +167,101 @@ def close_open_sessions(db_path: str | None = None) -> int:
         return len(rows)
 
 
+def repair_sessions(db_path: str | None = None) -> int:
+    """Fix sessions that the app never closed properly. Run once at startup.
+
+    A session left open by a crash used to be closed days later with the whole gap
+    counted as focus time. The real end is unknown, so the last command logged before
+    the next session is used. That is the latest moment the session was surely active.
+    """
+    with db_session(db_path) as conn:
+        rows = conn.execute(
+            "SELECT session_id, start_time, end_time, duration_seconds FROM sessions ORDER BY session_id"
+        ).fetchall()
+        fixed = 0
+        for i, row in enumerate(rows):
+            start, end, duration = row["start_time"], row["end_time"], row["duration_seconds"]
+            if end is not None and duration is None:
+                duration = _compute_duration_seconds(start, end)
+                if duration <= MAX_SESSION_SECONDS:
+                    conn.execute(
+                        "UPDATE sessions SET duration_seconds=? WHERE session_id=?", (duration, row["session_id"])
+                    )
+                    fixed += 1
+                    continue
+            if end is not None and duration <= MAX_SESSION_SECONDS:
+                continue
+            limit = (datetime.fromisoformat(start) + timedelta(seconds=MAX_SESSION_SECONDS)).isoformat()
+            later = [r["start_time"] for r in rows[i + 1:] if r["start_time"] > start]
+            if later:
+                limit = min(limit, min(later))
+            last = conn.execute(
+                "SELECT MAX(timestamp) AS t FROM commands WHERE timestamp >= ? AND timestamp < ?", (start, limit)
+            ).fetchone()["t"] or start
+            conn.execute(
+                "UPDATE sessions SET end_time=?, duration_seconds=?, completed_flag=0 WHERE session_id=?",
+                (last, _compute_duration_seconds(start, last), row["session_id"]),
+            )
+            fixed += 1
+        return fixed
+
+
+def _hours_by_workflow(conn, since: str | None = None) -> dict[str, float]:
+    where, args = "WHERE duration_seconds IS NOT NULL", []
+    if since:
+        where += " AND start_time >= ?"
+        args.append(since)
+    rows = conn.execute(
+        f"SELECT workflow_type, SUM(duration_seconds) AS s FROM sessions {where} GROUP BY workflow_type", args
+    ).fetchall()
+    return {r["workflow_type"]: (r["s"] or 0) / 3600.0 for r in rows}
+
+
+def get_productivity_score(today_only: bool = False, db_path: str | None = None) -> float:
+    """Cumulative weighted productivity score over finished sessions."""
+    since = datetime.now().strftime("%Y-%m-%d") if today_only else None
+    with db_session(db_path) as conn:
+        hours = _hours_by_workflow(conn, since)
+    return sum(PRODUCTIVITY_WEIGHTS.get(wf, 0.0) * h for wf, h in hours.items())
+
+
+# ── Per-device settings and usability survey (user_config table) ─────────────
+
+def set_user_config(key: str, value: str, db_path: str | None = None) -> None:
+    with db_session(db_path) as conn:
+        conn.execute(
+            "INSERT INTO user_config (config_key, config_value) VALUES (?, ?) "
+            "ON CONFLICT(config_key) DO UPDATE SET config_value=excluded.config_value",
+            (key, str(value)),
+        )
+
+
+def get_user_config(prefix: str = "", db_path: str | None = None) -> dict[str, str]:
+    with db_session(db_path) as conn:
+        rows = conn.execute("SELECT config_key, config_value FROM user_config ORDER BY config_key").fetchall()
+    return {r["config_key"]: r["config_value"] for r in rows if r["config_key"].startswith(prefix)}
+
+
+def sus_score(answers: list[int]) -> float:
+    """System Usability Scale: ten answers from 1 to 5 give a score from 0 to 100."""
+    if len(answers) != 10 or any(a not in (1, 2, 3, 4, 5) for a in answers):
+        raise ValueError("SUS needs ten answers between 1 and 5.")
+    return 2.5 * sum((a - 1) if i % 2 == 0 else (5 - a) for i, a in enumerate(answers))
+
+
+def add_sus_response(answers: list[int], db_path: str | None = None) -> float:
+    score = sus_score(answers)
+    payload = json.dumps({"answers": answers, "score": score})
+    set_user_config(f"sus_{datetime.now().isoformat()}", payload, db_path=db_path)
+    return score
+
+
+def get_sus_summary(db_path: str | None = None) -> tuple[int, float | None]:
+    """Return (number of responses, mean score)."""
+    scores = [json.loads(v)["score"] for v in get_user_config("sus_", db_path=db_path).values()]
+    return len(scores), (sum(scores) / len(scores) if scores else None)
+
+
 def get_session_summary(db_path: str | None = None) -> list[dict]:
     """Return aggregate count and total duration grouped by workflow_type."""
     with db_session(db_path) as conn:
@@ -161,9 +272,11 @@ def get_session_summary(db_path: str | None = None) -> list[dict]:
                    COALESCE(SUM(duration_seconds), 0) AS total_seconds,
                    SUM(CASE WHEN completed_flag=1 THEN 1 ELSE 0 END) AS completed_count
             FROM sessions
+            WHERE workflow_type != ?
             GROUP BY workflow_type
             ORDER BY count DESC
-            """
+            """,
+            (_NOT_A_SESSION,),
         ).fetchall()
         return [dict(r) for r in rows]
 
@@ -226,11 +339,11 @@ def get_today_stats(db_path: str | None = None) -> dict:
         session_row = conn.execute(
             """
             SELECT COUNT(*) AS cnt,
-                   COALESCE(SUM(duration_seconds), 0) AS total_sec
+                   COALESCE(SUM(CASE WHEN workflow_type != 'BREAK_WORKFLOW' THEN duration_seconds END), 0) AS total_sec
             FROM sessions
-            WHERE start_time LIKE ?
+            WHERE start_time LIKE ? AND workflow_type != ?
             """,
-            (like_pattern,),
+            (like_pattern, _NOT_A_SESSION),
         ).fetchone()
 
         cmd_row = conn.execute(

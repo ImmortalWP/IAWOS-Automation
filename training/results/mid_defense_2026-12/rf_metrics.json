@@ -1,0 +1,16 @@
+{
+  "model_name": "Random Forest (TF-IDF Pipeline)",
+  "num_classes": 36,
+  "train_samples": 954,
+  "val_samples": 204,
+  "test_samples": 205,
+  "total_train_seconds": 1.1070854663848877,
+  "avg_inference_latency_ms": 67.17506170272827,
+  "val_accuracy": 0.8137254901960784,
+  "val_f1_macro": 0.8128915066415066,
+  "test_accuracy": 0.8146341463414634,
+  "test_precision_macro": 0.8526134359467692,
+  "test_recall_macro": 0.8152777777777778,
+  "test_f1_macro": 0.8103975447306201,
+  "test_errors": 38
+}

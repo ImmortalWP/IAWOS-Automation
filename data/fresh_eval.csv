@@ -1,0 +1,58 @@
+text,intent
+get me into study mode for tonight,STUDY_WORKFLOW
+kick off my revision time,STUDY_WORKFLOW
+set things up so i can program,CODING_WORKFLOW
+begin a coding session please,CODING_WORKFLOW
+help me get going on my homework,ASSIGNMENT_WORKFLOW
+start the assignment session,ASSIGNMENT_WORKFLOW
+i could use a breather,BREAK_WORKFLOW
+let me take five,BREAK_WORKFLOW
+finish the coding session,END_SESSION
+i am done working for today,END_SESSION
+i need the calculator,OPEN_CALCULATOR
+pull up the calculator app,OPEN_CALCULATOR
+open up a notepad window,OPEN_NOTEPAD
+show my study folder,OPEN_STUDY_FOLDER
+take me to the folder with my study files,OPEN_STUDY_FOLDER
+look up the study topic photosynthesis,STUDENT_SEARCH_TOPIC
+search for the academic topic game theory,STUDENT_SEARCH_TOPIC
+find a youtube lecture about linked lists,STUDENT_EDU_YOUTUBE
+show youtube tutorials on matrix multiplication,STUDENT_EDU_YOUTUBE
+write a study note about ohms law,CREATE_STUDY_NOTE
+make a new study note on recursion,CREATE_STUDY_NOTE
+read chapter3.pdf to me,READ_DOCUMENT
+summarize the file thesis.pdf,READ_DOCUMENT
+remind me in 10 minutes to drink water,SET_STUDY_REMINDER
+set a reminder for 45 minutes to revise,SET_STUDY_REMINDER
+which day is it today,GET_DATE_TIME
+open the google homepage,OPEN_GOOGLE
+google search for laptop reviews,SEARCH_GOOGLE
+search google for cheap flights,SEARCH_GOOGLE
+search youtube for cat videos,SEARCH_YOUTUBE
+look for guitar covers on youtube,SEARCH_YOUTUBE
+show me my inbox,OPEN_GMAIL
+open stack overflow,OPEN_WEBSITE
+go to the wikipedia website,OPEN_WEBSITE
+search the internet for election results,WEB_SEARCH_INFO
+find information online about electric cars,WEB_SEARCH_INFO
+open the url https://python.org,OPEN_URL
+go to www.example.org,OPEN_URL
+search and summarize climate change,SEARCH_AND_SUMMARIZE
+give me a web summary of black holes,SEARCH_AND_SUMMARIZE
+open microsoft word,OPEN_APP
+start the discord app,OPEN_APP
+close google chrome,CLOSE_APP
+quit spotify,CLOSE_APP
+show me the file explorer,OPEN_FILE_EXPLORER
+open my documents folder,OPEN_FILE_EXPLORER
+make a folder called physics,CREATE_FOLDER
+create a new folder named lab two,CREATE_FOLDER
+make a text file called ideas.txt,CREATE_TEXT_FILE
+create a blank text file,CREATE_TEXT_FILE
+set the volume to 40 percent,ADJUST_VOLUME
+open the file budget.xlsx,OPEN_FILE_OR_DIR
+open folder D:/Projects,OPEN_FILE_OR_DIR
+press the enter key,GUI_AUTOMATION
+scroll down a bit,GUI_AUTOMATION
+who is the president of france,UNKNOWN
+i had pasta for lunch,UNKNOWN

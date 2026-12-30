@@ -1,5 +1,6 @@
 # core/classifier.py — Hybrid Intent Classifier (BERT + Semantic + RF + Keyword)
 # Priority tiers:
+#   0. Command guard for close/stop/pause and commands without a trained class
 #   1. Fine-tuned BERT (`models/bert_intent_classifier/`) with confidence + top-2 margin check
 #   2. Semantic Embedding classifier (`all-MiniLM-L6-v2` + LogReg / centroids)
 #   3. Random Forest (TF-IDF Pipeline)
@@ -9,11 +10,13 @@
 import json
 import os
 import re
+import threading
 from datetime import datetime
 
 import joblib
 import numpy as np
 
+from core.command_rules import is_unsafe_guess, match_exact_open, match_guard, match_structure
 from core.nlp import normalize_text
 
 # Confidence & ambiguity defaults for BERT inference
@@ -133,7 +136,7 @@ _KEYWORD_PATTERNS_RAW = {
         "words": [],
     },
     "OPEN_FILE_EXPLORER": {
-        "strong": ["open file explorer", "launch explorer", "open downloads", "open documents folder", "this pc"],
+        "strong": ["open file explorer", "launch explorer", "open downloads", "show downloads", "downloads folder", "open documents folder", "this pc"],
         "words": ["explorer"],
     },
     "CREATE_FOLDER": {
@@ -160,18 +163,11 @@ _KEYWORD_PATTERNS_RAW = {
         "strong": ["scroll down", "scroll up", "press enter", "press escape", "double click", "right click", "select all", "switch window"],
         "words": [],
     },
-    # Backwards-compatible aliases
-    "OPEN_CHROME": {
-        "strong": ["open chrome", "launch chrome", "start chrome", "chrome browser"],
-        "words": ["chrome"],
-    },
-    "OPEN_TERMINAL": {
-        "strong": ["open terminal", "launch terminal", "open cmd", "open powershell", "command prompt"],
-        "words": ["terminal", "powershell"],
-    },
-    "OPEN_DOWNLOADS": {
-        "strong": ["open downloads", "show downloads", "downloads folder"],
-        "words": [],
+    # Chrome, terminal and downloads use the same labels as the training data
+    "OPEN_APP": {
+        "strong": ["open chrome", "launch chrome", "start chrome", "chrome browser",
+                   "open terminal", "launch terminal", "open cmd", "open powershell", "command prompt"],
+        "words": ["chrome", "terminal", "powershell"],
     },
 }
 
@@ -206,6 +202,8 @@ class IntentClassifier:
         self.rf_model = None
         self.vectorizer = None
         self.label_encoder = None
+        self._rf_paths = None                # set while the forest is on disk but not loaded yet
+        self._rf_lock = threading.Lock()
 
         self.semantic_clf = None
         self.semantic_label_encoder = None
@@ -213,7 +211,7 @@ class IntentClassifier:
         self.semantic_labels = None
 
         self._load_bert(os.path.join(model_dir, "bert_intent_classifier"))
-        self._load_rf(os.path.join(model_dir, "rf_baseline"))
+        self._find_rf(os.path.join(model_dir, "rf_baseline"))
         self._load_semantic(os.path.join(model_dir, "rf_baseline"))
 
         parts = []
@@ -221,7 +219,7 @@ class IntentClassifier:
             parts.append("bert")
         if self.semantic_clf is not None or self.semantic_centroids is not None:
             parts.append("semantic")
-        if self.rf_model is not None:
+        if self._rf_paths is not None:
             parts.append("rf")
         parts.append("keyword")
         self.mode = "+".join(parts)
@@ -248,19 +246,28 @@ class IntentClassifier:
             print(f"[Classifier] BERT load skipped: {e}")
             self.bert_model = None
 
-    def _load_rf(self, rf_dir: str):
+    def _find_rf(self, rf_dir: str):
+        """Note where the forest is. It takes 150 MB and is rarely needed, so it loads on first use."""
         m_path = os.path.join(rf_dir, "rf_model.pkl")
         v_path = os.path.join(rf_dir, "tfidf_vectorizer.pkl")
         l_path = os.path.join(rf_dir, "label_encoder.pkl")
         if not (os.path.exists(m_path) and os.path.exists(v_path) and os.path.exists(l_path)):
             return
-        try:
-            self.rf_model = joblib.load(m_path)
-            self.vectorizer = joblib.load(v_path)
-            self.label_encoder = joblib.load(l_path)
-            print("[Classifier] Loaded Random Forest (TF-IDF) model.")
-        except Exception as e:
-            print(f"[Classifier] RF load failed: {e}")
+        self._rf_paths = (m_path, v_path, l_path)
+
+    def _load_rf(self):
+        with self._rf_lock:
+            if self._rf_paths is None:
+                return
+            m_path, v_path, l_path = self._rf_paths
+            self._rf_paths = None            # one attempt only, also when it fails
+            try:
+                self.vectorizer = joblib.load(v_path)
+                self.label_encoder = joblib.load(l_path)
+                self.rf_model = joblib.load(m_path)
+                print("[Classifier] Loaded Random Forest (TF-IDF) model.")
+            except Exception as e:
+                print(f"[Classifier] RF load failed: {e}")
 
     def _load_semantic(self, model_dir: str):
         clf_path = os.path.join(model_dir, "semantic_clf.pkl")
@@ -309,6 +316,7 @@ class IntentClassifier:
             return None, 0.0, 0.0
 
     def _predict_rf(self, text: str):
+        self._load_rf()
         if self.rf_model is None or self.vectorizer is None:
             return None, 0.0
         try:
@@ -349,6 +357,10 @@ class IntentClassifier:
         if ctrl is not None:
             return ctrl, 0.96
 
+        structured = match_structure(text)
+        if structured is not None:
+            return structured, 0.93
+
         best_intent = None
         best_score = 0.0
         for intent, patterns in COMPILED_KEYWORD_PATTERNS.items():
@@ -364,6 +376,8 @@ class IntentClassifier:
         return best_intent, best_score
 
     def _finalize(self, intent: str, conf: float, method: str, text_clean: str, return_method: bool):
+        if is_unsafe_guess(intent, text_clean):
+            intent, conf, method = "UNKNOWN", 0.0, "Safety check"
         ts = datetime.now().strftime("%H:%M:%S")
         self.last_method = method
         print(f"[{ts}] [Classifier] Intent: {intent} | Confidence: {conf:.2f} | Method: {method} | Text: '{text_clean}'")
@@ -384,6 +398,10 @@ class IntentClassifier:
         ctrl_intent = self._match_study_control(text_clean)
         if ctrl_intent is not None:
             return self._finalize(ctrl_intent, 0.96, "Study control", text_clean, return_method)
+
+        guard_intent = match_guard(text_clean) or match_exact_open(text_clean)
+        if guard_intent is not None:
+            return self._finalize(guard_intent, 0.96, "Command guard", text_clean, return_method)
 
         # Tier 0: Fine-tuned BERT primary model (with confidence & ambiguity guard)
         bert_intent, bert_conf, bert_margin = self._predict_bert(text_clean)
@@ -407,13 +425,13 @@ class IntentClassifier:
                 return self._finalize(kw_intent, kw_conf, "Keyword (disambiguated)", text_clean, return_method)
 
         # Tier 1: Semantic + RF + Keyword fallback (also handles ambiguous BERT)
-        rf_intent, rf_conf = self._predict_rf(text_clean)
         sem_intent, sem_conf = self._predict_semantic(embedding)
 
         if kw_intent and kw_conf >= 0.85:
             return self._finalize(kw_intent, kw_conf, "Keyword (strong)", text_clean, return_method)
         if sem_intent and sem_conf >= 0.55 and sem_intent != "UNKNOWN":
             return self._finalize(sem_intent, sem_conf, "Semantic", text_clean, return_method)
+        rf_intent, rf_conf = self._predict_rf(text_clean)
         if rf_intent and rf_conf >= 0.55 and rf_intent != "UNKNOWN":
             return self._finalize(rf_intent, rf_conf, "RF", text_clean, return_method)
         if sem_intent == "UNKNOWN" and sem_conf >= 0.50:

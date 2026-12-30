@@ -10,7 +10,7 @@ import sys
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PROJECT_ROOT)
 
-from database.db import init_db
+from database.db import init_db, repair_sessions
 
 DEFAULT_CONFIG = {
     "whisper_model": "small.en",
@@ -63,36 +63,9 @@ def save_config(config: dict, path: str = "config.json") -> None:
         json.dump(config, f, indent=2)
 
 
-def main():
-    print("=" * 60)
-    print("  IAWOS — Intelligent AI Windows Operating System")
-    print("  Desktop Voice Assistant (BERT + Whisper + Playwright)")
-    print("=" * 60)
-
-    print("\n[1/6] Initializing database...")
-    init_db()
-
-    print("[2/6] Loading configuration...")
-    config = load_config()
-    config_path = os.path.join(PROJECT_ROOT, "config.json")
-
-    asr = None
-    whisper_model = config.get("whisper_model", "small.en")
-    print(f"[3/6] Loading ASR module ({whisper_model})...")
-    try:
-        from core.asr import ASRModule
-        asr = ASRModule(
-            model_size=whisper_model,
-            device=config.get("whisper_device", "cpu"),
-            compute_type=config.get("whisper_compute_type", "int8"),
-            beam_size=int(config.get("whisper_beam_size", 5)),
-            vad_filter=bool(config.get("whisper_vad_filter", True)),
-            no_speech_threshold=float(config.get("whisper_no_speech_threshold", 0.6)),
-        )
-    except Exception as e:
-        print(f"[ASR] Unavailable ({e}). Text input still available.")
-
-    print("[4/6] Loading NLP processor...")
+def load_language(config: dict):
+    """Load what understands a command. Returns (nlp, classifier); a part that fails is None."""
+    print("[Models] Loading NLP processor and hybrid BERT intent classifier...")
     nlp = None
     try:
         from core.nlp import NLPProcessor
@@ -100,7 +73,6 @@ def main():
     except Exception as e:
         print(f"[NLP] Fallback to normalization-only ({e}).")
 
-    print("[5/6] Loading Hybrid BERT Intent Classifier, TTS & Orchestrator...")
     classifier = None
     try:
         from core.classifier import IntentClassifier
@@ -110,7 +82,46 @@ def main():
         )
     except Exception as e:
         print(f"[Classifier] Failed to load: {e}")
+    return nlp, classifier
 
+
+def load_voice(config: dict):
+    """Load Whisper. Returns None when voice input cannot be used."""
+    whisper_model = config.get("whisper_model", "small.en")
+    print(f"[Models] Loading ASR module ({whisper_model})...")
+    try:
+        from core.asr import ASRModule
+        return ASRModule(
+            model_size=whisper_model,
+            device=config.get("whisper_device", "cpu"),
+            compute_type=config.get("whisper_compute_type", "int8"),
+            beam_size=int(config.get("whisper_beam_size", 5)),
+            vad_filter=bool(config.get("whisper_vad_filter", True)),
+            no_speech_threshold=float(config.get("whisper_no_speech_threshold", 0.6)),
+            input_device=config.get("microphone"),
+        )
+    except Exception as e:
+        print(f"[ASR] Unavailable ({e}). Text input still available.")
+        return None
+
+
+def main():
+    print("=" * 60)
+    print("  IAWOS — Intelligent AI Windows Operating System")
+    print("  Desktop Voice Assistant (BERT + Whisper + Playwright)")
+    print("=" * 60)
+
+    print("\n[1/4] Initializing database...")
+    init_db()
+    repaired = repair_sessions()
+    if repaired:
+        print(f"[DB] Corrected the times of {repaired} session(s) that were never closed.")
+
+    print("[2/4] Loading configuration...")
+    config = load_config()
+    config_path = os.path.join(PROJECT_ROOT, "config.json")
+
+    print("[3/4] Loading TTS & Orchestrator...")
     tts = None
     try:
         from core.tts import TTSModule
@@ -130,22 +141,22 @@ def main():
     except Exception as e:
         print(f"[Orchestrator] Failed to load: {e}")
 
-    print("\n[6/6] Launching desktop application...")
-    print("[IAWOS] System ready.\n")
+    print("\n[4/4] Launching desktop application. The AI models load behind the window.\n")
     try:
         from gui.main_window import create_app
-        app = create_app(
-            asr=asr,
-            nlp=nlp,
-            classifier=classifier,
-            orchestrator=orchestrator,
-            config=config,
-            config_path=config_path,
-        )
-        app.mainloop()
     except ImportError as e:
-        print(f"[GUI] customtkinter not installed ({e}). Falling back to CLI mode...")
-        _run_cli_mode(asr, nlp, classifier, orchestrator)
+        print(f"[GUI] Failed to import GUI dependencies ({e}). Falling back to CLI mode...")
+        nlp, classifier = load_language(config)
+        _run_cli_mode(load_voice(config), nlp, classifier, orchestrator)
+        return
+    app = create_app(
+        orchestrator=orchestrator,
+        config=config,
+        config_path=config_path,
+        load_language=lambda: load_language(config),
+        load_voice=lambda: load_voice(config),
+    )
+    app.mainloop()
 
 
 def _run_cli_mode(asr, nlp, classifier, orchestrator):
@@ -183,6 +194,8 @@ def _run_cli_mode(asr, nlp, classifier, orchestrator):
         print(f"[Pipeline] Intent={intent} ({conf:.2f}, via {method}) | Entities={entities}")
         if orchestrator:
             orchestrator.dispatch(intent, conf, raw_text, entities=entities)
+    if orchestrator:
+        orchestrator.shutdown()
 
 
 if __name__ == "__main__":

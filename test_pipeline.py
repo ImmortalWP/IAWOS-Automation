@@ -84,9 +84,9 @@ def run_tests():
         ("prepare assignment", "ASSIGNMENT_WORKFLOW"),
         ("open youtube", "OPEN_YOUTUBE"),
         ("take screenshot", "TAKE_SCREENSHOT"),
-        ("open chrome", "OPEN_CHROME"),
-        ("open terminal", "OPEN_TERMINAL"),
-        ("open downloads", "OPEN_DOWNLOADS"),
+        ("open chrome", "OPEN_APP"),
+        ("open terminal", "OPEN_APP"),
+        ("open downloads", "OPEN_FILE_EXPLORER"),
         ("take a break", "BREAK_WORKFLOW"),
         ("search google", "SEARCH_GOOGLE"),
         ("open chatgpt", "OPEN_CHATGPT"),
@@ -122,23 +122,26 @@ def run_tests():
                     self.config = cfg
                     self.calls = []
 
-                def execute(self, action, params):
+                def execute_with_message(self, action, params):
                     self.calls.append((action, params))
                     if action == "close_sessions":
                         db_mod.close_open_sessions()
-                    return True
+                    return True, "ok"
 
             dummy = DummyEngine(config)
             orch = WorkflowOrchestrator(dummy)
 
-            # Dispatch coding session -> must create EXACTLY 1 completed session row with duration_seconds
+            # A coding session opens one row that stays open until "end session"
             ok, steps = orch.dispatch("CODING_WORKFLOW", 0.95, "start coding session")
             check("CODING_WORKFLOW dispatch succeeds", ok and len(steps) == 4, f"steps={len(steps)}")
 
             sessions = db_mod.get_recent_sessions()
             check("No duplicate session rows created", len(sessions) == 1, f"count={len(sessions)}")
+            check("Coding session stays open while working", sessions[0]["end_time"] is None)
+            orch.dispatch("END_SESSION", 0.95, "end session")
+            sessions = db_mod.get_recent_sessions()
             check(
-                "Session row has end_time, completed_flag=1, duration_seconds>=0",
+                "Ended session has end_time, completed_flag=1, duration_seconds>=0",
                 sessions[0]["end_time"] is not None
                 and sessions[0]["completed_flag"] == 1
                 and sessions[0]["duration_seconds"] is not None,
@@ -157,8 +160,8 @@ def run_tests():
             # Test SEARCH_GOOGLE entity query forwarding
             ok_q, _ = orch.dispatch("SEARCH_GOOGLE", 0.90, "search google for python", entities={"query": "python"})
             check(
-                "SEARCH_GOOGLE uses extracted query URL",
-                ok_q and any("q=python" in str(p.get("url", "")) for a, p in dummy.calls if a == "open_browser_url"),
+                "SEARCH_GOOGLE uses extracted query",
+                ok_q and dummy.calls[-1] == ("search_google", {"query": "python"}),
                 str(dummy.calls[-1]),
             )
 

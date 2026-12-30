@@ -5,6 +5,7 @@
 
 import json
 import os
+import re
 import sys
 from collections import Counter
 
@@ -14,7 +15,29 @@ from sklearn.model_selection import train_test_split
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, PROJECT_ROOT)
 
+from core import nlp as nlp_mod
 from core.nlp import normalize_text
+
+# App-name synonyms that the live normalizer merges ("calc" -> "calculator").
+# The dataset keeps them as separate phrasings; train_bert.py applies the live
+# normalizer when it loads the splits, so training text always matches live text.
+_DATASET_KEEPS = ("calc", "windows explorer")
+
+
+def dataset_text(text: str) -> str:
+    """Normalize a phrase for the dataset without merging app-name synonyms."""
+    saved_corrections = nlp_mod.CORRECTIONS
+    saved_punct = nlp_mod.PUNCT_KEEP_TECH
+    try:
+        nlp_mod.CORRECTIONS = [
+            (pat, repl) for pat, repl in saved_corrections
+            if not any(k == pat.pattern.strip("\\b") for k in _DATASET_KEEPS)
+        ]
+        nlp_mod.PUNCT_KEEP_TECH = re.compile(r"[^\w\s+#.\-]")
+        return normalize_text(text)
+    finally:
+        nlp_mod.CORRECTIONS = saved_corrections
+        nlp_mod.PUNCT_KEEP_TECH = saved_punct
 
 DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 SPLITS_DIR = os.path.join(DATA_DIR, "splits")
@@ -1401,6 +1424,10 @@ INTENT_DATA: dict[str, tuple[str, list[tuple[str, dict]]]] = {
 }
 
 
+# Decided by explicit rules in core/classifier.py, so they are not trained classes.
+RULE_HANDLED_INTENTS = {"STOP_STUDY_SESSION", "PAUSE_STUDY_SESSION", "RESUME_STUDY_SESSION"}
+
+
 def build_dataset():
     os.makedirs(SPLITS_DIR, exist_ok=True)
     rows = []
@@ -1414,7 +1441,7 @@ def build_dataset():
             label = str(r["label"]).strip()
             if label not in INTENT_DATA:
                 continue
-            norm = normalize_text(text)
+            norm = dataset_text(text)
             if not norm or norm in seen_norm:
                 continue
             seen_norm.add(norm)
@@ -1430,8 +1457,10 @@ def build_dataset():
 
     # 2. Add curated v2 utterances across all 36 intents
     for intent, (cat, samples) in INTENT_DATA.items():
+        if intent in RULE_HANDLED_INTENTS:
+            continue
         for text, entities in samples:
-            norm = normalize_text(text)
+            norm = dataset_text(text)
             if not norm or norm in seen_norm:
                 continue
             seen_norm.add(norm)

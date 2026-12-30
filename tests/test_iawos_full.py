@@ -228,7 +228,8 @@ class TestWorkflowExecutionAndE2E(unittest.TestCase):
             self.assertTrue(ok)
             mock_scroll.assert_called_once_with(-500)
 
-        with patch("core.automation.psutil.process_iter") as mock_iter:
+        with patch("core.automation.psutil.process_iter") as mock_iter, \
+                patch.object(self.engine, "_request_window_close", return_value=0):
             class FakeProc:
                 info = {"pid": 999, "name": "notepad.exe"}
                 def terminate(self_inner):

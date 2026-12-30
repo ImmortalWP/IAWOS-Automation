@@ -1,0 +1,79 @@
+[
+  {
+    "command": "Start studying session",
+    "normalized": "start studying session",
+    "predicted_intent": "STUDY_WORKFLOW",
+    "confidence": 0.95,
+    "method": "Keyword (disambiguated)",
+    "success": true,
+    "steps_completed": "4/4",
+    "exec_time_ms": 233.74,
+    "response": "Completed Start a complete study session (4/4 steps)."
+  },
+  {
+    "command": "Start study session",
+    "normalized": "start study session",
+    "predicted_intent": "STUDY_WORKFLOW",
+    "confidence": 0.9,
+    "method": "Keyword (disambiguated)",
+    "success": true,
+    "steps_completed": "4/4",
+    "exec_time_ms": 115.16,
+    "response": "Completed Start a complete study session (4/4 steps)."
+  },
+  {
+    "command": "I want to study",
+    "normalized": "study",
+    "predicted_intent": "STUDY_WORKFLOW",
+    "confidence": 0.897,
+    "method": "Semantic",
+    "success": true,
+    "steps_completed": "4/4",
+    "exec_time_ms": 323.01,
+    "response": "Completed Start a complete study session (4/4 steps)."
+  },
+  {
+    "command": "Let's begin studying",
+    "normalized": "let us begin studying",
+    "predicted_intent": "STUDY_WORKFLOW",
+    "confidence": 0.9,
+    "method": "Keyword (disambiguated)",
+    "success": true,
+    "steps_completed": "4/4",
+    "exec_time_ms": 108.55,
+    "response": "Completed Start a complete study session (4/4 steps)."
+  },
+  {
+    "command": "Activate study mode",
+    "normalized": "activate study mode",
+    "predicted_intent": "STUDY_WORKFLOW",
+    "confidence": 0.9,
+    "method": "Keyword (disambiguated)",
+    "success": true,
+    "steps_completed": "4/4",
+    "exec_time_ms": 110.17,
+    "response": "Completed Start a complete study session (4/4 steps)."
+  },
+  {
+    "command": "Prepare my study environment",
+    "normalized": "prepare my study environment",
+    "predicted_intent": "STUDY_WORKFLOW",
+    "confidence": 0.95,
+    "method": "Keyword (disambiguated)",
+    "success": true,
+    "steps_completed": "4/4",
+    "exec_time_ms": 103.29,
+    "response": "Completed Start a complete study session (4/4 steps)."
+  },
+  {
+    "command": "Begin my study session",
+    "normalized": "begin my study session",
+    "predicted_intent": "STUDY_WORKFLOW",
+    "confidence": 0.95,
+    "method": "Keyword (disambiguated)",
+    "success": true,
+    "steps_completed": "4/4",
+    "exec_time_ms": 106.28,
+    "response": "Completed Start a complete study session (4/4 steps)."
+  }
+]

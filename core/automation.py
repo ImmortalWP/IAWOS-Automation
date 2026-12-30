@@ -9,12 +9,14 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
-import webbrowser
+import time
 from datetime import datetime
 from pathlib import Path
 
-from core.web_automation import WebAutomation
+from core.session_windows import BROWSERS, SessionWindows
+from core.web_automation import WebAutomation, normalize_url
 
 try:
     import pyautogui
@@ -78,6 +80,7 @@ _CLOSE_PROCESS_NAMES = {
     "calculator": ["calculatorapp.exe", "calculator.exe", "win32calc.exe"],
     "calc": ["calculatorapp.exe", "calculator.exe", "win32calc.exe"],
     "word": ["winword.exe"],
+    "winword": ["winword.exe"],
     "excel": ["excel.exe"],
     "powerpoint": ["powerpnt.exe"],
     "paint": ["mspaint.exe"],
@@ -169,6 +172,11 @@ def resolve_executable(app_name: str, configured_path: str) -> str | None:
     if os.path.isabs(expanded) and os.path.exists(expanded):
         return expanded
     found = shutil.which(expanded)
+    if found and app_name.lower() in ("vscode", "code") and found.lower().endswith("code.cmd"):
+        # Start the program itself: the .cmd wrapper opens an extra console window
+        program = os.path.join(os.path.dirname(os.path.dirname(found)), "Code.exe")
+        if os.path.exists(program):
+            return program
     if found:
         return found
     if sys.platform == "win32":
@@ -194,6 +202,7 @@ class AutomationEngine:
         self.last_message = ""
         self._timer_lock = threading.Lock()
         self.active_timer: dict | None = None
+        self._tracker: SessionWindows | None = None   # set only while a session is starting
 
     def execute(self, action: str, params: dict) -> bool:
         ok, msg = self.execute_with_message(action, params)
@@ -234,6 +243,11 @@ class AutomationEngine:
             "search_google":       self._search_google,
             "search_youtube":      self._search_youtube,
             "search_and_summarize": self._search_and_summarize,
+            "ask_chatgpt":         self._ask_chatgpt,
+            "summarize_youtube":   self._summarize_youtube,
+            "skip_media":          self._skip_media,
+            "open_recycle_bin":    self._open_recycle_bin,
+            "empty_recycle_bin":   self._empty_recycle_bin,
         }
         handler = handlers.get(action)
         if not handler:
@@ -258,13 +272,44 @@ class AutomationEngine:
         else:
             subprocess.Popen(["xdg-open", folder_path])
 
+    # ── Session windows ─────────────────────────────────────────────────────
+    def begin_session_windows(self) -> SessionWindows | None:
+        """Start remembering which windows the next steps open."""
+        if sys.platform != "win32":
+            return None
+        browser = resolve_executable("chrome", self.config.get("chrome_path", "chrome"))
+        if not browser or os.path.basename(browser).lower() not in BROWSERS:
+            browser = resolve_executable("edge", "msedge")
+        self._tracker = SessionWindows(browser)
+        return self._tracker
+
+    def finish_session_windows(self) -> None:
+        if self._tracker is not None:
+            self._tracker.watch()
+            self._tracker = None
+
+    def _expect_window(self, *programs: str) -> None:
+        if self._tracker is not None:
+            self._tracker.expect(*programs)
+
+    def _open_page(self, url: str) -> tuple[bool, str]:
+        """During a session start, use the session's own browser window."""
+        page = normalize_url(url)
+        if self._tracker is not None and page:
+            try:
+                if self._tracker.open_url(page):
+                    return True, f"Opened {page}."
+            except OSError as e:
+                print(f"[Automation] Session browser failed ({e}); using the default browser.")
+        return self.web.open_url(url)
+
     # ── Applications ────────────────────────────────────────────────────────
     def _open_application(self, params: dict) -> tuple[bool, str]:
         app = (params.get("app") or "").strip().lower()
         if not app:
             return False, "Please specify which application to open."
         if app == "terminal":
-            return self._open_terminal({})
+            return self._open_terminal({"path_config_key": "project_folder"})
 
         args = list(params.get("args", []))
         alias_target = _APP_ALIASES.get(app, app)
@@ -274,7 +319,7 @@ class AutomationEngine:
         if resolved is None:
             # Practical web fallback for Notion when the desktop app is not installed
             if app == "notion":
-                ok, _ = self.web.open_url(self.config.get("notion_url", "https://www.notion.so"))
+                ok, _ = self._open_page(self.config.get("notion_url", "https://www.notion.so"))
                 if ok:
                     msg = "Notion desktop app not found; opened Notion Web in browser."
                     print(f"[Automation] {msg}")
@@ -283,6 +328,7 @@ class AutomationEngine:
             print(f"[Automation] {msg}")
             return False, msg
 
+        self._expect_window(*_CLOSE_PROCESS_NAMES.get(app, [os.path.basename(resolved)]))
         if app in ("vscode", "code"):
             project_folder = os.path.expanduser(self.config.get("project_folder", ""))
             if project_folder:
@@ -318,14 +364,22 @@ class AutomationEngine:
         if not HAS_PSUTIL:
             return False, "psutil is not installed; cannot close running applications."
 
-        candidates = set(_CLOSE_PROCESS_NAMES.get(app, [f"{app}.exe", app]))
+        # Exact names only: a prefix match on "msedge" also hits msedgewebview2.exe,
+        # which other programs depend on.
+        candidates = set(_CLOSE_PROCESS_NAMES.get(app, [f"{app}.exe"]))
+        procs = [
+            p for p in psutil.process_iter(["pid", "name"])
+            if (p.info.get("name") or "").lower() in candidates
+        ]
+        # Ask the windows to close first, so the app can offer to save unsaved work
+        windows = self._request_window_close({p.info["pid"] for p in procs})
+        if windows:
+            return True, f"Asked {app} to close ({windows} window(s))."
         closed = 0
-        for proc in psutil.process_iter(["pid", "name"]):
+        for proc in procs:
             try:
-                pname = (proc.info.get("name") or "").lower()
-                if pname in candidates or any(pname.startswith(c.replace(".exe", "")) for c in candidates):
-                    proc.terminate()
-                    closed += 1
+                proc.terminate()
+                closed += 1
             except (psutil.NoSuchProcess, psutil.AccessDenied):
                 continue
 
@@ -333,12 +387,35 @@ class AutomationEngine:
             return False, f"'{app}' does not appear to be running."
         return True, f"Closed {closed} process(es) for {app}."
 
+    @staticmethod
+    def _request_window_close(pids: set[int]) -> int:
+        """Send WM_CLOSE to the visible windows of these processes; return how many."""
+        if sys.platform != "win32" or not pids:
+            return 0
+        from ctypes import wintypes
+        user32 = ctypes.windll.user32
+        handles = []
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def visit(hwnd, _lparam):
+            pid = wintypes.DWORD()
+            user32.GetWindowThreadProcessId(wintypes.HWND(hwnd), ctypes.byref(pid))
+            if (pid.value in pids and user32.IsWindowVisible(wintypes.HWND(hwnd))
+                    and user32.GetWindowTextLengthW(wintypes.HWND(hwnd)) > 0):
+                handles.append(hwnd)
+            return True
+
+        user32.EnumWindows(visit, 0)
+        for hwnd in handles:
+            user32.PostMessageW(wintypes.HWND(hwnd), 0x0010, 0, 0)  # WM_CLOSE
+        return len(handles)
+
     # ── Web ─────────────────────────────────────────────────────────────────
     def _open_browser_url(self, params: dict) -> tuple[bool, str]:
         url_key = params.get("url_config_key")
         default_url = params.get("url", self.config.get("google_url", "https://google.com"))
         url = self.config.get(url_key, default_url) if url_key else default_url
-        return self.web.open_url(url)
+        return self._open_page(url)
 
     def _open_website(self, params: dict) -> tuple[bool, str]:
         return self.web.open_website(params.get("website", ""))
@@ -351,6 +428,58 @@ class AutomationEngine:
 
     def _search_and_summarize(self, params: dict) -> tuple[bool, str]:
         return self.web.search_and_summarize(params.get("query", ""))
+
+    def _ask_chatgpt(self, params: dict) -> tuple[bool, str]:
+        return self.web.ask_chatgpt(params.get("prompt", ""))
+
+    def _summarize_youtube(self, params: dict) -> tuple[bool, str]:
+        return self.web.summarize_youtube(params.get("query", ""))
+
+    def _skip_media(self, params: dict) -> tuple[bool, str]:
+        """Skip in the YouTube tab that is showing. J / L move 10 s, the arrow keys 5 s."""
+        if not HAS_PYAUTOGUI:
+            return False, "pyautogui is not installed; cannot control video playback."
+        seconds = max(5, int(params.get("seconds") or 10))
+        back = bool(params.get("back"))
+        try:
+            import pygetwindow
+            windows = [w for w in pygetwindow.getAllWindows() if "youtube" in (w.title or "").lower()]
+        except Exception as e:
+            return False, f"Could not look for the YouTube window: {e}"
+        if not windows:
+            return False, "No YouTube video is showing. Open the video tab first."
+        try:
+            if windows[0].isMinimized:
+                windows[0].restore()
+            windows[0].activate()
+        except Exception as e:
+            # Windows sometimes reports an error even though the window did come forward
+            print(f"[Automation] YouTube window activation: {e}")
+        time.sleep(0.3)
+        active = pygetwindow.getActiveWindow()
+        if active is None or "youtube" not in (active.title or "").lower():
+            return False, "Could not bring the YouTube window to the front."
+        units = round(seconds / 5)
+        for _ in range(units // 2):
+            pyautogui.press("j" if back else "l")
+        if units % 2:
+            pyautogui.press("left" if back else "right")
+        return True, f"Skipped {'back' if back else 'ahead'} {units * 5} seconds."
+
+    def _open_recycle_bin(self, params: dict) -> tuple[bool, str]:
+        if sys.platform != "win32":
+            return False, "The recycle bin is only available on Windows."
+        subprocess.Popen(["explorer.exe", "shell:RecycleBinFolder"])
+        return True, "Opened the Recycle Bin."
+
+    def _empty_recycle_bin(self, params: dict) -> tuple[bool, str]:
+        """Empty the bin. Windows shows its own confirmation dialog first."""
+        if sys.platform != "win32":
+            return False, "The recycle bin is only available on Windows."
+        result = ctypes.windll.shell32.SHEmptyRecycleBinW(None, None, 0)
+        if result == 0:
+            return True, "Recycle Bin emptied."
+        return False, "The Recycle Bin was not emptied. It is already empty or you cancelled."
 
     def _open_chrome(self, params: dict) -> tuple[bool, str]:
         url = params.get("url", self.config.get("google_url", "https://google.com"))
@@ -373,6 +502,7 @@ class AutomationEngine:
         folder_path = params.get("path") or self.config.get(config_key, os.path.expanduser("~"))
         folder_path = os.path.expanduser(os.path.expandvars(folder_path))
         os.makedirs(folder_path, exist_ok=True)
+        self._expect_window("explorer.exe")
         try:
             self._open_path_in_file_manager(folder_path)
             return True, f"Opened folder: {folder_path}."
@@ -428,12 +558,29 @@ class AutomationEngine:
         except Exception as e:
             return False, f"Failed to open '{path}': {e}"
 
+    @staticmethod
+    def _writable_dir(preferred: Path) -> Path:
+        """Return the preferred folder, or Documents / the home folder when Windows blocks it.
+
+        Controlled Folder Access can deny Python write access to the Desktop.
+        """
+        error = None
+        for folder in (preferred, Path.home() / "Documents", Path.home() / "IAWOS_Files"):
+            try:
+                folder.mkdir(parents=True, exist_ok=True)
+                with tempfile.TemporaryFile(dir=folder):
+                    return folder
+            except OSError as e:
+                error = error or e
+        raise error
+
     def _create_folder(self, params: dict) -> tuple[bool, str]:
         raw_name = params.get("name") or f"New_Folder_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         folder_name = sanitize_folder_name(raw_name)
         base_dir = Path(os.path.expanduser(params.get("base_dir", str(Path.home() / "Desktop"))))
-        path = base_dir / folder_name
         try:
+            base_dir = self._writable_dir(base_dir)
+            path = base_dir / folder_name
             path.mkdir(parents=True, exist_ok=True)
             if not params.get("silent", False):
                 self._open_path_in_file_manager(str(path))
@@ -446,9 +593,11 @@ class AutomationEngine:
         fname = sanitize_file_name(raw_name, default_ext=".txt")
         content = params.get("content", "")
         base_dir = Path(os.path.expanduser(params.get("base_dir", str(Path.home() / "Desktop"))))
-        base_dir.mkdir(parents=True, exist_ok=True)
-        path = base_dir / fname
         try:
+            base_dir = self._writable_dir(base_dir)
+            path = base_dir / fname
+            if path.exists():  # never overwrite a file the user already has
+                path = base_dir / f"{path.stem}_{datetime.now().strftime('%Y%m%d_%H%M%S')}{path.suffix}"
             path.write_text(content, encoding="utf-8")
             if not params.get("silent", False):
                 self._open_path_in_file_manager(str(path))
@@ -537,24 +686,31 @@ class AutomationEngine:
 
     # ── System Utilities ────────────────────────────────────────────────────
     def _open_terminal(self, params: dict) -> tuple[bool, str]:
+        folder = params.get("path") or self.config.get(params.get("path_config_key", ""), "")
+        folder = os.path.expanduser(os.path.expandvars(folder)) if folder else str(Path.home())
+        try:
+            os.makedirs(folder, exist_ok=True)
+        except OSError:
+            folder = str(Path.home())
         try:
             if sys.platform == "win32":
                 wt = shutil.which("wt.exe")
+                self._expect_window("windowsterminal.exe" if wt else "cmd.exe")
                 if wt:
-                    subprocess.Popen([wt])
+                    subprocess.Popen([wt, "-d", os.path.normpath(folder)])
                 else:
-                    subprocess.Popen(["cmd.exe"], creationflags=subprocess.CREATE_NEW_CONSOLE)
+                    subprocess.Popen(["cmd.exe"], cwd=folder, creationflags=subprocess.CREATE_NEW_CONSOLE)
             elif sys.platform == "darwin":
-                subprocess.Popen(["open", "-a", "Terminal"])
+                subprocess.Popen(["open", "-a", "Terminal", folder])
             else:
                 for term in ("gnome-terminal", "konsole", "xterm"):
                     path = shutil.which(term)
                     if path:
-                        subprocess.Popen([path])
+                        subprocess.Popen([path], cwd=folder)
                         break
                 else:
                     return False, "No supported Linux terminal found."
-            return True, "Opened system terminal."
+            return True, f"Opened terminal in {folder}."
         except Exception as e:
             return False, f"Terminal launch failed: {e}"
 
@@ -704,10 +860,15 @@ class AutomationEngine:
         duration = int(params.get("duration_seconds", 1500))
         label = params.get("label", "Focus Session")
 
+        # A reminder runs beside the session timer and must not replace it
+        standalone = bool(params.get("standalone"))
+
         # Prevent duplicate timers when starting a new session
-        with self._timer_lock:
-            old_timer = self.active_timer
-            self.active_timer = None
+        old_timer = None
+        if not standalone:
+            with self._timer_lock:
+                old_timer = self.active_timer
+                self.active_timer = None
         if old_timer is not None:
             old_timer["stop_event"].set()
             old_root = old_timer.get("root")
@@ -724,8 +885,9 @@ class AutomationEngine:
             "stop_event": threading.Event(),
             "root": None,
         }
-        with self._timer_lock:
-            self.active_timer = timer_state
+        if not standalone:
+            with self._timer_lock:
+                self.active_timer = timer_state
 
         def timer_thread():
             try:
@@ -735,11 +897,11 @@ class AutomationEngine:
                 root.title(f"⏱ {label}")
                 root.geometry("320x120")
                 root.attributes("-topmost", True)
-                root.configure(bg="#1a1a2e")
+                root.configure(bg="#FAF9F7")
                 root.resizable(False, False)
-                timer_lbl = tk.Label(root, font=("Consolas", 36, "bold"), fg="#e0e0e0", bg="#1a1a2e")
+                timer_lbl = tk.Label(root, font=("Bahnschrift", 38), fg="#D7263D", bg="#FAF9F7")
                 timer_lbl.pack(expand=True)
-                status_lbl = tk.Label(root, text=label, font=("Segoe UI", 10), fg="#888888", bg="#1a1a2e")
+                status_lbl = tk.Label(root, text=label, font=("Segoe UI", 10), fg="#55524E", bg="#FAF9F7")
                 status_lbl.pack(pady=(0, 10))
 
                 def update():
@@ -752,15 +914,15 @@ class AutomationEngine:
                     mins, secs = divmod(timer_state["remaining"], 60)
                     timer_lbl.config(text=f"{mins:02d}:{secs:02d}")
                     if timer_state["paused"]:
-                        status_lbl.config(text=f"{label} (Paused)", fg="#e2a03f")
+                        status_lbl.config(text=f"{label} (Paused)", fg="#191817")
                         root.after(500, update)
                         return
-                    status_lbl.config(text=label, fg="#888888")
+                    status_lbl.config(text=label, fg="#55524E")
                     if timer_state["remaining"] > 0:
                         timer_state["remaining"] -= 1
                         root.after(1000, update)
                     else:
-                        timer_lbl.config(text="Done!", fg="#2ecc71")
+                        timer_lbl.config(text="Done!", fg="#191817")
                         with self._timer_lock:
                             if self.active_timer is timer_state:
                                 self.active_timer = None
@@ -785,7 +947,7 @@ class AutomationEngine:
             add_task(f"[Reminder] {label}")
         except Exception:
             pass
-        return self._start_timer({"duration_seconds": duration, "label": label})
+        return self._start_timer({"duration_seconds": duration, "label": label, "standalone": True})
 
     def _load_tasks(self, params: dict) -> tuple[bool, str]:
         from database.db import get_tasks
@@ -799,14 +961,14 @@ class AutomationEngine:
                 root = tk.Tk()
                 root.title("Today's Tasks")
                 root.geometry("380x320")
-                root.configure(bg="#1a1a2e")
+                root.configure(bg="#FAF9F7")
                 root.attributes("-topmost", True)
-                tk.Label(root, text="Today's Tasks", font=("Segoe UI", 14, "bold"), fg="#e0e0e0", bg="#1a1a2e").pack(pady=10)
+                tk.Label(root, text="Today's Tasks", font=("Bahnschrift SemiBold", 15), fg="#191817", bg="#FAF9F7").pack(pady=10)
                 for task in tasks:
                     tk.Label(root, text=f"  •  {task['description']}", anchor="w", font=("Segoe UI", 11),
-                             fg="#cccccc", bg="#1a1a2e").pack(fill="x", padx=20, pady=2)
+                             fg="#191817", bg="#FAF9F7").pack(fill="x", padx=20, pady=2)
                 tk.Button(root, text="OK", command=root.destroy, font=("Segoe UI", 10),
-                          bg="#2d2d44", fg="#e0e0e0", relief="flat", padx=20, pady=4).pack(pady=15)
+                          bg="#ECEAE6", fg="#191817", relief="flat", padx=20, pady=4).pack(pady=15)
                 root.mainloop()
             except Exception as e:
                 print(f"[Automation] Tasks popup error: {e}")
@@ -837,17 +999,17 @@ class AutomationEngine:
                 root = tk.Tk()
                 root.title("Assignment Checklist")
                 root.geometry("380x320")
-                root.configure(bg="#1a1a2e")
+                root.configure(bg="#FAF9F7")
                 root.attributes("-topmost", True)
-                tk.Label(root, text="Assignment Checklist", font=("Segoe UI", 13, "bold"),
-                         fg="#e0e0e0", bg="#1a1a2e").pack(pady=10)
+                tk.Label(root, text="Assignment Checklist", font=("Bahnschrift SemiBold", 15),
+                         fg="#191817", bg="#FAF9F7").pack(pady=10)
                 for item in items:
                     var = tk.BooleanVar()
                     tk.Checkbutton(root, text=item, variable=var, font=("Segoe UI", 10),
-                                   fg="#cccccc", bg="#1a1a2e", selectcolor="#2d2d44",
-                                   activebackground="#1a1a2e", activeforeground="#e0e0e0").pack(anchor="w", padx=20, pady=2)
+                                   fg="#191817", bg="#FAF9F7", selectcolor="#ECEAE6",
+                                   activebackground="#FAF9F7", activeforeground="#191817").pack(anchor="w", padx=20, pady=2)
                 tk.Button(root, text="Close", command=root.destroy, font=("Segoe UI", 10),
-                          bg="#2d2d44", fg="#e0e0e0", relief="flat", padx=20, pady=4).pack(pady=10)
+                          bg="#ECEAE6", fg="#191817", relief="flat", padx=20, pady=4).pack(pady=10)
                 root.mainloop()
             except Exception as e:
                 print(f"[Automation] Checklist popup error: {e}")
@@ -859,8 +1021,7 @@ class AutomationEngine:
         if not HAS_PYAUTOGUI:
             return False, "pyautogui not available for screenshots."
         try:
-            desktop = Path.home() / "Desktop"
-            desktop.mkdir(parents=True, exist_ok=True)
+            desktop = self._writable_dir(Path.home() / "Desktop")
             path = desktop / f"screenshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
             pyautogui.screenshot().save(path)
             return True, f"Screenshot saved to {path}."

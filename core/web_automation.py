@@ -6,6 +6,7 @@
 #   - Headless Playwright search + BeautifulSoup extractive summarization
 #     (falls back to httpx + BeautifulSoup if Playwright fails)
 
+import json
 import re
 import webbrowser
 from urllib.parse import quote_plus, urlparse
@@ -49,6 +50,7 @@ KNOWN_WEBSITES = {
     "arxiv": "https://arxiv.org",
     "quora": "https://www.quora.com",
     "w3schools": "https://www.w3schools.com",
+    "lms": "https://classroom.google.com",
 }
 
 
@@ -120,6 +122,80 @@ class WebAutomation:
         url = f"https://www.youtube.com/results?search_query={quote_plus(query.strip())}"
         ok, _ = self.open_url(url)
         return ok, f"Searching YouTube for '{query.strip()}'." if ok else "Failed to open YouTube search."
+
+    def ask_chatgpt(self, prompt: str) -> tuple[bool, str]:
+        """Open ChatGPT with the spoken prompt already filled in."""
+        prompt = (prompt or "").strip()
+        base = self.config.get("chatgpt_url", "https://chatgpt.com").rstrip("/")
+        if not prompt:
+            return False, "Please say what you want to ask ChatGPT."
+        ok, msg = self.open_url(f"{base}/?q={quote_plus(prompt)}")
+        return ok, f"Asked ChatGPT: '{prompt}'." if ok else msg
+
+    def summarize_youtube(self, query: str, max_results: int = 4) -> tuple[bool, str]:
+        """Find YouTube videos on a topic, open the results, and summarize what was found."""
+        q = (query or "").strip()
+        if not q:
+            return False, "Please specify a topic for the YouTube summary."
+        url = f"https://www.youtube.com/results?search_query={quote_plus(q)}"
+        videos = []
+        for fetch in (self._fetch_with_playwright, self._fetch_with_httpx):
+            html = fetch(url)
+            videos = self._parse_youtube_results(html, max_results) if html else []
+            if videos:
+                break
+        self.open_url(url)
+        if not videos:
+            return False, f"Could not read YouTube results for '{q}'. Opened the search in your browser instead."
+        lines = [f"Top YouTube videos for '{q}':"]
+        for i, v in enumerate(videos, start=1):
+            facts = ", ".join(x for x in (v["channel"], v["length"], v["views"]) if x)
+            line = f"{i}. {v['title']}" + (f" ({facts})" if facts else "")
+            lines.append(line + (f": {v['snippet'][:160].rstrip()}" if v["snippet"] else ""))
+        return True, "\n".join(lines)
+
+    @staticmethod
+    def _parse_youtube_results(html: str, max_results: int = 4) -> list[dict]:
+        """Read the videoRenderer entries from YouTube's embedded ytInitialData JSON."""
+        m = re.search(r"ytInitialData\s*=\s*", html or "")
+        if not m:
+            return []
+        try:
+            data, _ = json.JSONDecoder().raw_decode(html, m.end())
+        except ValueError:
+            return []
+
+        def text_of(node) -> str:
+            if not isinstance(node, dict):
+                return ""
+            return node.get("simpleText") or "".join(r.get("text", "") for r in node.get("runs", []))
+
+        videos = []
+
+        def walk(node):
+            if len(videos) >= max_results:
+                return
+            if isinstance(node, dict):
+                v = node.get("videoRenderer")
+                if isinstance(v, dict) and v.get("videoId"):
+                    snippets = v.get("detailedMetadataSnippets") or [{}]
+                    videos.append({
+                        "title": text_of(v.get("title")),
+                        "channel": text_of(v.get("ownerText")),
+                        "length": text_of(v.get("lengthText")),
+                        "views": text_of(v.get("shortViewCountText")),
+                        "snippet": text_of(snippets[0].get("snippetText")),
+                        "url": f"https://www.youtube.com/watch?v={v['videoId']}",
+                    })
+                    return
+                for child in node.values():
+                    walk(child)
+            elif isinstance(node, list):
+                for child in node:
+                    walk(child)
+
+        walk(data)
+        return videos
 
     def search_and_summarize(self, query: str, max_results: int = 4) -> tuple[bool, str]:
         """Perform a browser search with Playwright (fallback httpx) and summarize results."""

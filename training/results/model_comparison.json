@@ -15,14 +15,14 @@
   },
   "bert": {
     "model_name": "bert-base-uncased",
-    "accuracy_mean": 0.8195121951219512,
-    "f1_macro_mean": 0.8038735819373074,
-    "precision_macro_mean": 0.852854938271605,
-    "recall_macro_mean": 0.8215277777777777,
-    "errors": 37,
-    "train_seconds": 362.16895055770874,
-    "latency_ms": 29.700298309326172,
-    "best_epoch": 6
+    "accuracy_mean": 0.9024390243902439,
+    "f1_macro_mean": 0.9015840912899736,
+    "precision_macro_mean": 0.9149691358024692,
+    "recall_macro_mean": 0.90625,
+    "errors": 20,
+    "train_seconds": 1043.6620898246765,
+    "latency_ms": 118.56881141662598,
+    "best_epoch": 9
   },
   "semantic_minilm": {
     "accuracy_mean": 0.9121951219512195,

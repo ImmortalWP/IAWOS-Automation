@@ -12,9 +12,9 @@
     {
       "id": 2,
       "action": "open_terminal",
-      "params": {},
+      "params": { "path_config_key": "project_folder" },
       "critical": false,
-      "description": "Open system terminal"
+      "description": "Open terminal in project directory"
     },
     {
       "id": 3,

@@ -1,0 +1,206 @@
+text,normalized,workflow_category,actual,predicted,confidence,correct
+open link https://nodejs.org,open link https nodejs.org,WEB,OPEN_URL,OPEN_URL,0.814,True
+nothing really just checking,nothing really just checking,UNKNOWN,UNKNOWN,GUI_AUTOMATION,0.236,False
+go to http://127.0.0.1:5000,go to http 127.0.0.1 5000,WEB,OPEN_URL,OPEN_WEBSITE,0.676,False
+open explorer to downloads,open explorer to downloads,DESKTOP,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.718,True
+search youtube for car restoration,search youtube for car restoration,WEB,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.76,True
+launch my python editor vs code,launch my python editor vscode,STUDENT,OPEN_VSCODE,OPEN_VSCODE,0.588,True
+launch spotify,launch spotify,DESKTOP,OPEN_APP,OPEN_APP,0.262,True
+capture the screen,capture the screen,DESKTOP,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.836,True
+search google for tailwind css,search google for tailwind css,WEB,SEARCH_GOOGLE,SEARCH_GOOGLE,0.914,True
+build a new txt file,build a new txt file,DESKTOP,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.796,True
+look up indie games on youtube,look up indie games on youtube,WEB,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.406,True
+mute speakers,mute speakers,DESKTOP,ADJUST_VOLUME,GUI_AUTOMATION,0.23,False
+open email inbox,open email inbox,WEB,OPEN_GMAIL,OPEN_GMAIL,0.322,True
+find youtube lecture about computer networks,find youtube lecture about computer networks,STUDENT,STUDENT_EDU_YOUTUBE,SEARCH_YOUTUBE,0.418,False
+give me summarized search results for jwt auth,give me summarized search results for jwt auth,WEB,SEARCH_AND_SUMMARIZE,SEARCH_GOOGLE,0.294,False
+load webpage https://coursera.org,load webpage https coursera.org,WEB,OPEN_URL,OPEN_URL,0.926,True
+show me the calculator,show me the calculator,STUDENT,OPEN_CALCULATOR,OPEN_CALCULATOR,0.616,True
+find videos on youtube about chess openings,find videos on youtube about chess openings,WEB,SEARCH_YOUTUBE,STUDENT_EDU_YOUTUBE,0.72,False
+open path C:/Users/Immortal/Downloads,open path c users immortal downloads,DESKTOP,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.428,True
+create directory called reports,create directory called reports,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.694,True
+open my lecture document,open my lecture document,STUDENT,READ_DOCUMENT,OPEN_GMAIL,0.28,False
+make notes on database normalization,make notes on database normalization,STUDENT,CREATE_STUDY_NOTE,CREATE_FOLDER,0.194,False
+open videos folder,open videos folder,DESKTOP,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.238,True
+put me in focus study mode,put me in focus study mode,MACRO,STUDY_WORKFLOW,STUDY_WORKFLOW,0.522,True
+launch youtube site,launch youtube site,WEB,OPEN_YOUTUBE,OPEN_YOUTUBE,0.76,True
+create text file notes.txt,create text file notes.txt,DESKTOP,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.922,True
+end application powerpoint,end application powerpoint,DESKTOP,CLOSE_APP,END_SESSION,0.206,False
+create a directory named thesis,create a directory named thesis,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.684,True
+open my computer,open my computer,DESKTOP,OPEN_FILE_EXPLORER,OPEN_GMAIL,0.304,False
+open calculator for calculations,open calculator for calculations,STUDENT,OPEN_CALCULATOR,OPEN_CALCULATOR,0.728,True
+open edge browser,open edge browser,DESKTOP,OPEN_APP,OPEN_APP,0.432,True
+maybe do something later,maybe do something later,UNKNOWN,UNKNOWN,UNKNOWN,0.356,True
+open downloads folder,open downloads folder,DESKTOP,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.362,True
+open youtube tutorials for operating systems,open youtube tutorials for operating systems,STUDENT,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.52,True
+start system settings,start system settings,DESKTOP,OPEN_APP,OPEN_APP,0.45,True
+press tab,press tab,DESKTOP,GUI_AUTOMATION,GUI_AUTOMATION,0.928,True
+open paint program,open paint program,DESKTOP,OPEN_APP,OPEN_WEBSITE,0.436,False
+initiate revision session,initiate revision session,MACRO,STUDY_WORKFLOW,END_SESSION,0.458,False
+switch window,switch window,DESKTOP,GUI_AUTOMATION,GUI_AUTOMATION,0.218,True
+start coding session,start coding session,MACRO,CODING_WORKFLOW,CODING_WORKFLOW,0.674,True
+read out the date and time,read out the date and time,STUDENT,GET_DATE_TIME,GET_DATE_TIME,0.59,True
+search and give summary of docker containers,search and give summary of docker containers,WEB,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.512,True
+start chatgpt,start chatgpt,WEB,OPEN_CHATGPT,OPEN_CHATGPT,0.706,True
+close installed app paint,close installed app paint,DESKTOP,CLOSE_APP,CLOSE_APP,0.468,True
+look up and give me a summary of transformers,look up and give me a summary of transformers,WEB,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.24,True
+force close word,force close word,DESKTOP,CLOSE_APP,CLOSE_APP,0.812,True
+open notepad for quick notes,open notepad for quick notes,STUDENT,OPEN_NOTEPAD,OPEN_NOTEPAD,0.718,True
+begin homework,begin homework,MACRO,ASSIGNMENT_WORKFLOW,CODING_WORKFLOW,0.294,False
+visit gmail.com,visit gmail.com,WEB,OPEN_GMAIL,OPEN_GMAIL,0.688,True
+what month and year is it,what month and year is it,STUDENT,GET_DATE_TIME,GET_DATE_TIME,0.55,True
+browse my study folder,browse my study folder,STUDENT,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.884,True
+create a 45 minute focus reminder,create a 45 minute focus reminder,STUDENT,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.324,True
+access google,access google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.592,False
+open folder path ~/Desktop,open folder path desktop,DESKTOP,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.418,True
+take me to chatgpt,take me to chatgpt,WEB,OPEN_CHATGPT,OPEN_CHATGPT,0.728,True
+thats enough for today,that is enough for today,MACRO,END_SESSION,END_SESSION,0.282,True
+navigate to google,navigate to google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.714,False
+find and open my study folder,find and open my study folder,STUDENT,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.694,True
+end my coding session,end my coding session,MACRO,END_SESSION,CODING_WORKFLOW,0.486,False
+open classic notepad,open classic notepad,STUDENT,OPEN_NOTEPAD,OPEN_NOTEPAD,0.678,True
+please begin coding workflow,begin coding workflow,MACRO,CODING_WORKFLOW,CODING_WORKFLOW,0.874,True
+visit edx website,visit edx website,WEB,OPEN_WEBSITE,OPEN_WEBSITE,0.63,True
+prepare research and writing tools,prepare research and writing tools,MACRO,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.308,True
+mute the sound,mute the sound,DESKTOP,ADJUST_VOLUME,ADJUST_VOLUME,0.496,True
+screenshot the screen,screenshot the screen,DESKTOP,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.798,True
+start gmail,start gmail,WEB,OPEN_GMAIL,OPEN_GMAIL,0.66,True
+time to study,time to study,MACRO,STUDY_WORKFLOW,STUDY_WORKFLOW,0.568,True
+create a folder,create a folder,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.884,True
+write a new study note about neural networks,write a new study note about neural networks,STUDENT,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.918,True
+start preparing my submission,start preparing my submission,MACRO,ASSIGNMENT_WORKFLOW,OPEN_APP,0.192,False
+search on google for git rebase,search on google for git rebase,WEB,SEARCH_GOOGLE,SEARCH_GOOGLE,0.768,True
+search google for python tutorials,search google for python tutorials,WEB,SEARCH_GOOGLE,SEARCH_GOOGLE,0.858,True
+trigger lock screen,trigger lock screen,DESKTOP,LOCK_COMPUTER,LOCK_COMPUTER,0.95,True
+lets take a break,let us take a break,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.878,True
+display the current clock time,display the current clock time,STUDENT,GET_DATE_TIME,GET_DATE_TIME,0.662,True
+search for information,search for information,WEB,SEARCH_GOOGLE,SEARCH_GOOGLE,0.4,True
+announce date and time,announce date and time,STUDENT,GET_DATE_TIME,GET_DATE_TIME,0.67,True
+make a directory,make a directory,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.536,True
+search google for concept of recursion,search google for concept of recursion,STUDENT,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.876,False
+create txt document output.txt,create txt document output.txt,DESKTOP,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.46,True
+end my session,end my session,MACRO,END_SESSION,END_SESSION,0.548,True
+look up on google,look up on google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.376,False
+i need vs code open,i need vscode open,STUDENT,OPEN_VSCODE,OPEN_VSCODE,0.686,True
+load google homepage,load google homepage,WEB,OPEN_GOOGLE,OPEN_GOOGLE,0.808,True
+open word and scholar for assignment,open word and scholar for assignment,MACRO,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.542,True
+make a screen capture,make a screen capture,DESKTOP,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.79,True
+terminate process notepad.exe,terminate process notepad.exe,DESKTOP,CLOSE_APP,OPEN_NOTEPAD,0.806,False
+schedule a study reminder for 40 minutes,schedule a study reminder for 40 minutes,STUDENT,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.692,True
+i am stepping away lock pc,i am stepping away lock pc,DESKTOP,LOCK_COMPUTER,LOCK_COMPUTER,0.92,True
+bring up file explorer,bring up file explorer,DESKTOP,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.758,True
+find a video on youtube about space exploration,find a video on youtube about space exploration,WEB,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.508,True
+ready to work on assignment checklist,ready to work on assignment checklist,MACRO,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.696,True
+do an internet search for healthy recipes,do an internet search for healthy recipes,WEB,WEB_SEARCH_INFO,SEARCH_GOOGLE,0.306,False
+go to gmail,go to gmail,WEB,OPEN_GMAIL,OPEN_GMAIL,0.588,True
+go to openai chatgpt,go to openai chatgpt,WEB,OPEN_CHATGPT,OPEN_CHATGPT,0.768,True
+start a five minute break timer,start a five minute break timer,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.706,True
+set volume to 50 percent,set volume to 50 percent,DESKTOP,ADJUST_VOLUME,ADJUST_VOLUME,0.914,True
+finish working,finish working,MACRO,END_SESSION,END_SESSION,0.432,True
+send an email to bob about lunch,send an email to bob about lunch,UNKNOWN,UNKNOWN,OPEN_GMAIL,0.114,False
+enable coding workspace,enable coding workspace,MACRO,CODING_WORKFLOW,CODING_WORKFLOW,0.756,True
+stop and rest,stop and rest,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.196,True
+need a pause from studying,need a pause from studying,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.326,True
+create file called meeting.txt,create file called meeting.txt,DESKTOP,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.828,True
+open lecture notes folder,open lecture notes folder,STUDENT,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.302,True
+pause for a moment,pause for a moment,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.518,True
+do a web search for tallest mountain,do a web search for tallest mountain,WEB,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.406,True
+rest now,rest now,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.31,True
+start a focused learning session,start a focused learning session,MACRO,STUDY_WORKFLOW,END_SESSION,0.302,False
+ready to start studying,ready to start studying,MACRO,STUDY_WORKFLOW,STUDY_WORKFLOW,0.208,True
+open youtube study videos on data structures,open youtube study videos on data structures,STUDENT,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.642,True
+open folder C:/Temp,open folder c temp,DESKTOP,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.44,True
+ping me to study in 35 minutes,ping me to study in 35 minutes,STUDENT,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.418,True
+open scientific calculator,open scientific calculator,STUDENT,OPEN_CALCULATOR,OPEN_CALCULATOR,0.802,True
+open pycharm,open pycharm,DESKTOP,OPEN_APP,OPEN_APP,0.4,True
+put on break timer,put on break timer,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.718,True
+write down revision note about probability rules,write down revision note about probability rules,STUDENT,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.698,True
+open stack overflow website,open stack overflow website,WEB,OPEN_WEBSITE,OPEN_WEBSITE,0.686,True
+open my university study folder,open my university study folder,STUDENT,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.818,True
+begin software engineering session,begin software engineering session,MACRO,CODING_WORKFLOW,END_SESSION,0.434,False
+find online and summarize cpu vs gpu,find online and summarize cpu vs gpu,WEB,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.706,True
+save a revision note for midterms,save a revision note for midterms,STUDENT,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.65,True
+search google for top universities,search google for top universities,WEB,SEARCH_GOOGLE,SEARCH_GOOGLE,0.876,True
+launch assignment tools,launch assignment tools,MACRO,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.702,True
+search web for fast charging standards,search web for fast charging standards,WEB,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.436,True
+create folder for me,create folder,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.884,True
+setup my project coding session,setup my project coding session,MACRO,CODING_WORKFLOW,CODING_WORKFLOW,0.526,True
+stop working,stop working,MACRO,END_SESSION,END_SESSION,0.348,True
+begin learning mode,begin learning mode,MACRO,STUDY_WORKFLOW,CODING_WORKFLOW,0.366,False
+start up notepad,start up notepad,STUDENT,OPEN_NOTEPAD,OPEN_NOTEPAD,0.854,True
+open ai chat assistant,open ai chat assistant,WEB,OPEN_CHATGPT,OPEN_CHATGPT,0.65,True
+open whatsapp web,open whatsapp web,WEB,OPEN_WEBSITE,OPEN_WEBSITE,0.316,True
+drop the volume,drop the volume,DESKTOP,ADJUST_VOLUME,ADJUST_VOLUME,0.76,True
+open email in browser,open email in browser,WEB,OPEN_GMAIL,OPEN_APP,0.18,False
+open the vscode program,open the vscode program,STUDENT,OPEN_VSCODE,OPEN_VSCODE,0.578,True
+log off my session,log off my session,MACRO,END_SESSION,END_SESSION,0.59,True
+done studying for now,done studying for now,MACRO,END_SESSION,END_SESSION,0.38,True
+launch youtube,launch youtube,WEB,OPEN_YOUTUBE,OPEN_YOUTUBE,0.76,True
+go directly to https://cloudflare.com,go directly to https cloudflare.com,WEB,OPEN_URL,OPEN_URL,0.676,True
+find examples of greedy algorithms,find examples of greedy algorithms,STUDENT,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.188,True
+search topic convolutional neural networks,search topic convolutional neural networks,STUDENT,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.644,True
+access chatgpt,access chatgpt,WEB,OPEN_CHATGPT,OPEN_CHATGPT,0.912,True
+open chatgpt in browser,open chatgpt in browser,WEB,OPEN_CHATGPT,OPEN_CHATGPT,0.69,True
+open google main page,open google main page,WEB,OPEN_GOOGLE,OPEN_GOOGLE,0.382,True
+find out online who invented python,find out online who invented python,WEB,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.374,True
+scroll up a little,scroll up a little,DESKTOP,GUI_AUTOMATION,GUI_AUTOMATION,0.622,True
+generate a folder screenshots,generate a folder screenshots,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.856,True
+launch google drive,launch google drive,WEB,OPEN_WEBSITE,SEARCH_GOOGLE,0.62,False
+write down a study note about deadlock conditions,write down a study note about deadlock conditions,STUDENT,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.802,True
+type hello world,type hello world,DESKTOP,GUI_AUTOMATION,GUI_AUTOMATION,0.234,True
+set a 25 minute study timer,set a 25 minute study timer,STUDENT,SET_STUDY_REMINDER,STUDY_WORKFLOW,0.648,False
+search internet for wifi 7 speed,search internet for wifi 7 speed,WEB,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.466,True
+tell me the date please,tell me the date,STUDENT,GET_DATE_TIME,GET_DATE_TIME,0.716,True
+open youtube for exam prep tutorials,open youtube for exam prep tutorials,STUDENT,STUDENT_EDU_YOUTUBE,OPEN_YOUTUBE,0.482,False
+play youtube,play youtube,WEB,OPEN_YOUTUBE,OPEN_YOUTUBE,0.916,True
+save current screen,save current screen,DESKTOP,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.662,True
+i want to code,code,MACRO,CODING_WORKFLOW,GUI_AUTOMATION,0.18,False
+volume higher,volume higher,DESKTOP,ADJUST_VOLUME,ADJUST_VOLUME,0.952,True
+open youtube to learn linear algebra,open youtube to learn linear algebra,STUDENT,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.496,True
+get vscode and console ready,get vscode and console ready,MACRO,CODING_WORKFLOW,OPEN_VSCODE,0.436,False
+access youtube,access youtube,WEB,OPEN_YOUTUBE,OPEN_YOUTUBE,0.888,True
+find out on the internet about solid state batteries,find out on the internet about solid state batteries,WEB,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.146,True
+open assignment folder word and checklist,open assignment folder word and checklist,MACRO,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.536,True
+launch the pdf document summary.pdf,launch the pdf document summary.pdf,STUDENT,READ_DOCUMENT,READ_DOCUMENT,0.766,True
+protect screen lock pc,protect screen lock pc,DESKTOP,LOCK_COMPUTER,LOCK_COMPUTER,0.902,True
+take screenshot please,take screenshot,DESKTOP,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.904,True
+decode the json payload carefully,decode the json payload carefully,UNKNOWN,UNKNOWN,GET_DATE_TIME,0.184,False
+read document study_guide.pdf,read document study_guide.pdf,STUDENT,READ_DOCUMENT,READ_DOCUMENT,0.95,True
+lock the device,lock the device,DESKTOP,LOCK_COMPUTER,LOCK_COMPUTER,0.882,True
+search youtube for video editing tricks,search youtube for video editing tricks,WEB,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.766,True
+open github,open github,WEB,OPEN_WEBSITE,OPEN_APP,0.396,False
+open link https://arxiv.org,open link https arxiv.org,WEB,OPEN_URL,OPEN_URL,0.86,True
+please open my study pdf,open my study pdf,STUDENT,READ_DOCUMENT,READ_DOCUMENT,0.394,True
+set a quick study reminder for 1 minute,set a quick study reminder for 1 minute,STUDENT,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.646,True
+make new directory,make new directory,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.806,True
+take me to google.com,take me to google.com,WEB,OPEN_GOOGLE,OPEN_GOOGLE,0.428,True
+create folder called backups,create folder called backups,DESKTOP,CREATE_FOLDER,CREATE_FOLDER,0.876,True
+end work for the day,end work for the day,MACRO,END_SESSION,END_SESSION,0.254,True
+help me get ready to study,help me get ready to study,MACRO,STUDY_WORKFLOW,STUDY_WORKFLOW,0.568,True
+search and read out summary of deepfake detection,search and read out summary of deepfake detection,WEB,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.376,True
+make text document reminders.txt,make text document reminders.txt,DESKTOP,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.584,True
+open https://redis.io,open https redis.io,WEB,OPEN_URL,OPEN_URL,0.492,True
+find notes about compiler design phases,find notes about compiler design phases,STUDENT,STUDENT_SEARCH_TOPIC,CREATE_STUDY_NOTE,0.27,False
+close vs code,close vscode,DESKTOP,CLOSE_APP,OPEN_VSCODE,0.432,False
+what is two plus two,what is two plus two,UNKNOWN,UNKNOWN,GET_DATE_TIME,0.494,False
+open specified file data.json,open specified file data.json,DESKTOP,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.404,True
+scroll down the page,scroll down the page,DESKTOP,GUI_AUTOMATION,GUI_AUTOMATION,0.418,True
+open my exam prep folder,open my exam prep folder,STUDENT,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.292,True
+read the contents of notes.docx,read the contents of notes.docx,STUDENT,READ_DOCUMENT,READ_DOCUMENT,0.342,True
+open google search engine homepage,open google search engine homepage,WEB,OPEN_GOOGLE,SEARCH_GOOGLE,0.578,False
+i need a calculator,i need a calculator,STUDENT,OPEN_CALCULATOR,OPEN_CALCULATOR,0.874,True
+create file todo.txt,create file todo.txt,DESKTOP,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.72,True
+run vscode please,run vscode,STUDENT,OPEN_VSCODE,OPEN_VSCODE,0.596,True
+activate developer environment,activate developer environment,MACRO,CODING_WORKFLOW,CODING_WORKFLOW,0.234,True
+start assignment work,start assignment work,MACRO,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.782,True
+show windows lock screen,show windows lock screen,DESKTOP,LOCK_COMPUTER,LOCK_COMPUTER,0.936,True
+summarize search results for global warming,summarize search results for global warming,WEB,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.432,True
+screenshot my desktop,screenshot my desktop,DESKTOP,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.664,True
+open video platform youtube,open video platform youtube,WEB,OPEN_YOUTUBE,OPEN_YOUTUBE,0.808,True
+open file presentation.pptx,open file presentation.pptx,DESKTOP,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.406,True
+search google for study topic normalization in dbms,search google for study topic normalization in dbms,STUDENT,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.516,False
+take a mental rest,take a mental rest,MACRO,BREAK_WORKFLOW,BREAK_WORKFLOW,0.38,True
+get my study tools ready,get my study tools ready,MACRO,STUDY_WORKFLOW,STUDY_WORKFLOW,0.46,True
+bring up youtube,bring up youtube,WEB,OPEN_YOUTUBE,OPEN_YOUTUBE,0.866,True
+give me the calculator,give me the calculator,STUDENT,OPEN_CALCULATOR,OPEN_CALCULATOR,0.604,True
+turn on notepad,turn on notepad,STUDENT,OPEN_NOTEPAD,OPEN_NOTEPAD,0.59,True

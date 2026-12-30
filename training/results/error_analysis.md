@@ -1,50 +1,33 @@
 # IAWOS v2 Error Analysis Report
 
 - **Dataset:** 1363 unique samples, 36 intents (test set: 205 samples)
-- **BERT (`bert-base-uncased`) Test Errors:** 37/205 (18.0%)
+- **BERT (`bert-base-uncased`) Test Errors:** 20/205 (9.8%)
 - **Random Forest (TF-IDF) Test Errors:** 38/205 (18.5%)
 
 ## BERT Misclassified Commands
 
 | Command | Actual | Predicted | Confidence |
 |---|---|---|---:|
-| `open explorer to downloads` | `OPEN_FILE_EXPLORER` | `OPEN_FILE_OR_DIR` | 0.16 |
-| `launch spotify` | `OPEN_APP` | `OPEN_GOOGLE` | 0.08 |
-| `open my lecture document` | `READ_DOCUMENT` | `OPEN_STUDY_FOLDER` | 0.18 |
-| `end application powerpoint` | `CLOSE_APP` | `OPEN_APP` | 0.17 |
-| `open my computer` | `OPEN_FILE_EXPLORER` | `LOCK_COMPUTER` | 0.17 |
-| `maybe do something later` | `UNKNOWN` | `BREAK_WORKFLOW` | 0.11 |
-| `start system settings` | `OPEN_APP` | `LOCK_COMPUTER` | 0.14 |
-| `initiate revision session` | `STUDY_WORKFLOW` | `CODING_WORKFLOW` | 0.16 |
-| `switch window` | `GUI_AUTOMATION` | `OPEN_APP` | 0.14 |
-| `close installed app paint` | `CLOSE_APP` | `OPEN_APP` | 0.17 |
-| `create a 45 minute focus reminder` | `SET_STUDY_REMINDER` | `CODING_WORKFLOW` | 0.09 |
-| `access google` | `SEARCH_GOOGLE` | `OPEN_GOOGLE` | 0.35 |
-| `thats enough for today` | `END_SESSION` | `UNKNOWN` | 0.11 |
-| `navigate to google` | `SEARCH_GOOGLE` | `OPEN_GOOGLE` | 0.39 |
-| `visit edx website` | `OPEN_WEBSITE` | `OPEN_GOOGLE` | 0.17 |
-| `start preparing my submission` | `ASSIGNMENT_WORKFLOW` | `CODING_WORKFLOW` | 0.16 |
-| `search for information` | `SEARCH_GOOGLE` | `WEB_SEARCH_INFO` | 0.27 |
-| `search google for concept of recursion` | `STUDENT_SEARCH_TOPIC` | `SEARCH_GOOGLE` | 0.19 |
-| `look up on google` | `SEARCH_GOOGLE` | `OPEN_GOOGLE` | 0.29 |
-| `open word and scholar for assignment` | `ASSIGNMENT_WORKFLOW` | `STUDY_WORKFLOW` | 0.14 |
-| `terminate process notepad.exe` | `CLOSE_APP` | `OPEN_NOTEPAD` | 0.15 |
-| `start a five minute break timer` | `BREAK_WORKFLOW` | `END_SESSION` | 0.13 |
-| `send an email to bob about lunch` | `UNKNOWN` | `OPEN_GMAIL` | 0.16 |
-| `open email in browser` | `OPEN_GMAIL` | `OPEN_FILE_OR_DIR` | 0.11 |
-| `done studying for now` | `END_SESSION` | `STUDY_WORKFLOW` | 0.17 |
-| `find examples of greedy algorithms` | `STUDENT_SEARCH_TOPIC` | `SEARCH_AND_SUMMARIZE` | 0.16 |
-| `scroll up a little` | `GUI_AUTOMATION` | `ADJUST_VOLUME` | 0.20 |
-| `launch google drive` | `OPEN_WEBSITE` | `OPEN_GOOGLE` | 0.34 |
-| `type hello world` | `GUI_AUTOMATION` | `OPEN_FILE_OR_DIR` | 0.13 |
-| `i want to code` | `CODING_WORKFLOW` | `OPEN_VSCODE` | 0.07 |
-| `get vscode and console ready` | `CODING_WORKFLOW` | `OPEN_VSCODE` | 0.24 |
-| `open assignment folder word and checklist` | `ASSIGNMENT_WORKFLOW` | `OPEN_FILE_OR_DIR` | 0.10 |
-| `decode the json payload carefully` | `UNKNOWN` | `SEARCH_AND_SUMMARIZE` | 0.12 |
-| `find notes about compiler design phases` | `STUDENT_SEARCH_TOPIC` | `CREATE_STUDY_NOTE` | 0.16 |
-| `close vs code` | `CLOSE_APP` | `OPEN_VSCODE` | 0.36 |
-| `what is two plus two` | `UNKNOWN` | `GET_DATE_TIME` | 0.18 |
-| `read the contents of notes.docx` | `READ_DOCUMENT` | `OPEN_FILE_OR_DIR` | 0.15 |
+| `launch spotify` | `OPEN_APP` | `OPEN_WEBSITE` | 0.70 |
+| `open my lecture document` | `READ_DOCUMENT` | `OPEN_STUDY_FOLDER` | 0.90 |
+| `open my computer` | `OPEN_FILE_EXPLORER` | `LOCK_COMPUTER` | 0.58 |
+| `access google` | `SEARCH_GOOGLE` | `OPEN_GOOGLE` | 0.86 |
+| `navigate to google` | `SEARCH_GOOGLE` | `OPEN_GOOGLE` | 0.86 |
+| `start preparing my submission` | `ASSIGNMENT_WORKFLOW` | `CODING_WORKFLOW` | 0.49 |
+| `search for information` | `SEARCH_GOOGLE` | `WEB_SEARCH_INFO` | 0.54 |
+| `search google for concept of recursion` | `STUDENT_SEARCH_TOPIC` | `SEARCH_GOOGLE` | 0.89 |
+| `look up on google` | `SEARCH_GOOGLE` | `OPEN_GOOGLE` | 0.78 |
+| `send an email to bob about lunch` | `UNKNOWN` | `OPEN_GMAIL` | 0.63 |
+| `done studying for now` | `END_SESSION` | `STUDY_WORKFLOW` | 0.58 |
+| `generate a folder screenshots` | `CREATE_FOLDER` | `TAKE_SCREENSHOT` | 0.77 |
+| `launch google drive` | `OPEN_WEBSITE` | `SEARCH_GOOGLE` | 0.67 |
+| `type hello world` | `GUI_AUTOMATION` | `OPEN_FILE_OR_DIR` | 0.38 |
+| `i want to code` | `CODING_WORKFLOW` | `OPEN_VSCODE` | 0.48 |
+| `get vscode and console ready` | `CODING_WORKFLOW` | `OPEN_VSCODE` | 0.89 |
+| `decode the json payload carefully` | `UNKNOWN` | `CODING_WORKFLOW` | 0.26 |
+| `find notes about compiler design phases` | `STUDENT_SEARCH_TOPIC` | `CREATE_STUDY_NOTE` | 0.70 |
+| `read the contents of notes.docx` | `READ_DOCUMENT` | `OPEN_FILE_OR_DIR` | 0.48 |
+| `open google search engine homepage` | `OPEN_GOOGLE` | `SEARCH_GOOGLE` | 0.89 |
 
 ## Random Forest Misclassified Commands (up to 25 shown)
 

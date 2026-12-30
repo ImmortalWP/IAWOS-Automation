@@ -10,6 +10,12 @@ PUNCT_KEEP_TECH = re.compile(r"[^\w\s+#.\-:/]")
 TRAILING_DOT = re.compile(r"\.(?!\w)")
 STUTTER_PATTERN = re.compile(r"\b(\w+)(?: \1\b)+")
 MULTI_SPACE = re.compile(r"\s+")
+# "like" is dropped only where it is a filler ("open like youtube"), never where it
+# carries meaning ("i like pizza", "videos like this").
+FILLER_LIKE = re.compile(
+    r"^like\s+|(?<=\bopen )like\s+|(?<=\bstart )like\s+|(?<=\bclose )like\s+|(?<=\bsearch )like\s+|"
+    r"(?<=\blaunch )like\s+|(?<=\bcreate )like\s+|(?<=\bto )like\s+|(?<=\bfor )like\s+(?=\d)"
+)
 
 _CONTRACTIONS_RAW = [
     (r"\bcan't\b", "cannot"), (r"\bwon't\b", "will not"), (r"n't\b", " not"),
@@ -34,6 +40,14 @@ _CORRECTIONS_RAW = [
     (r"\bend season\b", "end session"),
     (r"\bcoding system\b", "coding session"),
     (r"\bstudy system\b", "study session"),
+    # Whisper mishearings of "study session" and the other session commands
+    (r"\b(stop|start|end|pause|resume|begin|continue)\s+(the\s+|my\s+)?(?:steady|studdy|stud|sturdy|studied|studies|study)\s+"
+     r"(?:sessions|season|seasons|section|sections|cession|station)\b", r"\1 \2study session"),
+    (r"\b(stop|start|end|pause|resume|begin|continue)\s+(the\s+|my\s+)?(?:steady|studdy|stud|sturdy|studied|studies)\s+session\b",
+     r"\1 \2study session"),
+    (r"^(?:stopped|stops|top|stock|stopping|stuff)\s+(?:the\s+|my\s+)?study session\b", "stop study session"),
+    (r"^(?:stop|top|the) story says (?:on|son)$", "stop study session"),   # heard on 2026-12-30
+    (r"\b(stop|start|end|pause|resume)\s+(cod(?:e|ing)|assignment)\s+(?:sessions|season|section|cession)\b", r"\1 \2 session"),
     (r"\biassistant\b", "ai assistant"),
     (r"\bg mail\b", "gmail"),
     (r"\bnote pad\b", "notepad"),
@@ -69,7 +83,7 @@ WEBSITES = [
     "medium", "notion", "figma", "canva", "coursera", "edx", "geeksforgeeks",
     "leetcode", "hackerrank", "mdn", "python docs", "drive", "docs", "whatsapp",
     "discord", "bbc", "instagram", "facebook", "arxiv", "quora", "w3schools",
-    "gmail", "youtube", "chatgpt", "google",
+    "gmail", "youtube", "chatgpt", "google", "lms",
 ]
 TASKS = ["assignment", "project", "lab report", "presentation", "exam", "notes", "homework", "essay", "thesis", "report"]
 
@@ -111,6 +125,25 @@ REMINDER_TEXT_PATTERN = re.compile(
     r"(?:remind me(?:\s+in\s+\d+\s*(?:seconds?|secs?|minutes?|mins?|hours?|hrs?))?\s+to|reminder(?:\s+for\s+\d+\s*(?:seconds?|secs?|minutes?|mins?|hours?|hrs?))?\s+(?:to|for)|alert me(?:\s+in\s+\d+\s*(?:seconds?|secs?|minutes?|mins?|hours?|hrs?))?\s+to|notify me(?:\s+after\s+\d+\s*(?:seconds?|secs?|minutes?|mins?|hours?|hrs?))?\s+to)\s+(.+)$"
 )
 TYPE_TEXT_PATTERN = re.compile(r"\btype\s+(.+)$")
+# "ask chatgpt to explain recursion", "tell chatgpt: write an outline"
+AI_PROMPT_PATTERN = re.compile(
+    r"\b(?:ask|tell|prompt|get|have)\s+(?:chat\s?gpt|the ai|ai assistant)\s*:?\s+(?:to\s+|about\s+|for\s+)?(?!ready\b)(.+)$",
+    re.IGNORECASE,
+)
+# Last-resort query extraction, tried only after SEARCH_PATTERNS
+FALLBACK_QUERY_PATTERNS = [
+    re.compile(r"\b(?:summary|gist|recap|overview|results|facts|info|information|details|findings) (?:of|for|on|about) (.+)$"),
+    re.compile(r"\b(?:search(?:es|ing)?|look(?:up| up)?|query|check|find)\b.*?\b(?:for|about|on|regarding) (.+)$"),
+    re.compile(r"\b(?:summari[sz]e|recap|condense) (.+)$"),
+    re.compile(r"\b(?:web search|web lookup|internet search|search topic|research|explain|find out who|find out) (.+)$"),
+]
+YOUTUBE_QUERY_PATTERNS = [
+    re.compile(r"\byoutube\b.*?\b(?:about|for|on|of|to learn|to study|learn|study) (.+)$"),
+    re.compile(r"\b(?:videos?|tutorials?|lectures?|lessons?|clips?|course)\b.*?\b(?:about|for|on|of) (?!youtube\b)(.+)$"),
+    re.compile(r"^(?:search(?: for)?|find(?: a| an| me)?|look (?:up|for)|play|watch|show(?: me)?|learn|summari[sz]e) (.+?)\s+(?:on|from|in) youtube\b"),
+    re.compile(r"^youtube search (?:for )?(.+)$"),
+]
+SKIP_BACK_PATTERN = re.compile(r"\b(?:back|backwards?|rewind)\b")
 
 _GENERIC_WORDS = {
     "on desktop", "desktop", "for me", "please", "now", "here", "new", "a", "the",
@@ -159,6 +192,7 @@ def normalize_text(text: str) -> str:
     cleaned = TRAILING_DOT.sub(" ", cleaned)
     cleaned = FILLER_PATTERN.sub(" ", cleaned)
     cleaned = MULTI_SPACE.sub(" ", cleaned).strip()
+    cleaned = FILLER_LIKE.sub("", cleaned)
     for pattern, repl in CORRECTIONS:
         cleaned = pattern.sub(repl, cleaned)
     cleaned = STUTTER_PATTERN.sub(r"\1", cleaned)
@@ -189,6 +223,8 @@ def extract_entities(normalized: str, raw_text: str | None = None) -> dict:
         "key": None,
         "keys": None,
         "type_text": None,
+        "ai_prompt": None,
+        "skip_back": False,
     }
     if not normalized:
         return entities
@@ -254,6 +290,37 @@ def extract_entities(normalized: str, raw_text: str | None = None) -> dict:
             cand = m_yt.group(1).strip()
             if cand and cand not in _GENERIC_WORDS:
                 entities["query"] = cand
+
+    # YouTube phrases carry the topic in several word orders
+    if "youtube" in normalized or re.search(r"\bvideos?\b", normalized):
+        if not entities["query"] or "youtube" in entities["query"]:
+            entities["query"] = None
+            for pat in YOUTUBE_QUERY_PATTERNS:
+                m = pat.search(normalized)
+                if m:
+                    cand = re.sub(r"\s+(?:on|from) youtube$", "", m.group(1).strip())
+                    if cand and cand not in _GENERIC_WORDS and cand not in ("educational videos", "exams", "youtube"):
+                        entities["query"] = cand
+                        break
+        # "videos" here means YouTube videos, not the Videos folder
+        if "youtube" in normalized and entities["target_path"] == "videos":
+            entities["target_path"] = None
+    if not entities["query"] and "youtube" not in normalized:
+        for pat in FALLBACK_QUERY_PATTERNS:
+            m = pat.search(normalized)
+            if m:
+                cand = m.group(1).strip()
+                if cand and cand not in _GENERIC_WORDS:
+                    entities["query"] = cand
+                    break
+
+    # Prompt for ChatGPT keeps the original capitalisation and punctuation
+    m_ai = AI_PROMPT_PATTERN.search(source_raw) or AI_PROMPT_PATTERN.search(normalized)
+    if m_ai:
+        entities["ai_prompt"] = m_ai.group(1).strip()
+
+    # Skip direction for video playback
+    entities["skip_back"] = bool(SKIP_BACK_PATTERN.search(normalized))
 
     # Folder name extraction
     m_folder = FOLDER_NAME_PATTERN.search(normalized)

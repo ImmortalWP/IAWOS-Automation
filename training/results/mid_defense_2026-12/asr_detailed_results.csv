@@ -1,0 +1,21 @@
+filename,ground_truth,prediction,wer
+sample_000.mp3,shut everything down,shut everything down,0.0
+sample_001.mp3,initiate study session,initiate study session,0.0
+sample_002.mp3,lets start coding,lets start coding,0.0
+sample_003.mp3,take me to google,take me to google,0.0
+sample_004.mp3,go to ai assistant,go to iassistant,0.5
+sample_005.mp3,show me youtube,show me youtube,0.0
+sample_006.mp3,short break please,short break please,0.0
+sample_007.mp3,make new directory,make new directory,0.0
+sample_008.mp3,build new folder,build new folder,0.0
+sample_009.mp3,time for assignment,time for assignment,0.0
+sample_010.mp3,time for a break,time for a break,0.0
+sample_011.mp3,screenshot please,screenshot please,0.0
+sample_012.mp3,create directory,create directory,0.0
+sample_013.mp3,step away for a moment,step away for a moment,0.0
+sample_014.mp3,capture screen now,capture screen now,0.0
+sample_015.mp3,create folder for me,create folder for me,0.0
+sample_016.mp3,i need to do my assignment,i need to do my assignment,0.0
+sample_017.mp3,google search,google search,0.0
+sample_018.mp3,close everything,close everything,0.0
+sample_019.mp3,rest now,rest now,0.0

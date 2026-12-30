@@ -1,0 +1,55 @@
+{
+  "threshold": 0.5,
+  "margin": 0.12,
+  "validation_sweep": [],
+  "val": {
+    "commands": 204,
+    "pipeline_accuracy": 0.9607843137254902,
+    "pipeline_f1_macro": 0.9624132040798707,
+    "bert_alone_accuracy": 0.9656862745098039,
+    "bert_mean_confidence": 0.8929560977746459,
+    "bert_accepted": 198,
+    "decided_by": {
+      "BERT+Keyword": 96,
+      "BERT": 64,
+      "Command guard": 34,
+      "BERT (out-of-scope)": 4,
+      "none": 3,
+      "Semantic (out-of-scope)": 1,
+      "Keyword (rescue)": 1,
+      "Keyword (disambiguated)": 1
+    }
+  },
+  "test": {
+    "commands": 205,
+    "pipeline_accuracy": 0.9365853658536586,
+    "pipeline_f1_macro": 0.9136747636747634,
+    "bert_alone_accuracy": 0.9024390243902439,
+    "bert_mean_confidence": 0.8896614195370093,
+    "bert_accepted": 199,
+    "decided_by": {
+      "BERT+Keyword": 98,
+      "BERT": 57,
+      "Command guard": 42,
+      "BERT (out-of-scope)": 3,
+      "none": 2,
+      "Study control": 1,
+      "Keyword (disambiguated)": 1,
+      "Semantic": 1
+    }
+  },
+  "fresh": {
+    "commands": 57,
+    "pipeline_accuracy": 0.9649122807017544,
+    "pipeline_f1_macro": 0.9655913978494624,
+    "bert_alone_accuracy": 0.9298245614035088,
+    "bert_mean_confidence": 0.8971755149071676,
+    "bert_accepted": 57,
+    "decided_by": {
+      "BERT+Keyword": 28,
+      "Command guard": 15,
+      "BERT": 12,
+      "BERT (out-of-scope)": 2
+    }
+  }
+}

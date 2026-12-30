@@ -1,0 +1,467 @@
+set,text,expected,predicted,confidence,method,correct
+val,open powerpoint slides,OPEN_APP,OPEN_APP,0.907,BERT,True
+val,lock the computer,LOCK_COMPUTER,LOCK_COMPUTER,0.99,BERT+Keyword,True
+val,find textbook notes on automata theory,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.906,BERT,True
+val,run windows notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.96,Command guard,True
+val,watch youtube lecture on database indexing,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.972,BERT+Keyword,True
+val,search youtube for lo fi beats,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.983,BERT+Keyword,True
+val,research topic logistic regression math,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.982,BERT+Keyword,True
+val,i need notepad open,OPEN_NOTEPAD,OPEN_NOTEPAD,0.99,BERT+Keyword,True
+val,create folder for my code,CREATE_FOLDER,CREATE_FOLDER,0.855,BERT+Keyword,True
+val,run break routine,BREAK_WORKFLOW,BREAK_WORKFLOW,0.986,BERT+Keyword,True
+val,search and digest results for federated learning,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.908,BERT,True
+val,click the mouse,GUI_AUTOMATION,GUI_AUTOMATION,0.569,BERT,True
+val,launch my dev workspace,CODING_WORKFLOW,CODING_WORKFLOW,0.948,BERT+Keyword,True
+val,start my study dashboard,STUDY_WORKFLOW,STUDY_WORKFLOW,0.984,BERT+Keyword,True
+val,record a study note saying review backpropagation,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.948,BERT,True
+val,enable study environment,STUDY_WORKFLOW,STUDY_WORKFLOW,0.99,BERT+Keyword,True
+val,go to google.com,OPEN_GOOGLE,OPEN_GOOGLE,0.957,BERT+Keyword,True
+val,need to stretch take a break,BREAK_WORKFLOW,BREAK_WORKFLOW,0.96,Command guard,True
+val,put me in coding mode,CODING_WORKFLOW,CODING_WORKFLOW,0.984,BERT+Keyword,True
+val,bring up command prompt,OPEN_APP,OPEN_APP,0.92,BERT+Keyword,True
+val,save a study note remembering chapter 4 formulas,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.948,BERT,True
+val,find on google,SEARCH_GOOGLE,SEARCH_GOOGLE,0.68,BERT,True
+val,do you know what time it is,GET_DATE_TIME,GET_DATE_TIME,0.949,BERT,True
+val,begin homework routine,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.979,BERT+Keyword,True
+val,find on google django rest framework,SEARCH_GOOGLE,SEARCH_GOOGLE,0.923,BERT,True
+val,chat with ai,OPEN_CHATGPT,OPEN_CHATGPT,0.93,BERT,True
+val,find youtube video about robotics demo,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.977,BERT+Keyword,True
+val,open development environment,CODING_WORKFLOW,CODING_WORKFLOW,0.972,BERT+Keyword,True
+val,shut down excel,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+val,exit command prompt,CLOSE_APP,CLOSE_APP,0.912,BERT,True
+val,go to www.python.org,OPEN_URL,OPEN_URL,0.883,BERT+Keyword,True
+val,search youtube for stand up comedy,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.984,BERT+Keyword,True
+val,store a study note on transformers,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.948,BERT,True
+val,work on my assignment,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.983,BERT+Keyword,True
+val,launch sublime text,OPEN_APP,OPEN_APP,0.804,BERT,True
+val,open homework tools,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.981,BERT+Keyword,True
+val,open calculator program,OPEN_CALCULATOR,OPEN_CALCULATOR,0.96,Command guard,True
+val,clock out my session,END_SESSION,END_SESSION,0.885,BERT,True
+val,search web and provide bullet summary of vector databases,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.875,BERT+Keyword,True
+val,look up online how solar panels work,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.99,BERT+Keyword,True
+val,start the calc utility,OPEN_CALCULATOR,OPEN_CALCULATOR,0.99,BERT+Keyword,True
+val,google world cup schedule,SEARCH_GOOGLE,SEARCH_GOOGLE,0.927,BERT,True
+val,let me browse youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.967,BERT+Keyword,True
+val,find info online about electric planes,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.99,BERT+Keyword,True
+val,start ai chatbot,OPEN_CHATGPT,OPEN_CHATGPT,0.937,BERT,True
+val,go to google,SEARCH_GOOGLE,OPEN_GOOGLE,0.96,Command guard,False
+val,lock workstation,LOCK_COMPUTER,LOCK_COMPUTER,0.99,BERT+Keyword,True
+val,write a new text file test.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.984,BERT+Keyword,True
+val,lets write some code,CODING_WORKFLOW,CODING_WORKFLOW,0.866,BERT,True
+val,open google,SEARCH_GOOGLE,OPEN_GOOGLE,0.96,Command guard,False
+val,load the pdf handbook.pdf,READ_DOCUMENT,READ_DOCUMENT,0.951,BERT+Keyword,True
+val,open file test_notes.txt,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.963,BERT+Keyword,True
+val,make a study note for physics chapter 2,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.99,BERT+Keyword,True
+val,pull up windows explorer,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.959,BERT+Keyword,True
+val,boot up calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.99,BERT+Keyword,True
+val,create study note machine learning definitions,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.986,BERT+Keyword,True
+val,turn on study mode please,STUDY_WORKFLOW,STUDY_WORKFLOW,0.99,BERT+Keyword,True
+val,open installed app chrome,OPEN_APP,OPEN_APP,0.96,Command guard,True
+val,set audio to max,ADJUST_VOLUME,ADJUST_VOLUME,0.952,BERT,True
+val,translate hello to spanish,UNKNOWN,UNKNOWN,0.609,Semantic (out-of-scope),True
+val,set up directory homework,CREATE_FOLDER,CREATE_FOLDER,0.898,BERT,True
+val,play some random board game,UNKNOWN,UNKNOWN,0.859,BERT (out-of-scope),True
+val,open the youtube website,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+val,search for topic binary trees on google,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.978,BERT+Keyword,True
+val,research transformer architecture on google,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.902,BERT,True
+val,open my email,OPEN_GMAIL,OPEN_GMAIL,0.912,BERT,True
+val,make folder on desktop called demo,CREATE_FOLDER,CREATE_FOLDER,0.964,BERT+Keyword,True
+val,record screenshot,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.99,BERT+Keyword,True
+val,initiate assignment workspace,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.984,BERT+Keyword,True
+val,lock windows,LOCK_COMPUTER,LOCK_COMPUTER,0.99,BERT+Keyword,True
+val,play educational video on neural networks,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.913,BERT,True
+val,turn up the volume,ADJUST_VOLUME,ADJUST_VOLUME,0.99,BERT+Keyword,True
+val,terminate edge browser,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+val,show downloads,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.96,Command guard,True
+val,volume lower,ADJUST_VOLUME,ADJUST_VOLUME,0.955,BERT,True
+val,run the calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.96,Command guard,True
+val,launch https://vercel.com,OPEN_URL,OPEN_URL,0.949,BERT+Keyword,True
+val,find information online about 5g towers,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.99,BERT+Keyword,True
+val,youtube please,OPEN_YOUTUBE,OPEN_YOUTUBE,0.969,BERT+Keyword,True
+val,load calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.96,Command guard,True
+val,open and read assignment.pdf,READ_DOCUMENT,READ_DOCUMENT,0.951,BERT+Keyword,True
+val,set timer for 60 minutes study session,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.915,BERT,True
+val,open my academic folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.886,BERT,True
+val,activate assignment mode,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.985,BERT+Keyword,True
+val,visit discord web,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+val,create empty folder temp,CREATE_FOLDER,CREATE_FOLDER,0.924,BERT,True
+val,thank you very much goodbye,UNKNOWN,UNKNOWN,0.695,BERT (out-of-scope),True
+val,open openai chat,OPEN_CHATGPT,OPEN_CHATGPT,0.941,BERT,True
+val,take me to vs code,OPEN_VSCODE,OPEN_VSCODE,0.96,Command guard,True
+val,capture display,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.927,BERT,True
+val,go check email,OPEN_GMAIL,OPEN_GMAIL,0.897,BERT,True
+val,open google page,OPEN_GOOGLE,OPEN_GOOGLE,0.96,Command guard,True
+val,view directory training/results,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.927,BERT,True
+val,go to leetcode,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+val,remind me to study in 30 minutes,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.969,BERT+Keyword,True
+val,browse search results and summarize microservices,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.988,BERT+Keyword,True
+val,execute vs code,OPEN_VSCODE,OPEN_VSCODE,0.936,BERT+Keyword,True
+val,browse the web for bitcoin price,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.941,BERT,True
+val,start paint,OPEN_APP,OPEN_APP,0.96,Command guard,True
+val,get my programming tools ready,CODING_WORKFLOW,CODING_WORKFLOW,0.987,BERT+Keyword,True
+val,start my study routine,STUDY_WORKFLOW,STUDY_WORKFLOW,0.99,BERT+Keyword,True
+val,create a reminder for 5 minutes,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.967,BERT+Keyword,True
+val,look up football highlights on youtube,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.949,BERT+Keyword,True
+val,open youtube for python programming course,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.973,BERT+Keyword,True
+val,search google and summarize machine learning basics,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.988,BERT+Keyword,True
+val,hello how are you doing today,UNKNOWN,UNKNOWN,0.919,BERT (out-of-scope),True
+val,launch microsoft word,OPEN_APP,OPEN_APP,0.96,Command guard,True
+val,maximize window,GUI_AUTOMATION,GUI_AUTOMATION,0.673,BERT,True
+val,open user documents,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.793,BERT,True
+val,exit microsoft edge,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+val,can you lock my computer,LOCK_COMPUTER,LOCK_COMPUTER,0.963,BERT,True
+val,go to youtube website,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+val,show desktop,GUI_AUTOMATION,UNKNOWN,0.0,none,False
+val,google search python asyncio,SEARCH_GOOGLE,SEARCH_GOOGLE,0.975,BERT+Keyword,True
+val,say the current time,GET_DATE_TIME,GET_DATE_TIME,0.987,BERT+Keyword,True
+val,time for a break,BREAK_WORKFLOW,BREAK_WORKFLOW,0.987,BERT+Keyword,True
+val,go to figma,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+val,visit mdn web docs,OPEN_WEBSITE,OPEN_WEBSITE,0.909,BERT,True
+val,screenshot please,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.989,BERT+Keyword,True
+val,internet search for earthquake safety tips,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.99,BERT+Keyword,True
+val,take me to gpt,OPEN_CHATGPT,OPEN_CHATGPT,0.891,BERT,True
+val,create a plain text file,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.947,BERT,True
+val,open the dbms study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.944,BERT,True
+val,open directory projects/iawos,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.945,BERT,True
+val,set up a new folder lab work,CREATE_FOLDER,CREATE_FOLDER,0.973,BERT+Keyword,True
+val,boot up notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.99,BERT+Keyword,True
+val,turn audio up please,ADJUST_VOLUME,ADJUST_VOLUME,0.951,BERT,True
+val,visit https://matplotlib.org,OPEN_URL,OPEN_URL,0.948,BERT+Keyword,True
+val,start youtube in browser,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+val,get vs code running,OPEN_VSCODE,OPEN_VSCODE,0.962,BERT+Keyword,True
+val,fire up visual studio code,OPEN_VSCODE,OPEN_VSCODE,0.96,Command guard,True
+val,exit notion,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+val,whats today's date,GET_DATE_TIME,GET_DATE_TIME,0.95,BERT,True
+val,open textbook and slides folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.834,BERT,True
+val,bring up chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.96,Command guard,True
+val,set a study reminder,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.931,BERT+Keyword,True
+val,look up topic cryptographic hashing,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.981,BERT+Keyword,True
+val,pause and relax,BREAK_WORKFLOW,BREAK_WORKFLOW,0.979,BERT+Keyword,True
+val,order a coffee from starbucks,UNKNOWN,UNKNOWN,0.678,BERT (out-of-scope),True
+val,open study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.985,BERT+Keyword,True
+val,pop open gmail,OPEN_GMAIL,OPEN_GMAIL,0.949,BERT+Keyword,True
+val,visit https://huggingface.co,OPEN_URL,OPEN_URL,0.945,BERT+Keyword,True
+val,open blank notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.989,BERT+Keyword,True
+val,shoot my screen,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.949,BERT,True
+val,please begin study workflow,STUDY_WORKFLOW,STUDY_WORKFLOW,0.99,BERT+Keyword,True
+val,close all tools,END_SESSION,UNKNOWN,0.0,none,False
+val,call it a day,END_SESSION,UNKNOWN,0.0,none,False
+val,how tall is the eiffel tower,UNKNOWN,GET_DATE_TIME,0.65,BERT,False
+val,create a blank text document,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.928,BERT,True
+val,run file explorer,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.961,BERT+Keyword,True
+val,show me my lecture slides folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.907,BERT,True
+val,open google homepage,OPEN_GOOGLE,OPEN_GOOGLE,0.96,Command guard,True
+val,lets do the assignment,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.954,BERT+Keyword,True
+val,open gmail website,OPEN_GMAIL,OPEN_GMAIL,0.96,Command guard,True
+val,decrease speaker volume,ADJUST_VOLUME,ADJUST_VOLUME,0.952,BERT,True
+val,open up google,OPEN_GOOGLE,OPEN_GOOGLE,0.96,Command guard,True
+val,take screen capture,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.989,BERT+Keyword,True
+val,close my active session,END_SESSION,END_SESSION,0.934,BERT,True
+val,activate study mode,STUDY_WORKFLOW,STUDY_WORKFLOW,0.99,BERT+Keyword,True
+val,open the file readme.md,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.982,BERT+Keyword,True
+val,that is enough work for today,END_SESSION,END_SESSION,0.82,BERT,True
+val,give me five minutes to rest,BREAK_WORKFLOW,BREAK_WORKFLOW,0.907,BERT,True
+val,activate lock screen,LOCK_COMPUTER,LOCK_COMPUTER,0.99,BERT+Keyword,True
+val,make text file report.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.986,BERT+Keyword,True
+val,open learning tools,STUDY_WORKFLOW,STUDY_WORKFLOW,0.76,BERT,True
+val,remind me in 1 hour to submit assignment,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.967,BERT+Keyword,True
+val,tell me what time it is now,GET_DATE_TIME,GET_DATE_TIME,0.948,BERT,True
+val,search and summarize python asyncio,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.988,BERT+Keyword,True
+val,open https://www.kaggle.com,OPEN_URL,OPEN_URL,0.946,BERT+Keyword,True
+val,tell me what day of the week it is,GET_DATE_TIME,GET_DATE_TIME,0.944,BERT,True
+val,take a screenshot,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.989,BERT+Keyword,True
+val,complete and close session,END_SESSION,END_SESSION,0.939,BERT,True
+val,launch ai assistant chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.982,BERT+Keyword,True
+val,set up coding environment,CODING_WORKFLOW,CODING_WORKFLOW,0.984,BERT+Keyword,True
+val,minimize window,GUI_AUTOMATION,GUI_AUTOMATION,0.518,BERT,True
+val,launch file script.bat,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.977,BERT+Keyword,True
+val,open pictures folder,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.96,Command guard,True
+val,show pdf document exam_schedule.pdf,READ_DOCUMENT,READ_DOCUMENT,0.953,BERT+Keyword,True
+val,pop open notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.99,BERT+Keyword,True
+val,open document report.pdf,READ_DOCUMENT,READ_DOCUMENT,0.953,BERT+Keyword,True
+val,display the pdf file overview.pdf,READ_DOCUMENT,READ_DOCUMENT,0.913,BERT,True
+val,time for assignment,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.984,BERT+Keyword,True
+val,type my name is iawos,GUI_AUTOMATION,GUI_AUTOMATION,0.93,Keyword (rescue),True
+val,pause session and relax,BREAK_WORKFLOW,BREAK_WORKFLOW,0.983,BERT+Keyword,True
+val,watch khan academy style videos on youtube,STUDENT_EDU_YOUTUBE,SEARCH_YOUTUBE,0.93,Keyword (disambiguated),False
+val,make folder named test,CREATE_FOLDER,CREATE_FOLDER,0.98,BERT+Keyword,True
+val,we are done for tonight,END_SESSION,END_SESSION,0.931,BERT,True
+val,go to google classroom,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+val,tell me today's full date,GET_DATE_TIME,GET_DATE_TIME,0.947,BERT,True
+val,i need to do my assignment,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.982,BERT+Keyword,True
+val,google javascript closures,SEARCH_GOOGLE,SEARCH_GOOGLE,0.925,BERT,True
+val,search on google for best laptop 2026,SEARCH_GOOGLE,SEARCH_GOOGLE,0.932,BERT,True
+val,create empty txt file,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.948,BERT,True
+val,open image screenshot.png,OPEN_FILE_OR_DIR,TAKE_SCREENSHOT,0.888,BERT,False
+val,prepare everything for coding,CODING_WORKFLOW,CODING_WORKFLOW,0.987,BERT+Keyword,True
+val,search youtube for educational course on algorithms,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.9,BERT,True
+val,create folder downloads backup,CREATE_FOLDER,CREATE_FOLDER,0.966,BERT+Keyword,True
+val,look up definition of polymorphism in java,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.693,BERT,True
+val,create a study note,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.99,BERT+Keyword,True
+val,head to youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+val,youtube search chess endgame video,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.977,BERT+Keyword,True
+val,take me to gmail,OPEN_GMAIL,OPEN_GMAIL,0.96,Command guard,True
+val,let us take a breather,BREAK_WORKFLOW,BREAK_WORKFLOW,0.96,Command guard,True
+val,open wikipedia,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+test,open link https://nodejs.org,OPEN_URL,OPEN_URL,0.947,BERT+Keyword,True
+test,nothing really just checking,UNKNOWN,UNKNOWN,0.876,BERT (out-of-scope),True
+test,go to http://127.0.0.1:5000,OPEN_URL,OPEN_URL,0.934,BERT+Keyword,True
+test,open explorer to downloads,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.949,BERT+Keyword,True
+test,search youtube for car restoration,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.983,BERT+Keyword,True
+test,launch my python editor vs code,OPEN_VSCODE,OPEN_VSCODE,0.944,BERT+Keyword,True
+test,launch spotify,OPEN_APP,OPEN_APP,0.96,Command guard,True
+test,capture the screen,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.949,BERT,True
+test,search google for tailwind css,SEARCH_GOOGLE,SEARCH_GOOGLE,0.976,BERT+Keyword,True
+test,build a new txt file,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.945,BERT,True
+test,look up indie games on youtube,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.92,BERT+Keyword,True
+test,mute speakers,ADJUST_VOLUME,ADJUST_VOLUME,0.978,BERT+Keyword,True
+test,open email inbox,OPEN_GMAIL,OPEN_GMAIL,0.954,BERT+Keyword,True
+test,find youtube lecture about computer networks,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.949,BERT+Keyword,True
+test,give me summarized search results for jwt auth,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.909,BERT+Keyword,True
+test,load webpage https://coursera.org,OPEN_URL,OPEN_URL,0.946,BERT+Keyword,True
+test,show me the calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.96,Command guard,True
+test,find videos on youtube about chess openings,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.728,BERT+Keyword,True
+test,open path C:/Users/Immortal/Downloads,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.985,BERT+Keyword,True
+test,create directory called reports,CREATE_FOLDER,CREATE_FOLDER,0.975,BERT+Keyword,True
+test,open my lecture document,READ_DOCUMENT,OPEN_STUDY_FOLDER,0.903,BERT,False
+test,make notes on database normalization,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.911,BERT,True
+test,open videos folder,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.96,Command guard,True
+test,put me in focus study mode,STUDY_WORKFLOW,STUDY_WORKFLOW,0.987,BERT+Keyword,True
+test,launch youtube site,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+test,create text file notes.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.988,BERT+Keyword,True
+test,end application powerpoint,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+test,create a directory named thesis,CREATE_FOLDER,CREATE_FOLDER,0.872,BERT,True
+test,open my computer,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.96,Command guard,True
+test,open calculator for calculations,OPEN_CALCULATOR,OPEN_CALCULATOR,0.99,BERT+Keyword,True
+test,open edge browser,OPEN_APP,OPEN_APP,0.96,Command guard,True
+test,maybe do something later,UNKNOWN,UNKNOWN,0.798,BERT (out-of-scope),True
+test,open downloads folder,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.96,Command guard,True
+test,open youtube tutorials for operating systems,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.982,BERT+Keyword,True
+test,start system settings,OPEN_APP,OPEN_APP,0.714,BERT,True
+test,press tab,GUI_AUTOMATION,GUI_AUTOMATION,0.947,BERT,True
+test,open paint program,OPEN_APP,OPEN_APP,0.96,Command guard,True
+test,initiate revision session,STUDY_WORKFLOW,STUDY_WORKFLOW,0.981,BERT+Keyword,True
+test,switch window,GUI_AUTOMATION,GUI_AUTOMATION,0.708,BERT+Keyword,True
+test,start coding session,CODING_WORKFLOW,CODING_WORKFLOW,0.987,BERT+Keyword,True
+test,read out the date and time,GET_DATE_TIME,GET_DATE_TIME,0.984,BERT+Keyword,True
+test,search and give summary of docker containers,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.978,BERT+Keyword,True
+test,start chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.96,Command guard,True
+test,close installed app paint,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+test,look up and give me a summary of transformers,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.923,BERT,True
+test,force close word,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+test,open notepad for quick notes,OPEN_NOTEPAD,OPEN_NOTEPAD,0.986,BERT+Keyword,True
+test,begin homework,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.98,BERT+Keyword,True
+test,visit gmail.com,OPEN_GMAIL,OPEN_GMAIL,0.911,BERT,True
+test,what month and year is it,GET_DATE_TIME,GET_DATE_TIME,0.945,BERT,True
+test,browse my study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.943,BERT,True
+test,create a 45 minute focus reminder,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.922,BERT+Keyword,True
+test,access google,SEARCH_GOOGLE,OPEN_GOOGLE,0.96,Command guard,False
+test,open folder path ~/Desktop,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.98,BERT+Keyword,True
+test,take me to chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.96,Command guard,True
+test,thats enough for today,END_SESSION,END_SESSION,0.772,BERT,True
+test,navigate to google,SEARCH_GOOGLE,OPEN_GOOGLE,0.96,Command guard,False
+test,find and open my study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.984,BERT+Keyword,True
+test,end my coding session,END_SESSION,END_SESSION,0.96,Command guard,True
+test,open classic notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.99,BERT+Keyword,True
+test,please begin coding workflow,CODING_WORKFLOW,CODING_WORKFLOW,0.989,BERT+Keyword,True
+test,visit edx website,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+test,prepare research and writing tools,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.86,BERT,True
+test,mute the sound,ADJUST_VOLUME,ADJUST_VOLUME,0.989,BERT+Keyword,True
+test,screenshot the screen,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.988,BERT+Keyword,True
+test,start gmail,OPEN_GMAIL,OPEN_GMAIL,0.96,Command guard,True
+test,time to study,STUDY_WORKFLOW,STUDY_WORKFLOW,0.99,BERT+Keyword,True
+test,create a folder,CREATE_FOLDER,CREATE_FOLDER,0.987,BERT+Keyword,True
+test,write a new study note about neural networks,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.939,BERT,True
+test,start preparing my submission,ASSIGNMENT_WORKFLOW,UNKNOWN,0.0,none,False
+test,search on google for git rebase,SEARCH_GOOGLE,SEARCH_GOOGLE,0.932,BERT,True
+test,search google for python tutorials,SEARCH_GOOGLE,SEARCH_GOOGLE,0.968,BERT+Keyword,True
+test,trigger lock screen,LOCK_COMPUTER,LOCK_COMPUTER,0.99,BERT+Keyword,True
+test,lets take a break,BREAK_WORKFLOW,BREAK_WORKFLOW,0.96,Command guard,True
+test,display the current clock time,GET_DATE_TIME,GET_DATE_TIME,0.943,BERT,True
+test,search for information,SEARCH_GOOGLE,WEB_SEARCH_INFO,0.536,BERT,False
+test,announce date and time,GET_DATE_TIME,GET_DATE_TIME,0.989,BERT+Keyword,True
+test,make a directory,CREATE_FOLDER,CREATE_FOLDER,0.943,BERT,True
+test,search google for concept of recursion,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.889,BERT,False
+test,create txt document output.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.984,BERT+Keyword,True
+test,end my session,END_SESSION,END_SESSION,0.943,BERT,True
+test,look up on google,SEARCH_GOOGLE,OPEN_GOOGLE,0.782,BERT,False
+test,i need vs code open,OPEN_VSCODE,OPEN_VSCODE,0.965,BERT+Keyword,True
+test,load google homepage,OPEN_GOOGLE,OPEN_GOOGLE,0.96,Command guard,True
+test,open word and scholar for assignment,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.968,BERT+Keyword,True
+test,make a screen capture,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.985,BERT+Keyword,True
+test,terminate process notepad.exe,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+test,schedule a study reminder for 40 minutes,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.926,BERT,True
+test,i am stepping away lock pc,LOCK_COMPUTER,LOCK_COMPUTER,0.952,BERT,True
+test,bring up file explorer,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.961,BERT+Keyword,True
+test,find a video on youtube about space exploration,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.947,BERT+Keyword,True
+test,ready to work on assignment checklist,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.987,BERT+Keyword,True
+test,do an internet search for healthy recipes,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.986,BERT+Keyword,True
+test,go to gmail,OPEN_GMAIL,OPEN_GMAIL,0.96,Command guard,True
+test,go to openai chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.982,BERT+Keyword,True
+test,start a five minute break timer,BREAK_WORKFLOW,BREAK_WORKFLOW,0.949,BERT+Keyword,True
+test,set volume to 50 percent,ADJUST_VOLUME,ADJUST_VOLUME,0.954,BERT,True
+test,finish working,END_SESSION,END_SESSION,0.96,Command guard,True
+test,send an email to bob about lunch,UNKNOWN,OPEN_GMAIL,0.626,BERT,False
+test,enable coding workspace,CODING_WORKFLOW,CODING_WORKFLOW,0.986,BERT+Keyword,True
+test,stop and rest,BREAK_WORKFLOW,BREAK_WORKFLOW,0.877,BERT,True
+test,need a pause from studying,BREAK_WORKFLOW,BREAK_WORKFLOW,0.96,Command guard,True
+test,create file called meeting.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.988,BERT+Keyword,True
+test,open lecture notes folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.944,BERT,True
+test,pause for a moment,BREAK_WORKFLOW,BREAK_WORKFLOW,0.922,BERT,True
+test,do a web search for tallest mountain,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.988,BERT+Keyword,True
+test,rest now,BREAK_WORKFLOW,BREAK_WORKFLOW,0.899,BERT,True
+test,start a focused learning session,STUDY_WORKFLOW,STUDY_WORKFLOW,0.787,BERT,True
+test,ready to start studying,STUDY_WORKFLOW,STUDY_WORKFLOW,0.987,BERT+Keyword,True
+test,open youtube study videos on data structures,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.951,BERT+Keyword,True
+test,open folder C:/Temp,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.975,BERT+Keyword,True
+test,ping me to study in 35 minutes,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.965,BERT+Keyword,True
+test,open scientific calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.99,BERT+Keyword,True
+test,open pycharm,OPEN_APP,OPEN_APP,0.96,Command guard,True
+test,put on break timer,BREAK_WORKFLOW,BREAK_WORKFLOW,0.981,BERT+Keyword,True
+test,write down revision note about probability rules,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.947,BERT,True
+test,open stack overflow website,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+test,open my university study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.941,BERT,True
+test,begin software engineering session,CODING_WORKFLOW,CODING_WORKFLOW,0.84,BERT,True
+test,find online and summarize cpu vs gpu,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.988,BERT+Keyword,True
+test,save a revision note for midterms,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.944,BERT,True
+test,search google for top universities,SEARCH_GOOGLE,SEARCH_GOOGLE,0.977,BERT+Keyword,True
+test,launch assignment tools,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.982,BERT+Keyword,True
+test,search web for fast charging standards,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.99,BERT+Keyword,True
+test,create folder for me,CREATE_FOLDER,CREATE_FOLDER,0.989,BERT+Keyword,True
+test,setup my project coding session,CODING_WORKFLOW,CODING_WORKFLOW,0.981,BERT+Keyword,True
+test,stop working,END_SESSION,END_SESSION,0.96,Command guard,True
+test,begin learning mode,STUDY_WORKFLOW,STUDY_WORKFLOW,0.918,BERT,True
+test,start up notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.96,Command guard,True
+test,open ai chat assistant,OPEN_CHATGPT,OPEN_CHATGPT,0.941,BERT,True
+test,open whatsapp web,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+test,drop the volume,ADJUST_VOLUME,ADJUST_VOLUME,0.956,BERT,True
+test,open email in browser,OPEN_GMAIL,OPEN_GMAIL,0.909,BERT+Keyword,True
+test,open the vscode program,OPEN_VSCODE,OPEN_VSCODE,0.96,Command guard,True
+test,log off my session,END_SESSION,END_SESSION,0.941,BERT,True
+test,done studying for now,END_SESSION,STOP_STUDY_SESSION,0.96,Study control,False
+test,launch youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+test,go directly to https://cloudflare.com,OPEN_URL,OPEN_URL,0.904,BERT,True
+test,find examples of greedy algorithms,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.642,BERT,True
+test,search topic convolutional neural networks,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.978,BERT+Keyword,True
+test,access chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,0.96,Command guard,True
+test,open chatgpt in browser,OPEN_CHATGPT,OPEN_CHATGPT,0.96,Command guard,True
+test,open google main page,OPEN_GOOGLE,OPEN_GOOGLE,0.966,BERT+Keyword,True
+test,find out online who invented python,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.982,BERT+Keyword,True
+test,scroll up a little,GUI_AUTOMATION,GUI_AUTOMATION,0.924,BERT+Keyword,True
+test,generate a folder screenshots,CREATE_FOLDER,TAKE_SCREENSHOT,0.767,BERT,False
+test,launch google drive,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+test,write down a study note about deadlock conditions,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.947,BERT,True
+test,type hello world,GUI_AUTOMATION,GUI_AUTOMATION,0.93,Keyword (disambiguated),True
+test,set a 25 minute study timer,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.905,BERT,True
+test,search internet for wifi 7 speed,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.977,BERT+Keyword,True
+test,tell me the date please,GET_DATE_TIME,GET_DATE_TIME,0.949,BERT,True
+test,open youtube for exam prep tutorials,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.984,BERT+Keyword,True
+test,play youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.933,BERT,True
+test,save current screen,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.732,BERT,True
+test,i want to code,CODING_WORKFLOW,CODING_WORKFLOW,0.584,Semantic,True
+test,volume higher,ADJUST_VOLUME,ADJUST_VOLUME,0.955,BERT,True
+test,open youtube to learn linear algebra,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.981,BERT+Keyword,True
+test,get vscode and console ready,CODING_WORKFLOW,OPEN_VSCODE,0.926,BERT+Keyword,False
+test,access youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+test,find out on the internet about solid state batteries,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.985,BERT+Keyword,True
+test,open assignment folder word and checklist,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.973,BERT+Keyword,True
+test,launch the pdf document summary.pdf,READ_DOCUMENT,READ_DOCUMENT,0.951,BERT+Keyword,True
+test,protect screen lock pc,LOCK_COMPUTER,LOCK_COMPUTER,0.962,BERT,True
+test,take screenshot please,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.99,BERT+Keyword,True
+test,decode the json payload carefully,UNKNOWN,UNKNOWN,0.0,none,True
+test,read document study_guide.pdf,READ_DOCUMENT,READ_DOCUMENT,0.96,Command guard,True
+test,lock the device,LOCK_COMPUTER,LOCK_COMPUTER,0.96,BERT,True
+test,search youtube for video editing tricks,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.984,BERT+Keyword,True
+test,open github,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+test,open link https://arxiv.org,OPEN_URL,OPEN_URL,0.944,BERT+Keyword,True
+test,please open my study pdf,READ_DOCUMENT,READ_DOCUMENT,0.907,BERT,True
+test,set a quick study reminder for 1 minute,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.957,BERT+Keyword,True
+test,make new directory,CREATE_FOLDER,CREATE_FOLDER,0.94,BERT,True
+test,take me to google.com,OPEN_GOOGLE,OPEN_GOOGLE,0.958,BERT+Keyword,True
+test,create folder called backups,CREATE_FOLDER,CREATE_FOLDER,0.984,BERT+Keyword,True
+test,end work for the day,END_SESSION,END_SESSION,0.938,BERT,True
+test,help me get ready to study,STUDY_WORKFLOW,STUDY_WORKFLOW,0.986,BERT+Keyword,True
+test,search and read out summary of deepfake detection,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.976,BERT+Keyword,True
+test,make text document reminders.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.982,BERT+Keyword,True
+test,open https://redis.io,OPEN_URL,OPEN_URL,0.946,BERT+Keyword,True
+test,find notes about compiler design phases,STUDENT_SEARCH_TOPIC,CREATE_STUDY_NOTE,0.704,BERT,False
+test,close vs code,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+test,what is two plus two,UNKNOWN,UNKNOWN,0.741,BERT (out-of-scope),True
+test,open specified file data.json,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.975,BERT+Keyword,True
+test,scroll down the page,GUI_AUTOMATION,GUI_AUTOMATION,0.941,BERT+Keyword,True
+test,open my exam prep folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.886,BERT,True
+test,read the contents of notes.docx,READ_DOCUMENT,READ_DOCUMENT,0.96,Command guard,True
+test,open google search engine homepage,OPEN_GOOGLE,SEARCH_GOOGLE,0.888,BERT,False
+test,i need a calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.96,Command guard,True
+test,create file todo.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.98,BERT+Keyword,True
+test,run vscode please,OPEN_VSCODE,OPEN_VSCODE,0.96,Command guard,True
+test,activate developer environment,CODING_WORKFLOW,CODING_WORKFLOW,0.919,BERT,True
+test,start assignment work,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.985,BERT+Keyword,True
+test,show windows lock screen,LOCK_COMPUTER,LOCK_COMPUTER,0.99,BERT+Keyword,True
+test,summarize search results for global warming,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.988,BERT+Keyword,True
+test,screenshot my desktop,TAKE_SCREENSHOT,TAKE_SCREENSHOT,0.988,BERT+Keyword,True
+test,open video platform youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.911,BERT+Keyword,True
+test,open file presentation.pptx,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.982,BERT+Keyword,True
+test,search google for study topic normalization in dbms,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.987,BERT+Keyword,True
+test,take a mental rest,BREAK_WORKFLOW,BREAK_WORKFLOW,0.932,BERT,True
+test,get my study tools ready,STUDY_WORKFLOW,STUDY_WORKFLOW,0.982,BERT+Keyword,True
+test,bring up youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,0.96,Command guard,True
+test,give me the calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.99,BERT+Keyword,True
+test,turn on notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,0.99,BERT+Keyword,True
+fresh,get me into study mode for tonight,STUDY_WORKFLOW,STUDY_WORKFLOW,0.981,BERT+Keyword,True
+fresh,kick off my revision time,STUDY_WORKFLOW,STUDY_WORKFLOW,0.959,BERT+Keyword,True
+fresh,set things up so i can program,CODING_WORKFLOW,CODING_WORKFLOW,0.858,BERT,True
+fresh,begin a coding session please,CODING_WORKFLOW,CODING_WORKFLOW,0.989,BERT+Keyword,True
+fresh,help me get going on my homework,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.98,BERT+Keyword,True
+fresh,start the assignment session,ASSIGNMENT_WORKFLOW,ASSIGNMENT_WORKFLOW,0.987,BERT+Keyword,True
+fresh,i could use a breather,BREAK_WORKFLOW,BREAK_WORKFLOW,0.98,BERT+Keyword,True
+fresh,let me take five,BREAK_WORKFLOW,GUI_AUTOMATION,0.708,BERT,False
+fresh,finish the coding session,END_SESSION,END_SESSION,0.96,Command guard,True
+fresh,i am done working for today,END_SESSION,END_SESSION,0.96,Command guard,True
+fresh,i need the calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,0.96,Command guard,True
+fresh,pull up the calculator app,OPEN_CALCULATOR,OPEN_CALCULATOR,0.96,Command guard,True
+fresh,open up a notepad window,OPEN_NOTEPAD,OPEN_NOTEPAD,0.96,Command guard,True
+fresh,show my study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.944,BERT,True
+fresh,take me to the folder with my study files,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,0.927,BERT,True
+fresh,look up the study topic photosynthesis,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.979,BERT+Keyword,True
+fresh,search for the academic topic game theory,STUDENT_SEARCH_TOPIC,STUDENT_SEARCH_TOPIC,0.986,BERT+Keyword,True
+fresh,find a youtube lecture about linked lists,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.966,BERT+Keyword,True
+fresh,show youtube tutorials on matrix multiplication,STUDENT_EDU_YOUTUBE,STUDENT_EDU_YOUTUBE,0.982,BERT+Keyword,True
+fresh,write a study note about ohms law,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.99,BERT+Keyword,True
+fresh,make a new study note on recursion,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,0.943,BERT,True
+fresh,read chapter3.pdf to me,READ_DOCUMENT,READ_DOCUMENT,0.96,Command guard,True
+fresh,summarize the file thesis.pdf,READ_DOCUMENT,READ_DOCUMENT,0.96,Command guard,True
+fresh,remind me in 10 minutes to drink water,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.97,BERT+Keyword,True
+fresh,set a reminder for 45 minutes to revise,SET_STUDY_REMINDER,SET_STUDY_REMINDER,0.963,BERT+Keyword,True
+fresh,which day is it today,GET_DATE_TIME,GET_DATE_TIME,0.949,BERT,True
+fresh,open the google homepage,OPEN_GOOGLE,OPEN_GOOGLE,0.96,Command guard,True
+fresh,google search for laptop reviews,SEARCH_GOOGLE,SEARCH_GOOGLE,0.97,BERT+Keyword,True
+fresh,search google for cheap flights,SEARCH_GOOGLE,SEARCH_GOOGLE,0.977,BERT+Keyword,True
+fresh,search youtube for cat videos,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.984,BERT+Keyword,True
+fresh,look for guitar covers on youtube,SEARCH_YOUTUBE,SEARCH_YOUTUBE,0.973,BERT+Keyword,True
+fresh,show me my inbox,OPEN_GMAIL,OPEN_GMAIL,0.907,BERT,True
+fresh,open stack overflow,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+fresh,go to the wikipedia website,OPEN_WEBSITE,OPEN_WEBSITE,0.96,Command guard,True
+fresh,search the internet for election results,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.99,BERT+Keyword,True
+fresh,find information online about electric cars,WEB_SEARCH_INFO,WEB_SEARCH_INFO,0.99,BERT+Keyword,True
+fresh,open the url https://python.org,OPEN_URL,OPEN_URL,0.944,BERT+Keyword,True
+fresh,go to www.example.org,OPEN_URL,OPEN_URL,0.912,BERT+Keyword,True
+fresh,search and summarize climate change,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,0.989,BERT+Keyword,True
+fresh,give me a web summary of black holes,SEARCH_AND_SUMMARIZE,WEB_SEARCH_INFO,0.607,BERT,False
+fresh,open microsoft word,OPEN_APP,OPEN_APP,0.96,Command guard,True
+fresh,start the discord app,OPEN_APP,OPEN_APP,0.96,Command guard,True
+fresh,close google chrome,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+fresh,quit spotify,CLOSE_APP,CLOSE_APP,0.96,Command guard,True
+fresh,show me the file explorer,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.959,BERT+Keyword,True
+fresh,open my documents folder,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,0.96,Command guard,True
+fresh,make a folder called physics,CREATE_FOLDER,CREATE_FOLDER,0.942,BERT,True
+fresh,create a new folder named lab two,CREATE_FOLDER,CREATE_FOLDER,0.974,BERT+Keyword,True
+fresh,make a text file called ideas.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.988,BERT+Keyword,True
+fresh,create a blank text file,CREATE_TEXT_FILE,CREATE_TEXT_FILE,0.948,BERT,True
+fresh,set the volume to 40 percent,ADJUST_VOLUME,ADJUST_VOLUME,0.953,BERT,True
+fresh,open the file budget.xlsx,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.981,BERT+Keyword,True
+fresh,open folder D:/Projects,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,0.975,BERT+Keyword,True
+fresh,press the enter key,GUI_AUTOMATION,GUI_AUTOMATION,0.752,BERT,True
+fresh,scroll down a bit,GUI_AUTOMATION,GUI_AUTOMATION,0.901,BERT+Keyword,True
+fresh,who is the president of france,UNKNOWN,UNKNOWN,0.779,BERT (out-of-scope),True
+fresh,i had pasta for lunch,UNKNOWN,UNKNOWN,0.906,BERT (out-of-scope),True
