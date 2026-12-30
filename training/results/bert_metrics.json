@@ -1,0 +1,17 @@
+{
+  "model_name": "bert-base-uncased",
+  "num_classes": 36,
+  "train_samples": 954,
+  "val_samples": 204,
+  "test_samples": 205,
+  "best_epoch": 6,
+  "epochs_run": 6,
+  "total_train_seconds": 362.16895055770874,
+  "avg_inference_latency_ms": 29.700298309326172,
+  "test_loss": 1.5062818713304473,
+  "test_accuracy": 0.8195121951219512,
+  "test_precision_macro": 0.852854938271605,
+  "test_recall_macro": 0.8215277777777777,
+  "test_f1_macro": 0.8038735819373074,
+  "test_errors": 37
+}

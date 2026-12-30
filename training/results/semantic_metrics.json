@@ -1,0 +1,8 @@
+{
+  "model_name": "Semantic (all-MiniLM-L6-v2 + LogReg)",
+  "test_accuracy": 0.9121951219512195,
+  "test_precision_macro": 0.9159611992945327,
+  "test_recall_macro": 0.9113425925925926,
+  "test_f1_macro": 0.9072060927453085,
+  "test_errors": 18
+}

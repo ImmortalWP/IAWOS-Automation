@@ -1,0 +1,76 @@
+text,normalized,workflow_category,actual,predicted,confidence,second_confidence,correct,model
+open explorer to downloads,open explorer to downloads,DESKTOP,OPEN_FILE_EXPLORER,OPEN_FILE_OR_DIR,0.1649208515882492,0.1388824135065078,False,BERT
+launch spotify,launch spotify,DESKTOP,OPEN_APP,OPEN_GOOGLE,0.0843918994069099,0.078414112329483,False,BERT
+open my lecture document,open my lecture document,STUDENT,READ_DOCUMENT,OPEN_STUDY_FOLDER,0.180453360080719,0.058459885418415,False,BERT
+end application powerpoint,end application powerpoint,DESKTOP,CLOSE_APP,OPEN_APP,0.1727373600006103,0.0819025933742523,False,BERT
+open my computer,open my computer,DESKTOP,OPEN_FILE_EXPLORER,LOCK_COMPUTER,0.1656951606273651,0.0707889199256897,False,BERT
+maybe do something later,maybe do something later,UNKNOWN,UNKNOWN,BREAK_WORKFLOW,0.1130347102880477,0.0562548376619815,False,BERT
+start system settings,start system settings,DESKTOP,OPEN_APP,LOCK_COMPUTER,0.1425913721323013,0.0916128531098365,False,BERT
+initiate revision session,initiate revision session,MACRO,STUDY_WORKFLOW,CODING_WORKFLOW,0.1564404964447021,0.0931966304779052,False,BERT
+switch window,switch window,DESKTOP,GUI_AUTOMATION,OPEN_APP,0.1363329887390136,0.0933201685547828,False,BERT
+close installed app paint,close installed app paint,DESKTOP,CLOSE_APP,OPEN_APP,0.171235978603363,0.0771108418703079,False,BERT
+create a 45 minute focus reminder,create a 45 minute focus reminder,STUDENT,SET_STUDY_REMINDER,CODING_WORKFLOW,0.0932595208287239,0.0894667133688926,False,BERT
+access google,access google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.3500533103942871,0.091041661798954,False,BERT
+thats enough for today,that is enough for today,MACRO,END_SESSION,UNKNOWN,0.1090757027268409,0.0920728370547294,False,BERT
+navigate to google,navigate to google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.3905155658721924,0.0804675966501236,False,BERT
+visit edx website,visit edx website,WEB,OPEN_WEBSITE,OPEN_GOOGLE,0.1720471531152725,0.1496721506118774,False,BERT
+start preparing my submission,start preparing my submission,MACRO,ASSIGNMENT_WORKFLOW,CODING_WORKFLOW,0.1565378755331039,0.1332531571388244,False,BERT
+search for information,search for information,WEB,SEARCH_GOOGLE,WEB_SEARCH_INFO,0.2719224393367767,0.074764959514141,False,BERT
+search google for concept of recursion,search google for concept of recursion,STUDENT,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.1949925720691681,0.137824147939682,False,BERT
+look up on google,look up on google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.2909728288650512,0.1253089606761932,False,BERT
+open word and scholar for assignment,open word and scholar for assignment,MACRO,ASSIGNMENT_WORKFLOW,STUDY_WORKFLOW,0.1441494822502136,0.0941876918077468,False,BERT
+terminate process notepad.exe,terminate process notepad.exe,DESKTOP,CLOSE_APP,OPEN_NOTEPAD,0.1529886573553085,0.0843360871076583,False,BERT
+start a five minute break timer,start a five minute break timer,MACRO,BREAK_WORKFLOW,END_SESSION,0.1319109201431274,0.1217277124524116,False,BERT
+send an email to bob about lunch,send an email to bob about lunch,UNKNOWN,UNKNOWN,OPEN_GMAIL,0.16244637966156,0.0811207517981529,False,BERT
+open email in browser,open email in browser,WEB,OPEN_GMAIL,OPEN_FILE_OR_DIR,0.1119671538472175,0.0964842364192009,False,BERT
+done studying for now,done studying for now,MACRO,END_SESSION,STUDY_WORKFLOW,0.1667521893978119,0.09229426831007,False,BERT
+find examples of greedy algorithms,find examples of greedy algorithms,STUDENT,STUDENT_SEARCH_TOPIC,SEARCH_AND_SUMMARIZE,0.1620309054851532,0.1176763027906417,False,BERT
+scroll up a little,scroll up a little,DESKTOP,GUI_AUTOMATION,ADJUST_VOLUME,0.1996473222970962,0.077284924685955,False,BERT
+launch google drive,launch google drive,WEB,OPEN_WEBSITE,OPEN_GOOGLE,0.3362533450126648,0.0960646122694015,False,BERT
+type hello world,type hello world,DESKTOP,GUI_AUTOMATION,OPEN_FILE_OR_DIR,0.1302899420261383,0.0657151415944099,False,BERT
+i want to code,code,MACRO,CODING_WORKFLOW,OPEN_VSCODE,0.0733770057559013,0.0730072781443595,False,BERT
+get vscode and console ready,get vscode and console ready,MACRO,CODING_WORKFLOW,OPEN_VSCODE,0.2376744896173477,0.0729284510016441,False,BERT
+open assignment folder word and checklist,open assignment folder word and checklist,MACRO,ASSIGNMENT_WORKFLOW,OPEN_FILE_OR_DIR,0.097405806183815,0.0965389013290405,False,BERT
+decode the json payload carefully,decode the json payload carefully,UNKNOWN,UNKNOWN,SEARCH_AND_SUMMARIZE,0.1155013367533683,0.0850478708744049,False,BERT
+find notes about compiler design phases,find notes about compiler design phases,STUDENT,STUDENT_SEARCH_TOPIC,CREATE_STUDY_NOTE,0.1635651290416717,0.1214939430356025,False,BERT
+close vs code,close vscode,DESKTOP,CLOSE_APP,OPEN_VSCODE,0.3588922619819641,0.0345550626516342,False,BERT
+what is two plus two,what is two plus two,UNKNOWN,UNKNOWN,GET_DATE_TIME,0.1766427755355835,0.087871141731739,False,BERT
+read the contents of notes.docx,read the contents of notes.docx,STUDENT,READ_DOCUMENT,OPEN_FILE_OR_DIR,0.1525193899869918,0.0598084144294261,False,BERT
+nothing really just checking,nothing really just checking,UNKNOWN,UNKNOWN,GUI_AUTOMATION,0.236,,False,RF
+go to http://127.0.0.1:5000,go to http 127.0.0.1 5000,WEB,OPEN_URL,OPEN_WEBSITE,0.676,,False,RF
+mute speakers,mute speakers,DESKTOP,ADJUST_VOLUME,GUI_AUTOMATION,0.23,,False,RF
+find youtube lecture about computer networks,find youtube lecture about computer networks,STUDENT,STUDENT_EDU_YOUTUBE,SEARCH_YOUTUBE,0.418,,False,RF
+give me summarized search results for jwt auth,give me summarized search results for jwt auth,WEB,SEARCH_AND_SUMMARIZE,SEARCH_GOOGLE,0.294,,False,RF
+find videos on youtube about chess openings,find videos on youtube about chess openings,WEB,SEARCH_YOUTUBE,STUDENT_EDU_YOUTUBE,0.72,,False,RF
+open my lecture document,open my lecture document,STUDENT,READ_DOCUMENT,OPEN_GMAIL,0.28,,False,RF
+make notes on database normalization,make notes on database normalization,STUDENT,CREATE_STUDY_NOTE,CREATE_FOLDER,0.194,,False,RF
+end application powerpoint,end application powerpoint,DESKTOP,CLOSE_APP,END_SESSION,0.206,,False,RF
+open my computer,open my computer,DESKTOP,OPEN_FILE_EXPLORER,OPEN_GMAIL,0.304,,False,RF
+open paint program,open paint program,DESKTOP,OPEN_APP,OPEN_WEBSITE,0.436,,False,RF
+initiate revision session,initiate revision session,MACRO,STUDY_WORKFLOW,END_SESSION,0.458,,False,RF
+begin homework,begin homework,MACRO,ASSIGNMENT_WORKFLOW,CODING_WORKFLOW,0.294,,False,RF
+access google,access google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.592,,False,RF
+navigate to google,navigate to google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.714,,False,RF
+end my coding session,end my coding session,MACRO,END_SESSION,CODING_WORKFLOW,0.486,,False,RF
+start preparing my submission,start preparing my submission,MACRO,ASSIGNMENT_WORKFLOW,OPEN_APP,0.192,,False,RF
+search google for concept of recursion,search google for concept of recursion,STUDENT,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.876,,False,RF
+look up on google,look up on google,WEB,SEARCH_GOOGLE,OPEN_GOOGLE,0.376,,False,RF
+terminate process notepad.exe,terminate process notepad.exe,DESKTOP,CLOSE_APP,OPEN_NOTEPAD,0.806,,False,RF
+do an internet search for healthy recipes,do an internet search for healthy recipes,WEB,WEB_SEARCH_INFO,SEARCH_GOOGLE,0.306,,False,RF
+send an email to bob about lunch,send an email to bob about lunch,UNKNOWN,UNKNOWN,OPEN_GMAIL,0.114,,False,RF
+start a focused learning session,start a focused learning session,MACRO,STUDY_WORKFLOW,END_SESSION,0.302,,False,RF
+begin software engineering session,begin software engineering session,MACRO,CODING_WORKFLOW,END_SESSION,0.434,,False,RF
+begin learning mode,begin learning mode,MACRO,STUDY_WORKFLOW,CODING_WORKFLOW,0.366,,False,RF
+open email in browser,open email in browser,WEB,OPEN_GMAIL,OPEN_APP,0.18,,False,RF
+launch google drive,launch google drive,WEB,OPEN_WEBSITE,SEARCH_GOOGLE,0.62,,False,RF
+set a 25 minute study timer,set a 25 minute study timer,STUDENT,SET_STUDY_REMINDER,STUDY_WORKFLOW,0.648,,False,RF
+open youtube for exam prep tutorials,open youtube for exam prep tutorials,STUDENT,STUDENT_EDU_YOUTUBE,OPEN_YOUTUBE,0.482,,False,RF
+i want to code,code,MACRO,CODING_WORKFLOW,GUI_AUTOMATION,0.18,,False,RF
+get vscode and console ready,get vscode and console ready,MACRO,CODING_WORKFLOW,OPEN_VSCODE,0.436,,False,RF
+decode the json payload carefully,decode the json payload carefully,UNKNOWN,UNKNOWN,GET_DATE_TIME,0.184,,False,RF
+open github,open github,WEB,OPEN_WEBSITE,OPEN_APP,0.396,,False,RF
+find notes about compiler design phases,find notes about compiler design phases,STUDENT,STUDENT_SEARCH_TOPIC,CREATE_STUDY_NOTE,0.27,,False,RF
+close vs code,close vscode,DESKTOP,CLOSE_APP,OPEN_VSCODE,0.432,,False,RF
+what is two plus two,what is two plus two,UNKNOWN,UNKNOWN,GET_DATE_TIME,0.494,,False,RF
+open google search engine homepage,open google search engine homepage,WEB,OPEN_GOOGLE,SEARCH_GOOGLE,0.578,,False,RF
+search google for study topic normalization in dbms,search google for study topic normalization in dbms,STUDENT,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,0.516,,False,RF

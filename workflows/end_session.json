@@ -4,10 +4,10 @@
   "steps": [
     {
       "id": 1,
-      "action": "log_session",
-      "params": { "workflow_type": "END_SESSION" },
+      "action": "close_sessions",
+      "params": {},
       "critical": true,
-      "description": "Log session end to database"
+      "description": "Close active workflow sessions and record duration"
     }
   ]
 }

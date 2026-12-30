@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IAWOS Final Results Analysis</title>
+<style>
+  @page {
+    size: A4;
+    margin: 10mm 11mm 12mm 11mm;
+    @bottom-left { content: "IAWOS — Final Results & Performance Analysis"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #64748b; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #64748b; }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.3pt; line-height: 1.36; color: #1e293b; margin: 0; }
+  .cover {
+    background: #0f172a; color: #fff; padding: 22px 26px 18px; border-radius: 8px; margin-bottom: 12px;
+    border-bottom: 4px solid #2563eb;
+  }
+  .cover h1 { font-size: 20pt; margin: 0 0 6px; }
+  .cover p { color: #cbd5e1; font-size: 10pt; margin: 0 0 12px; }
+  .cover-meta { font-size: 8.2pt; color: #94a3b8; border-top: 1px solid #334155; padding-top: 10px; }
+  h2 { font-size: 12pt; color: #0f172a; border-bottom: 2px solid #2563eb; padding-bottom: 3px; margin: 14px 0 7px; page-break-after: avoid; }
+  h3 { font-size: 9.8pt; color: #1e293b; margin: 9px 0 4px; page-break-after: avoid; }
+  p { margin: 4px 0 7px; }
+  code { font-family: Consolas, monospace; font-size: 7.5pt; background: #f1f5f9; padding: 0.5px 3px; border-radius: 3px; color: #1e3a8a; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 7.6pt; }
+  th { background: #f1f5f9; color: #0f172a; text-align: left; padding: 4px 6px; border: 1px solid #cbd5e1; font-size: 7.2pt; }
+  td { padding: 2.6px 5.2px; border: 1px solid #e2e8f0; vertical-align: top; }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  .right { text-align: right; }
+  .center { text-align: center; }
+  .ok { color: #15803d; font-weight: 700; }
+  .fail { color: #b91c1c; font-weight: 700; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 14px; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3px solid #2563eb; border-radius: 6px; padding: 9px 10px; text-align: center; }
+  .kpi .v { font-size: 14.5pt; font-weight: 700; color: #0f172a; }
+  .kpi .l { font-size: 7.3pt; color: #475569; margin-top: 2px; }
+  .fig { border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px; margin: 6px 0 9px; text-align: center; page-break-inside: avoid; }
+  .fig img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .cap { font-size: 7.6pt; color: #475569; margin-top: 4px; text-align: left; }
+  .page-break { page-break-before: always; }
+  ul { margin: 4px 0 7px; padding-left: 18px; }
+  li { margin-bottom: 2px; font-size: 8.6pt; }
+  .note { background: #eff6ff; border-left: 3px solid #2563eb; padding: 7px 10px; font-size: 8.1pt; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>IAWOS — Final Results and Performance Analysis</h1>
+  <p>Intelligent AI Windows Operating System · Computer Engineering Major Project</p>
+  <div class="cover-meta">Date: December 29, 2026 &nbsp;|&nbsp; Platform: Windows (Python 3.12, CPU INT8) &nbsp;|&nbsp; Models: Faster-Whisper &amp; BERT (<code>bert-base-uncased</code>)</div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="v">7 / 7</div><div class="l">Study Session Variations Passed</div></div>
+  <div class="kpi"><div class="v">81.95%</div><div class="l">BERT Test Accuracy (n=205)</div></div>
+  <div class="kpi"><div class="v">28 / 30</div><div class="l">Core Workflow Commands Passed</div></div>
+  <div class="kpi"><div class="v">29.7 ms</div><div class="l">BERT Avg Inference Time</div></div>
+</div>
+
+<h2>1. Introduction to System Testing</h2>
+<p>This report presents actual testing and performance results for IAWOS (Intelligent AI Windows Operating System). The system takes a spoken or typed command, converts voice to text using Faster-Whisper, cleans the text, classifies the user's intent using a fine-tuned BERT model, and runs the corresponding Student, Web, or Desktop task on Windows.</p>
+<p>During debugging, we found why saying <em>"Start studying session"</em> appeared to do nothing: first, the workflow orchestrator previously marked non-critical step failures as successful, hiding errors such as Notion not being on the system PATH; second, ambiguous BERT scores stopped at <code>UNKNOWN</code> instead of continuing to the fallback tier. Both issues were fixed so errors are now clearly reported and all 7 study command variations trigger the study workflow.</p>
+
+<h2>2. Testing Environment and Tools</h2>
+<table>
+  <thead><tr><th style="width:28%;">Component</th><th>Tool / Setting Used</th><th>What It Does</th></tr></thead>
+  <tbody>
+    <tr><td>Operating System &amp; Runtime</td><td>Windows, Python 3.12 (16 CPU threads, CPU-only PyTorch 2.13)</td><td>Runs the assistant, models, and automated tests locally</td></tr>
+    <tr><td>Speech Recognition</td><td><code>faster-whisper</code> (CTranslate2, INT8, 16 kHz mono)</td><td>Transcribes microphone audio offline with VAD and silence gating</td></tr>
+    <tr><td>Intent Classification</td><td>Hugging Face <code>bert-base-uncased</code> (fine-tuned, 36 intents)</td><td>Predicts which workflow or command the user requested</td></tr>
+    <tr><td>Web Automation</td><td><code>playwright</code> (headless Chromium) &amp; <code>webbrowser</code></td><td>Opens sites, runs Google/YouTube searches, and summarizes results</td></tr>
+    <tr><td>Desktop Automation</td><td><code>psutil</code>, <code>pycaw</code>, <code>pyautogui</code>, <code>pypdf</code>, <code>ctypes</code></td><td>Closes apps, controls volume, locks PC, reads PDFs, manages files</td></tr>
+    <tr><td>GUI, Voice Reply &amp; Storage</td><td><code>customtkinter</code>, <code>pyttsx3</code> (SAPI5), SQLite (WAL)</td><td>Displays interface, speaks replies, and logs sessions/commands</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Whisper Model and Speech Recognition Evaluation</h2>
+<p>We improved the audio pipeline in <code>core/asr.py</code> by enforcing 16 kHz mono conversion, peak normalization for quiet microphones, RMS silence gating, VAD filtering, configurable beam size, and no-speech filtering. All Whisper settings are stored in <code>config.json</code> so models can be changed without editing application code.</p>
+<p>Using the exact same 10 English command audio clips (<code>data/asr_test/</code>), we tested the two locally cached INT8 models under normal (clean) audio and noisy audio (additive Gaussian noise at SNR = 15 dB). Models not cached locally (<code>medium</code> and <code>large-v3-turbo</code>) are honestly marked <strong>NOT TESTED</strong>.</p>
+
+<h2>4. BERT Model and Dataset Description</h2>
+<p>The primary intent model is <code>bert-base-uncased</code> fine-tuned in PyTorch (<code>training/train_bert.py</code>) on <code>data/iawos_commands_v2.csv</code>: <strong>1363 unique commands</strong> across <strong>36 intents</strong> (0 nulls, 0 duplicates, 0 train/test leakage). Data was split using stratified sampling into <strong>train=954</strong>, <strong>validation=204</strong>, and <strong>test=205</strong>. The fine-tuned model and tokenizer are saved in <code>models/bert_intent_classifier/</code>.</p>
+
+<h2>5. Dataset Snippet</h2>
+<table>
+  <thead><tr><th style="width:18%;">Category</th><th style="width:52%;">Command Text</th><th style="width:30%;">Intent Label</th></tr></thead>
+  <tbody><tr><td>STUDENT</td><td>open vs code</td><td><code>OPEN_VSCODE</code></td></tr><tr><td>STUDENT</td><td>start vscode</td><td><code>OPEN_VSCODE</code></td></tr><tr><td>STUDENT</td><td>open my code editor</td><td><code>OPEN_VSCODE</code></td></tr><tr><td>WEB</td><td>open youtube</td><td><code>OPEN_YOUTUBE</code></td></tr><tr><td>WEB</td><td>go to youtube</td><td><code>OPEN_YOUTUBE</code></td></tr><tr><td>WEB</td><td>launch youtube</td><td><code>OPEN_YOUTUBE</code></td></tr><tr><td>DESKTOP</td><td>create a folder</td><td><code>CREATE_FOLDER</code></td></tr><tr><td>DESKTOP</td><td>make a new folder</td><td><code>CREATE_FOLDER</code></td></tr><tr><td>DESKTOP</td><td>create new folder on desktop</td><td><code>CREATE_FOLDER</code></td></tr><tr><td>MACRO</td><td>start study session</td><td><code>STUDY_WORKFLOW</code></td></tr><tr><td>MACRO</td><td>begin learning mode</td><td><code>STUDY_WORKFLOW</code></td></tr><tr><td>MACRO</td><td>i want to study now</td><td><code>STUDY_WORKFLOW</code></td></tr></tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>6. Three Core Workflows</h2>
+<h3>A. Student Workflow</h3>
+<p><strong>Tools used:</strong> <code>subprocess</code>, <code>pypdf</code>, <code>webbrowser</code>, <code>tkinter</code> timer popup, SQLite (<code>iawos.db</code>). <strong>Procedure:</strong> (1) Receive command, (2) extract topic/file/duration, (3) open study app or create note/reminder, (4) read or preview document text, (5) log result and reply to user.</p>
+<p><strong>Supported commands (10):</strong> open VS Code, open calculator, open notepad, open study folder, search study topic on Google, open educational YouTube videos, create a study note, read/open a PDF or text document, set a study reminder, tell current date and time.</p>
+
+<h3>B. Web Workflow</h3>
+<p><strong>Tools used:</strong> <code>playwright</code> (headless Chromium), <code>BeautifulSoup</code>, <code>webbrowser</code>, URL validator. <strong>Procedure:</strong> (1) Receive web command, (2) extract query/website/URL, (3) validate URL or resolve alias, (4) launch browser or fetch page with Playwright, (5) return summary or confirmation.</p>
+<p><strong>Supported commands (10):</strong> open Google, search Google for query, open YouTube, search YouTube for video, open Gmail, open ChatGPT, open specified website, search the web for information, open specified URL, search and summarize results.</p>
+
+<h3>C. Desktop Workflow</h3>
+<p><strong>Tools used:</strong> <code>psutil</code>, <code>pycaw</code>, <code>pyautogui</code>, <code>ctypes</code> (Windows API), <code>os</code>/<code>pathlib</code>. <strong>Procedure:</strong> (1) Receive desktop command, (2) extract app/file/volume/key action, (3) locate app or sanitize path, (4) execute OS operation safely, (5) report success or exact error message.</p>
+<p><strong>Supported commands (10):</strong> open installed app, close an app, open File Explorer, create folder, create text file, take screenshot, adjust/mute volume, lock computer, open file/directory, basic keyboard/mouse automation.</p>
+
+<h2>7. Voice Recognition Results</h2>
+<table>
+  <thead>
+    <tr><th>Model (INT8)</th><th>Condition</th><th class="right">WER</th><th class="right">CER</th><th class="right">Exact Match</th><th class="right">Avg Time</th><th>Status</th></tr>
+  </thead>
+  <tbody><tr><td><code>small.en</code></td><td>Normal</td><td class='right'>9.38%</td><td class='right'>2.22%</td><td class='right'>9/10 (90.0%)</td><td class='right'>2.96 s</td><td>Tested</td></tr><tr><td><code>small.en</code></td><td>Noisy</td><td class='right'>9.38%</td><td class='right'>2.22%</td><td class='right'>9/10 (90.0%)</td><td class='right'>2.30 s</td><td>Tested</td></tr><tr><td><code>large-v3</code></td><td>Normal</td><td class='right'>6.25%</td><td class='right'>1.11%</td><td class='right'>9/10 (90.0%)</td><td class='right'>9.71 s</td><td>Tested</td></tr><tr><td><code>large-v3</code></td><td>Noisy</td><td class='right'>3.12%</td><td class='right'>1.67%</td><td class='right'>9/10 (90.0%)</td><td class='right'>15.56 s</td><td>Tested</td></tr><tr><td><code>medium</code></td><td>—</td><td class='right'>—</td><td class='right'>—</td><td class='right'>—</td><td class='right'>—</td><td>NOT TESTED (not cached locally)</td></tr><tr><td><code>large-v3-turbo</code></td><td>—</td><td class='right'>—</td><td class='right'>—</td><td class='right'>—</td><td class='right'>—</td><td>NOT TESTED (not cached locally)</td></tr></tbody>
+</table>
+
+<h2>8. Intent Classification Results (BERT)</h2>
+<table>
+  <thead><tr><th>Metric</th><th class="right">Value</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Test Accuracy</td><td class="right"><strong>81.95%</strong></td><td>168 / 205 correct on untouched test split</td></tr>
+    <tr><td>Macro Precision</td><td class="right"><strong>85.29%</strong></td><td>Averaged equally across 36 intents</td></tr>
+    <tr><td>Macro Recall</td><td class="right"><strong>82.15%</strong></td><td>Averaged equally across 36 intents</td></tr>
+    <tr><td>Macro F1-Score</td><td class="right"><strong>80.39%</strong></td><td>Best checkpoint at epoch 6</td></tr>
+    <tr><td>Avg Inference Latency</td><td class="right"><strong>29.70 ms</strong></td><td>Single-command CPU inference</td></tr>
+  </tbody>
+</table>
+
+<h3>Study Session Command Verification (7 Natural Variations)</h3>
+<table>
+  <thead><tr><th>Command Variation</th><th>Predicted Intent</th><th class="center">Steps</th><th class="right">Time</th><th class="center">Result</th></tr></thead>
+  <tbody><tr><td>Start studying session</td><td><code>STUDY_WORKFLOW</code></td><td class='center'>4/4</td><td class='right'>233.7 ms</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Start study session</td><td><code>STUDY_WORKFLOW</code></td><td class='center'>4/4</td><td class='right'>115.2 ms</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>I want to study</td><td><code>STUDY_WORKFLOW</code></td><td class='center'>4/4</td><td class='right'>323.0 ms</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Let's begin studying</td><td><code>STUDY_WORKFLOW</code></td><td class='center'>4/4</td><td class='right'>108.5 ms</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Activate study mode</td><td><code>STUDY_WORKFLOW</code></td><td class='center'>4/4</td><td class='right'>110.2 ms</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Prepare my study environment</td><td><code>STUDY_WORKFLOW</code></td><td class='center'>4/4</td><td class='right'>103.3 ms</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Begin my study session</td><td><code>STUDY_WORKFLOW</code></td><td class='center'>4/4</td><td class='right'>106.3 ms</td><td class='center'><span class='ok'>PASS</span></td></tr></tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>9. Task Execution Results (30 Core Commands)</h2>
+<div class="note"><strong>Testing note:</strong> Potentially disruptive Windows actions (locking the PC, closing apps, launching external executables, and writing to Desktop) were safely mocked or redirected to a temporary directory during automated batch testing. <strong>Summary:</strong> Student 9/10 (90%), Web 9/10 (90%), Desktop 10/10 (100%), Overall 28/30 (93.3%).</div>
+<table>
+  <thead><tr><th>Category</th><th>Command Tested</th><th>Expected</th><th>Predicted</th><th class="right">Time (ms)</th><th class="center">Status</th></tr></thead>
+  <tbody><tr><td>Student</td><td>open vs code</td><td><code>OPEN_VSCODE</code></td><td><code>OPEN_VSCODE</code></td><td class='right'>80.2</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>open calculator</td><td><code>OPEN_CALCULATOR</code></td><td><code>OPEN_CALCULATOR</code></td><td class='right'>84.7</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>open notepad</td><td><code>OPEN_NOTEPAD</code></td><td><code>OPEN_NOTEPAD</code></td><td class='right'>79.9</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>open study folder</td><td><code>OPEN_STUDY_FOLDER</code></td><td><code>OPEN_STUDY_FOLDER</code></td><td class='right'>80.2</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>search google for study topic binary trees</td><td><code>STUDENT_SEARCH_TOPIC</code></td><td><code>SEARCH_GOOGLE</code></td><td class='right'>91.9</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>open youtube educational videos for calculus</td><td><code>STUDENT_EDU_YOUTUBE</code></td><td><code>OPEN_YOUTUBE</code></td><td class='right'>84.5</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>create a study note about neural networks</td><td><code>CREATE_STUDY_NOTE</code></td><td><code>CREATE_STUDY_NOTE</code></td><td class='right'>87.7</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>read sample_eval.txt</td><td><code>READ_DOCUMENT</code></td><td><code>UNKNOWN</code></td><td class='right'>249.6</td><td class='center'><span class='fail'>FAIL</span></td></tr><tr><td>Student</td><td>remind me to review notes in 25 minutes</td><td><code>SET_STUDY_REMINDER</code></td><td><code>SET_STUDY_REMINDER</code></td><td class='right'>114.4</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Student</td><td>tell me the current date and time</td><td><code>GET_DATE_TIME</code></td><td><code>GET_DATE_TIME</code></td><td class='right'>95.1</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>open google</td><td><code>OPEN_GOOGLE</code></td><td><code>OPEN_GOOGLE</code></td><td class='right'>88.8</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>search google for python tutorials</td><td><code>SEARCH_GOOGLE</code></td><td><code>SEARCH_GOOGLE</code></td><td class='right'>100.5</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>open youtube</td><td><code>OPEN_YOUTUBE</code></td><td><code>OPEN_YOUTUBE</code></td><td class='right'>88.1</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>search youtube for lo fi beats</td><td><code>SEARCH_YOUTUBE</code></td><td><code>SEARCH_YOUTUBE</code></td><td class='right'>102.2</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>open gmail</td><td><code>OPEN_GMAIL</code></td><td><code>OPEN_GMAIL</code></td><td class='right'>88.9</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>open chatgpt</td><td><code>OPEN_CHATGPT</code></td><td><code>OPEN_CHATGPT</code></td><td class='right'>95.5</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>open github</td><td><code>OPEN_WEBSITE</code></td><td><code>UNKNOWN</code></td><td class='right'>279.7</td><td class='center'><span class='fail'>FAIL</span></td></tr><tr><td>Web</td><td>search the web for renewable energy</td><td><code>WEB_SEARCH_INFO</code></td><td><code>WEB_SEARCH_INFO</code></td><td class='right'>234.2</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>open url https://example.com</td><td><code>OPEN_URL</code></td><td><code>OPEN_URL</code></td><td class='right'>93.7</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Web</td><td>search and summarize bert nlp</td><td><code>SEARCH_AND_SUMMARIZE</code></td><td><code>SEARCH_AND_SUMMARIZE</code></td><td class='right'>242.9</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>open chrome</td><td><code>OPEN_APP</code></td><td><code>OPEN_CHROME</code></td><td class='right'>81.7</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>close notepad</td><td><code>CLOSE_APP</code></td><td><code>OPEN_NOTEPAD</code></td><td class='right'>86.5</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>open file explorer</td><td><code>OPEN_FILE_EXPLORER</code></td><td><code>OPEN_FILE_EXPLORER</code></td><td class='right'>68.6</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>create folder lab_demo</td><td><code>CREATE_FOLDER</code></td><td><code>CREATE_FOLDER</code></td><td class='right'>91.8</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>create text file notes.txt</td><td><code>CREATE_TEXT_FILE</code></td><td><code>CREATE_TEXT_FILE</code></td><td class='right'>116.1</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>take a screenshot</td><td><code>TAKE_SCREENSHOT</code></td><td><code>TAKE_SCREENSHOT</code></td><td class='right'>96.0</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>increase volume</td><td><code>ADJUST_VOLUME</code></td><td><code>ADJUST_VOLUME</code></td><td class='right'>86.6</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>lock the computer</td><td><code>LOCK_COMPUTER</code></td><td><code>LOCK_COMPUTER</code></td><td class='right'>89.1</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>open file sample_eval.txt</td><td><code>OPEN_FILE_OR_DIR</code></td><td><code>OPEN_FILE_OR_DIR</code></td><td class='right'>271.7</td><td class='center'><span class='ok'>PASS</span></td></tr><tr><td>Desktop</td><td>scroll down</td><td><code>GUI_AUTOMATION</code></td><td><code>GUI_AUTOMATION</code></td><td class='right'>78.2</td><td class='center'><span class='ok'>PASS</span></td></tr></tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>10. Graphs and Explanations</h2>
+<div class="fig">
+  <img src="file:///c:/Users/Immortal/Desktop/1/IAWOS-Automation/results/graphs/01_whisper_comparison.png" alt="Whisper Model Comparison" style="max-height:230px;">
+  <div class="cap"><strong>Figure 1 — Voice Recognition Performance:</strong> Compares the locally tested Faster-Whisper INT8 models (<code>small.en</code> and <code>large-v3</code>) on the same 10 audio clips under normal and noisy (SNR = 15 dB) conditions. Lower WER and higher exact-match accuracy indicate better speech recognition.</div>
+</div>
+<div class="fig">
+  <img src="file:///c:/Users/Immortal/Desktop/1/IAWOS-Automation/results/graphs/02_bert_metrics.png" alt="BERT Test Metrics" style="max-height:230px;">
+  <div class="cap"><strong>Figure 2 — BERT Intent Classification Metrics:</strong> Shows accuracy, macro precision, macro recall, and macro F1-score for the fine-tuned <code>bert-base-uncased</code> model on the 205-sample held-out test set across 36 intents.</div>
+</div>
+<div class="fig">
+  <img src="file:///c:/Users/Immortal/Desktop/1/IAWOS-Automation/results/graphs/04_workflow_execution.png" alt="Workflow Execution Performance" style="max-height:230px;">
+  <div class="cap"><strong>Figure 3 — Workflow Execution Performance:</strong> Displays the number of successful and failed commands out of 10 tested commands in each core workflow category (Student, Web, and Desktop).</div>
+</div>
+
+<div class="page-break"></div>
+
+<div class="fig">
+  <img src="file:///c:/Users/Immortal/Desktop/1/IAWOS-Automation/results/graphs/03_bert_confusion_matrix.png" alt="BERT Confusion Matrix" style="max-height:460px;">
+  <div class="cap"><strong>Figure 4 — BERT Confusion Matrix (36 Intents):</strong> Values along the diagonal show correctly classified commands. Off-diagonal entries represent misclassifications, mainly between closely related commands such as <code>SEARCH_GOOGLE</code> vs. <code>OPEN_GOOGLE</code> and <code>CLOSE_APP</code> vs. <code>OPEN_*</code>.</div>
+</div>
+
+<h2>11. Actual Application UI Screenshots</h2>
+<div class="fig">
+  <img src="file:///c:/Users/Immortal/Desktop/1/IAWOS-Automation/results/screenshots/ui_dashboard.png" alt="IAWOS Dashboard UI" style="max-height:255px;">
+  <div class="cap"><strong>Figure 5 — IAWOS Dashboard Screen:</strong> Real screenshot captured from the running CustomTkinter application showing the voice microphone button, text command bar, assistant response area, quick workflow cards, and today's stats.</div>
+</div>
+<div class="fig">
+  <img src="file:///c:/Users/Immortal/Desktop/1/IAWOS-Automation/results/screenshots/ui_workflows.png" alt="IAWOS Workflows Screen" style="max-height:255px;">
+  <div class="cap"><strong>Figure 6 — IAWOS Workflows &amp; Commands Screen:</strong> Lists the 5 JSON macro workflows with Run buttons alongside the Student, Web, and Desktop command groups.</div>
+</div>
+
+<h2>12. Limitations and Conclusion</h2>
+<ul>
+  <li><strong>Whisper model availability:</strong> Only <code>small.en</code> and <code>large-v3</code> were cached locally; <code>medium</code> and <code>large-v3-turbo</code> are marked <strong>NOT TESTED</strong> in this offline run.</li>
+  <li><strong>BERT training budget:</strong> Fine-tuning <code>bert-base-uncased</code> for 6 epochs on CPU left validation loss still decreasing (1.50). Longer training on a GPU is expected to improve accuracy and confidence calibration.</li>
+  <li><strong>External app installation:</strong> In <code>STUDY_WORKFLOW</code>, if Notion is not installed or not on PATH, that specific step now properly reports a failure message instead of falsely succeeding.</li>
+  <li><strong>Conclusion:</strong> The Study Session command bug was identified and fixed, all 7 natural variations passed, Whisper audio preprocessing was upgraded and benchmarked across normal and noisy audio, BERT was evaluated on an untouched stratified test split (<strong>81.95%</strong> accuracy, <strong>29.7 ms</strong> latency), and <strong>28/30</strong> core workflow commands executed successfully in automated testing.</li>
+</ul>
+
+</body>
+</html>

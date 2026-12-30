@@ -12,16 +12,9 @@
     {
       "id": 2,
       "action": "open_browser_url",
-      "params": { "url": "https://youtube.com" },
+      "params": { "url_config_key": "youtube_url", "url": "https://youtube.com" },
       "critical": false,
       "description": "Open YouTube for relaxation"
-    },
-    {
-      "id": 3,
-      "action": "log_session",
-      "params": { "workflow_type": "BREAK_WORKFLOW" },
-      "critical": true,
-      "description": "Log break session to database"
     }
   ]
 }

@@ -1,67 +1,48 @@
 # IAWOS Project Overview
 
 ## 1. Project Description
-IAWOS (Intelligent Academic Workflow System) is a Python-based desktop application designed to automate academic and development workflows. It acts as a smart assistant that takes voice or text commands, processes them semantically, classifies the intent using machine learning models, and then orchestrates automation tasks (e.g., opening IDEs, tracking time, creating folders).
+IAWOS (Intelligent Academic Workflow System) is a Python desktop application designed to automate academic and development workflows. It takes voice or text commands, normalizes and embeds them semantically, classifies the intent with a hybrid ML pipeline, extracts entities (apps, tasks, time expressions, search queries, folder names), and orchestrates desktop automation workflows logged to SQLite.
 
-The core processing pipeline is:
-**Voice/Text Input** → **Whisper ASR** → **NLP (Sentence Transformers)** → **Intent Classifier (RF / BERT)** → **Orchestrator** → **Automation Engine Actions**
-
----
-
-## 2. Completed Architecture and Modules (What we have done)
-
-### A. Automatic Speech Recognition (ASR)
-* **Status:** Completed (`core/asr.py`)
-* **Algorithm/Library:** Uses `faster-whisper`.
-* **Details:** Captures voice from the microphone offline and transcribes it into text. It uses the `large-v3` model running on `int8` for high accuracy on CPU.
-
-### B. NLP & Semantic Processing
-* **Status:** Completed (`core/nlp.py`)
-* **Algorithm/Library:** Uses `sentence-transformers`.
-* **Details:** Cleans the transcribed text (removes punctuation, strips filler words like "um", "uh") and uses the `"all-MiniLM-L6-v2"` BERT-based encoder to convert the text into 384-dimensional semantic embeddings.
-
-### C. Intent Classification
-* **Status:** Completed (`core/classifier.py` & `training/`)
-* **Algorithms Used:**
-  1. **Random Forest (Baseline):** A Scikit-Learn `RandomForestClassifier` trained on TF-IDF vectors. This is the current default model (`models/rf_baseline/`). It achieved high accuracy in tests and handles the current command set well.
-  2. **BERT Fine-Tuning:** A training script (`train_bert.py`) has been fully developed to fine-tune the `"bert-base-uncased"` model using Hugging Face `transformers` for much higher accuracy on complex sentences.
-  3. **Keyword Fallback:** A hardcoded rule-based tier that guarantees execution (e.g., matching "open vscode" to a coding session) if the ML models return low confidence.
-* **Details:** Predicts standard intents like `CODING_WORKFLOW`, `STUDY_WORKFLOW`, `ASSIGNMENT_WORKFLOW`, or simple commands like `TAKE_SCREENSHOT` and `OPEN_YOUTUBE`.
-
-### D. Workflow Orchestrator
-* **Status:** Completed (`core/orchestrator.py`, `workflows/`)
-* **Details:** Once the intent is classified, the orchestrator looks up JSON configurations in the `workflows/` directory. For example, `coding_session.json` defines a sequence of steps. The orchestrator iterates through these steps, managing retries, handling critical vs. non-critical step failures, and logging the session state to the database.
-
-### E. Automation Engine
-* **Status:** Completed (`core/automation.py`)
-* **Details:** Executes the physical actions on the user's OS. Supported actions include:
-  * `subprocess` for launching apps (VS Code, Notion, Word) and opening terminals.
-  * `webbrowser` for opening specific URLs (Google, ChatGPT, YouTube).
-  * `pyautogui` for capturing desktop screenshots.
-  * `tkinter` threading for popping up Pomodoro timers and interactive assignment checklists.
-  * File system operations to automatically generate timestamped folders.
-
-### F. Desktop GUI and Database
-* **Status:** Completed (`gui/main_window.py`, `database/db.py`, `main.py`)
-* **Details:** 
-  * A `customtkinter` Graphical User Interface allows the user to click buttons or speak commands directly. A CLI fallback exists if the GUI fails to load.
-  * A local SQLite database (`iawos.db`) actively logs every command (timestamp, raw text, predicted intent, confidence score) and tracks the start and end times of workflow sessions.
+**Processing Pipeline:**
+`Voice / Text Input` → `Whisper ASR (RMS silence gate)` → `NLP (Normalize + Entities + MiniLM-L6-v2 Embeddings)` → `Hybrid Classifier (BERT* → RF + Semantic + Word-Boundary Keywords)` → `Workflow Orchestrator` → `Automation Engine` → `SQLite DB & GUI`
 
 ---
 
-## 3. Work Left to be Completed (TODOs & Future Improvements)
+## 2. Architecture & Completed Modules
 
-While the foundational pipeline is complete, the following areas require future development:
+### A. Automatic Speech Recognition (`core/asr.py`)
+- Offline speech-to-text powered by `faster-whisper` (`int8` CPU quantization, configurable via `whisper_model` in `config.json`, currently `small.en`; benchmarked with `large-v3` at **3.12% WER / 96.88% word accuracy** on 20 synthetic gTTS commands).
+- Includes RMS silence gating (skips Whisper inference on silence to save CPU and prevent hallucinations), multi-threaded CPU tuning, and early-stop support via `threading.Event`.
 
-### A. Full BERT Integration
-* Currently, the system defaults to the Random Forest baseline. The `train_bert.py` script is finished, but we need to collect a larger dataset (2000+ samples recommended) to train the model properly. Once trained, `classifier.py` needs to be updated to load the Hugging Face BERT model instead of the Random Forest `pkl` file as the primary classifier tier.
+### B. NLP & Entity Extraction (`core/nlp.py`)
+- Pre-compiled regex text normalizer (`normalize_text()`) shared by both live inference and training (`training/train_rf.py`, `training/evaluate.py`).
+- Expands contractions, preserves technical tokens (`c++`, `c#`, `main.py`, `.net`), removes hesitation fillers & stutters, strips polite prefixes/suffixes, and corrects real ASR mistakes observed in test logs (`end season` → `end session`, `coding system` → `coding session`, `vs code` → `vscode`, etc.).
+- Extracts structured entities: `apps`, `tasks`, `time`, `query` (for Google searches), and `folder_name` (for folder creation).
+- Encodes normalized commands into unit-normalized 384-dim embeddings using `all-MiniLM-L6-v2` (gracefully degrades if unavailable).
 
-### B. Advanced GUI Features
-* The database currently logs tasks, commands, and sessions, but the GUI lacks a dedicated "Analytics Dashboard" tab for users to review their productivity history, past commands, or time spent in `coding` vs `study` workflows.
+### C. Hybrid Intent Classifier (`core/classifier.py`)
+- Multi-tier strategy supporting `predict(..., return_method=True)`:
+  1. **BERT (auto-detected):** Automatically loads a fine-tuned model from `models/bert_intent_classifier/` when present.
+  2. **Semantic Embedding Classifier (`all-MiniLM-L6-v2` + Logistic Regression & unit-normalized class centroids):** Actively consumes the 384-dim embeddings.
+  3. **Random Forest (`TfidfVectorizer` + 500-tree `RandomForestClassifier`):** Trained inside a leak-free `sklearn.pipeline.Pipeline`.
+  4. **Compiled Word-Boundary Keyword Fallback:** Regex `\b...\b` matching prevents false positives (e.g., `"send"` no longer matches `"end"`). Supports 3 extra system commands (`OPEN_CHROME`, `OPEN_TERMINAL`, `OPEN_DOWNLOADS`).
 
-### C. Enhanced Automation Reliability
-* Currently, `pyautogui` is used for screenshots. Depending on user demand, GUI-based macro recording (simulating mouse clicks and keyboard typing) could be added to the Automation Engine to handle complex, multi-step UI tasks that don't have CLI arguments.
-* Error handling for Windows vs MacOS vs Linux app paths needs to be made more robust (e.g., automatically finding the VS Code executable if it isn't in the global PATH).
+### D. Workflow Orchestrator (`core/orchestrator.py`, `workflows/`)
+- Loads 5 JSON workflows (`coding_session.json`, `study_session.json`, `assignment_session.json`, `break_workflow.json`, `end_session.json`).
+- Owns the SQLite session lifecycle (no duplicate unclosed session rows), computes `duration_seconds`, and routes `END_SESSION` to close active sessions.
+- Forwards extracted entities to single-action commands (`SEARCH_GOOGLE` builds query URLs; `CREATE_FOLDER` sanitizes custom names; `OPEN_CHROME` launches Chrome directly with fallback).
 
-### D. Continuous Active Listening
-* The ASR currently uses a push-to-talk or single-listen mechanism (`asr.listen_and_transcribe(duration=6)`). A major future upgrade is implementing a Wakeword engine (like `Porcupine` or `snowboy`) so the assistant can run silently in the background and wake up only when it hears "Hey IAWOS".
+### E. Automation Engine (`core/automation.py`)
+- Cross-platform executable discovery (`shutil.which` + standard Windows/macOS install directories) for VS Code, Notion, Word, and Chrome.
+- Supports app launch (with accurate existence checks), browser URLs (honoring `config.json` keys), Chrome launch, terminal launch, Pomodoro/focus timers, DB-backed task popup, assignment checklist popup, desktop screenshots (`pyautogui`), and sanitized folder creation.
+
+### F. Desktop GUI & Database (`gui/main_window.py`, `database/db.py`)
+- Dark-themed `customtkinter` GUI with 7 working sidebar views: **Dashboard**, **Workflows**, **Commands**, **Analytics**, **Task List** (full CRUD), **Dataset**, and **Settings** (saves directly to `config.json`).
+- Thread-safe SQLite layer (`iawos.db`) with WAL mode, timeout handling, indexes, and helper functions (`get_today_stats`, `get_recent_commands`, `get_session_summary`, `close_open_sessions`, full task CRUD).
+
+---
+
+## 3. Remaining Future Work
+- **Fine-tuned BERT Training:** Collect 2,000+ diverse commands and run `training/train_bert.py` (GPU/Colab recommended). Once saved to `models/bert_intent_classifier/`, `IntentClassifier` loads it automatically.
+- **Wake-word / Continuous Listening:** Add background wake-word detection (e.g., Porcupine / openWakeWord) for hands-free activation.
+- **Macro Recording:** Optional `pyautogui` UI macro recording for apps without CLI support.

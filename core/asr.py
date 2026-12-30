@@ -1,56 +1,70 @@
 # core/asr.py — Whisper ASR Module
-# Uses faster-whisper with INT8 quantization for efficient CPU inference
-# Falls back gracefully if model download fails
+# Uses faster-whisper with INT8 quantization for efficient CPU inference.
+# Optimizations: RMS silence gating (prevents hallucinations), CPU thread tuning,
+# early stop support for GUI stop button, and graceful fallback on load errors.
 
+import os
 import threading
 
 import numpy as np
 
-# #region agent log
-def _dbg(hypothesis_id, location, message, data=None):
-    import json, time
-    try:
-        with open(r"c:\Users\Immortal\Desktop\Test Project\IAWOS\debug-b7e7f8.log", "a", encoding="utf-8") as _f:
-            _f.write(json.dumps({"sessionId": "b7e7f8", "runId": "pre-fix", "hypothesisId": hypothesis_id, "location": location, "message": message, "data": data or {}, "timestamp": int(time.time() * 1000)}) + "\n")
-    except Exception:
-        pass
-# #endregion
+# Audio energy below this RMS is treated as silence and skips Whisper inference.
+SILENCE_RMS_THRESHOLD = 0.004
 
 
 class ASRModule:
-    def __init__(self, model_size="base", device="cpu", compute_type="int8"):
+    def __init__(
+        self,
+        model_size: str = "small.en",
+        device: str = "cpu",
+        compute_type: str = "int8",
+        cpu_threads: int | None = None,
+        beam_size: int = 5,
+        vad_filter: bool = True,
+        no_speech_threshold: float = 0.6,
+        language: str | None = "en",
+    ):
         """
-        Initialize Whisper ASR.
-        model_size: 'tiny', 'base', 'small', 'medium', 'large'
-        Defaults to 'base' (~140MB) for reliable first-time downloads.
+        Initialize Whisper ASR (offline-first).
+        model_size: 'tiny.en', 'base', 'small.en', 'medium', 'large-v3-turbo', 'large-v3'
         """
         self.model = None
         self.sample_rate = 16000
         self.model_size = model_size
+        self.beam_size = int(beam_size)
+        self.vad_filter = bool(vad_filter)
+        self.no_speech_threshold = float(no_speech_threshold)
+        self.language = language
         self._stop_event = threading.Event()
+        self._cpu_threads = cpu_threads or min(os.cpu_count() or 4, 8)
 
-        print(f"[ASR] Loading Whisper '{model_size}' model...")
+        print(f"[ASR] Loading Whisper '{model_size}' model (threads={self._cpu_threads})...")
         try:
             from faster_whisper import WhisperModel
-            self.model = WhisperModel(
-                model_size,
-                device=device,
-                compute_type=compute_type
-            )
+            try:
+                # Prefer local cache first for instant startup and offline reliability
+                self.model = WhisperModel(
+                    model_size,
+                    device=device,
+                    compute_type=compute_type,
+                    cpu_threads=self._cpu_threads,
+                    local_files_only=True,
+                )
+            except Exception:
+                self.model = WhisperModel(
+                    model_size,
+                    device=device,
+                    compute_type=compute_type,
+                    cpu_threads=self._cpu_threads,
+                )
             print("[ASR] Whisper model loaded successfully.")
-            # #region agent log
-            _dbg("A", "core/asr.py:__init__", "Whisper model loaded", {"model_size": model_size, "device": device, "compute_type": compute_type, "available": True})
-            # #endregion
         except Exception as e:
             print(f"[ASR] Whisper model load failed: {e}")
             print("[ASR] Voice input will be disabled. Use text commands instead.")
             self.model = None
-            # #region agent log
-            _dbg("A", "core/asr.py:__init__", "Whisper model load failed", {"error": str(e), "error_type": type(e).__name__, "available": False})
-            # #endregion
 
     @property
-    def is_available(self):
+    def is_available(self) -> bool:
         return self.model is not None
 
     def request_stop(self):
@@ -61,12 +75,9 @@ class ASRModule:
             sd.stop()
         except Exception:
             pass
-        # #region agent log
-        _dbg("F", "core/asr.py:request_stop", "Stop requested", {"runId": "post-fix"})
-        # #endregion
 
-    def record_audio(self, duration=6):
-        """Record until duration elapses or request_stop() is called."""
+    def record_audio(self, duration: int = 6):
+        """Record 16 kHz mono float32 audio until duration elapses or request_stop() is called."""
         import sounddevice as sd
         print(f"[ASR] Listening (max {duration} seconds, stop anytime)...")
         self._stop_event.clear()
@@ -86,56 +97,67 @@ class ASRModule:
             ):
                 self._stop_event.wait(timeout=duration)
             if not chunks:
-                # #region agent log
-                _dbg("B", "core/asr.py:record_audio", "No audio chunks captured", {"duration": duration, "stopped": self._stop_event.is_set()})
-                # #endregion
                 return None
-            flat = np.concatenate(chunks, axis=0).flatten()
-            # #region agent log
-            rms = float((flat ** 2).mean() ** 0.5) if len(flat) else 0.0
-            _dbg("B", "core/asr.py:record_audio", "Microphone recording finished", {"samples": int(len(flat)), "rms": round(rms, 6), "max_abs": float(abs(flat).max()) if len(flat) else 0.0, "duration": duration, "stopped_early": self._stop_event.is_set(), "seconds": round(len(flat) / self.sample_rate, 3), "runId": "post-fix"})
-            # #endregion
-            return flat
+            return np.concatenate(chunks, axis=0).astype(np.float32, copy=False).flatten()
         except Exception as e:
             print(f"[ASR] Recording failed: {e}")
-            # #region agent log
-            _dbg("B", "core/asr.py:record_audio", "Microphone recording failed", {"error": str(e), "error_type": type(e).__name__})
-            # #endregion
             return None
 
-    def transcribe(self, audio_array):
-        """Convert audio numpy array to text."""
+    @staticmethod
+    def _is_silence(audio_array: np.ndarray, threshold: float = SILENCE_RMS_THRESHOLD) -> bool:
+        if audio_array.size == 0:
+            return True
+        rms = float(np.sqrt(np.mean(np.square(audio_array, dtype=np.float64))))
+        return rms < threshold
+
+    def transcribe(self, audio_array) -> str:
+        """Convert audio numpy array (or file path) to lowercase transcript text."""
         if self.model is None:
             print("[ASR] Model not loaded. Cannot transcribe.")
             return ""
-        if audio_array is None or len(audio_array) == 0:
-            # #region agent log
-            _dbg("C", "core/asr.py:transcribe", "Empty audio array, skip transcribe", {"is_none": audio_array is None})
-            # #endregion
+        if audio_array is None:
             return ""
 
+        if isinstance(audio_array, np.ndarray):
+            if audio_array.size == 0:
+                return ""
+            arr = np.asarray(audio_array, dtype=np.float32)
+            # Ensure mono 1-D waveform
+            if arr.ndim == 2:
+                arr = arr.mean(axis=1)
+            audio_input = arr.flatten()
+            # Skip Whisper inference on pure silence to avoid CPU waste and hallucinations
+            if self._is_silence(audio_input):
+                print("[ASR] Silence detected — skipping transcription.")
+                return ""
+            # Peak normalization for quiet microphone input
+            peak = float(np.max(np.abs(audio_input)))
+            if 0.01 < peak < 0.85:
+                audio_input = audio_input * (0.9 / peak)
+        else:
+            audio_input = audio_array  # File path supported directly by faster-whisper
+
         try:
-            segments, info = self.model.transcribe(
-                audio_array,
-                language="en",
-                beam_size=5,
-                vad_filter=True
+            segments, _ = self.model.transcribe(
+                audio_input,
+                language=self.language,
+                beam_size=self.beam_size,
+                vad_filter=self.vad_filter,
+                no_speech_threshold=self.no_speech_threshold,
+                condition_on_previous_text=False,
             )
-            segs = list(segments)
-            transcript = " ".join([seg.text for seg in segs]).strip().lower()
+            transcript = " ".join(
+                seg.text.strip()
+                for seg in segments
+                if seg.text.strip() and getattr(seg, "no_speech_prob", 0.0) < self.no_speech_threshold
+            ).strip().lower()
             print(f"[ASR] Transcript: '{transcript}'")
-            # #region agent log
-            _dbg("C", "core/asr.py:transcribe", "Transcription result", {"transcript": transcript, "n_segments": len(segs), "language": getattr(info, "language", None), "vad_filter": True})
-            # #endregion
             return transcript
         except Exception as e:
             print(f"[ASR] Transcription failed: {e}")
-            # #region agent log
-            _dbg("C", "core/asr.py:transcribe", "Transcription failed", {"error": str(e), "error_type": type(e).__name__})
-            # #endregion
             return ""
 
-    def listen_and_transcribe(self, duration=6):
+    def listen_and_transcribe(self, duration: int = 6) -> str:
         """Combined: record + transcribe in one call."""
         if not self.is_available:
             print("[ASR] Voice not available.")

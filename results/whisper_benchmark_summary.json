@@ -1,0 +1,60 @@
+[
+  {
+    "model": "small.en",
+    "condition": "normal",
+    "status": "TESTED",
+    "samples": 10,
+    "exact_matches": 9,
+    "exact_match_pct": 90.0,
+    "wer_pct": 9.38,
+    "word_accuracy_pct": 90.62,
+    "cer_pct": 2.22,
+    "avg_time_sec": 2.956
+  },
+  {
+    "model": "small.en",
+    "condition": "noisy",
+    "status": "TESTED",
+    "samples": 10,
+    "exact_matches": 9,
+    "exact_match_pct": 90.0,
+    "wer_pct": 9.38,
+    "word_accuracy_pct": 90.62,
+    "cer_pct": 2.22,
+    "avg_time_sec": 2.302
+  },
+  {
+    "model": "large-v3",
+    "condition": "normal",
+    "status": "TESTED",
+    "samples": 10,
+    "exact_matches": 9,
+    "exact_match_pct": 90.0,
+    "wer_pct": 6.25,
+    "word_accuracy_pct": 93.75,
+    "cer_pct": 1.11,
+    "avg_time_sec": 9.71
+  },
+  {
+    "model": "large-v3",
+    "condition": "noisy",
+    "status": "TESTED",
+    "samples": 10,
+    "exact_matches": 9,
+    "exact_match_pct": 90.0,
+    "wer_pct": 3.12,
+    "word_accuracy_pct": 96.88,
+    "cer_pct": 1.67,
+    "avg_time_sec": 15.559
+  },
+  {
+    "model": "medium",
+    "condition": "normal/noisy",
+    "status": "NOT TESTED (model weights not cached locally / offline environment)"
+  },
+  {
+    "model": "large-v3-turbo",
+    "condition": "normal/noisy",
+    "status": "NOT TESTED (model weights not cached locally / offline environment)"
+  }
+]

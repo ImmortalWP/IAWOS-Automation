@@ -1,0 +1,31 @@
+category,command,expected_intent,predicted_intent,intent_match,confidence,method,status,exec_time_ms,response
+STUDENT,open vs code,OPEN_VSCODE,OPEN_VSCODE,True,0.9,Keyword (disambiguated),PASS,80.21,Opened vscode.
+STUDENT,open calculator,OPEN_CALCULATOR,OPEN_CALCULATOR,True,0.528,BERT+Keyword,PASS,84.7,Opened calculator.
+STUDENT,open notepad,OPEN_NOTEPAD,OPEN_NOTEPAD,True,0.579,BERT+Keyword,PASS,79.91,Opened notepad.
+STUDENT,open study folder,OPEN_STUDY_FOLDER,OPEN_STUDY_FOLDER,True,0.9,Keyword (disambiguated),PASS,80.16,Opened folder: C:\Users\Immortal\AppData\Local\Temp\tmphdr18okb\Study.
+STUDENT,search google for study topic binary trees,STUDENT_SEARCH_TOPIC,SEARCH_GOOGLE,False,0.9,Keyword (disambiguated),PASS,91.94,Searching Google for 'binary trees'.
+STUDENT,open youtube educational videos for calculus,STUDENT_EDU_YOUTUBE,OPEN_YOUTUBE,False,0.9,Keyword (disambiguated),PASS,84.52,Opened https://youtube.com.
+STUDENT,create a study note about neural networks,CREATE_STUDY_NOTE,CREATE_STUDY_NOTE,True,0.9,Keyword (disambiguated),PASS,87.67,Study note saved to C:\Users\Immortal\AppData\Local\Temp\tmphdr18okb\Study\Notes\neural_networks.md.
+STUDENT,read sample_eval.txt,READ_DOCUMENT,UNKNOWN,False,0.0,none,FAIL,249.62,I could not understand 'read sample_eval.txt'. Please try rephrasing your command.
+STUDENT,remind me to review notes in 25 minutes,SET_STUDY_REMINDER,SET_STUDY_REMINDER,True,0.9,Keyword (disambiguated),PASS,114.36,Started timer.
+STUDENT,tell me the current date and time,GET_DATE_TIME,GET_DATE_TIME,True,0.95,Keyword (disambiguated),PASS,95.14,"It is Tuesday, December 29, 2026 at 08:47 AM."
+WEB,open google,OPEN_GOOGLE,OPEN_GOOGLE,True,0.9,Keyword (disambiguated),PASS,88.85,Opened https://google.com.
+WEB,search google for python tutorials,SEARCH_GOOGLE,SEARCH_GOOGLE,True,0.9,Keyword (disambiguated),PASS,100.46,Searching Google for 'python tutorials'.
+WEB,open youtube,OPEN_YOUTUBE,OPEN_YOUTUBE,True,0.9,Keyword (disambiguated),PASS,88.07,Opened https://youtube.com.
+WEB,search youtube for lo fi beats,SEARCH_YOUTUBE,SEARCH_YOUTUBE,True,0.9,Keyword (disambiguated),PASS,102.25,Searching YouTube for 'lo fi beats'.
+WEB,open gmail,OPEN_GMAIL,OPEN_GMAIL,True,0.9,Keyword (disambiguated),PASS,88.88,Opened https://mail.google.com.
+WEB,open chatgpt,OPEN_CHATGPT,OPEN_CHATGPT,True,0.9,Keyword (disambiguated),PASS,95.53,Opened https://chatgpt.com.
+WEB,open github,OPEN_WEBSITE,UNKNOWN,False,0.0,none,FAIL,279.71,I could not understand 'open github'. Please try rephrasing your command.
+WEB,search the web for renewable energy,WEB_SEARCH_INFO,WEB_SEARCH_INFO,True,0.817,Semantic,PASS,234.17,Searching Google for 'renewable energy'.
+WEB,open url https://example.com,OPEN_URL,OPEN_URL,True,0.9,Keyword (disambiguated),PASS,93.74,Opened https://example.com.
+WEB,search and summarize bert nlp,SEARCH_AND_SUMMARIZE,SEARCH_AND_SUMMARIZE,True,0.52,BERT+Keyword,PASS,242.93,Summary for 'bert nlp' (via Playwright): 1. BERT Overview: BERT is a transformer model for NLP tasks.
+DESKTOP,open chrome,OPEN_APP,OPEN_CHROME,False,0.9,Keyword (disambiguated),PASS,81.66,Opened Google Chrome at https://google.com.
+DESKTOP,close notepad,CLOSE_APP,OPEN_NOTEPAD,False,0.557,BERT+Keyword,PASS,86.45,Opened notepad.
+DESKTOP,open file explorer,OPEN_FILE_EXPLORER,OPEN_FILE_EXPLORER,True,0.9,Keyword (disambiguated),PASS,68.62,Opened File Explorer.
+DESKTOP,create folder lab_demo,CREATE_FOLDER,CREATE_FOLDER,True,0.9,Keyword (disambiguated),PASS,91.83,Created folder 'lab_demo' at C:\Users\Immortal\AppData\Local\Temp\tmphdr18okb\lab_demo.
+DESKTOP,create text file notes.txt,CREATE_TEXT_FILE,CREATE_TEXT_FILE,True,0.9,Keyword (disambiguated),PASS,116.07,Created text file: C:\Users\Immortal\AppData\Local\Temp\tmphdr18okb\notes.txt.
+DESKTOP,take a screenshot,TAKE_SCREENSHOT,TAKE_SCREENSHOT,True,0.9,Keyword (disambiguated),PASS,96.03,Screenshot saved to C:\Users\Immortal\Desktop\screenshot_20261229_084748.png.
+DESKTOP,increase volume,ADJUST_VOLUME,ADJUST_VOLUME,True,0.9,Keyword (disambiguated),PASS,86.61,Adjusted volume.
+DESKTOP,lock the computer,LOCK_COMPUTER,LOCK_COMPUTER,True,0.555,BERT+Keyword,PASS,89.12,Computer locked.
+DESKTOP,open file sample_eval.txt,OPEN_FILE_OR_DIR,OPEN_FILE_OR_DIR,True,0.608,Semantic,PASS,271.7,Opened C:\Users\Immortal\AppData\Local\Temp\tmphdr18okb\Study\sample_eval.txt.
+DESKTOP,scroll down,GUI_AUTOMATION,GUI_AUTOMATION,True,0.9,Keyword (disambiguated),PASS,78.15,Scrolled down.

@@ -5,37 +5,37 @@
     {
       "id": 1,
       "action": "open_browser_url",
-      "params": { "url": "https://classroom.google.com" },
+      "params": { "url_config_key": "lms_url", "url": "https://classroom.google.com" },
       "critical": false,
-      "description": "Open Learning Management System"
+      "description": "Open Learning Management System (Google Classroom)"
     },
     {
       "id": 2,
-      "action": "open_application",
-      "params": { "app": "notion" },
+      "action": "open_browser_url",
+      "params": { "url_config_key": "scholar_url", "url": "https://scholar.google.com" },
       "critical": false,
-      "description": "Open Notes Application"
+      "description": "Open Google Scholar for study references"
     },
     {
       "id": 3,
+      "action": "open_application",
+      "params": { "app": "notion" },
+      "critical": false,
+      "description": "Open Notes Application (Notion desktop or web)"
+    },
+    {
+      "id": 4,
       "action": "start_timer",
       "params": { "duration_seconds": 1500, "label": "Study Session" },
       "critical": false,
       "description": "Start 25-min Pomodoro Timer"
     },
     {
-      "id": 4,
+      "id": 5,
       "action": "load_tasks",
       "params": {},
       "critical": false,
       "description": "Load Today's Task List"
-    },
-    {
-      "id": 5,
-      "action": "log_session",
-      "params": { "workflow_type": "STUDY_WORKFLOW" },
-      "critical": true,
-      "description": "Log session start to database"
     }
   ]
 }

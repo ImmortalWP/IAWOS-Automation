@@ -1,28 +1,54 @@
-IAWOS -- Random Forest Classifier Evaluation
-==================================================
+IAWOS -- Leak-Free Classifier Evaluation (5-Fold Stratified CV)
+============================================================
 
 Dataset: 200 samples, 10 classes
-Cross-Validation: 5-fold
+Preprocessing: core.nlp.normalize_text
 
-Accuracy:   0.8850 (+/- 0.0515)
-F1 (macro): 0.8835 (+/- 0.0512)
-Precision:  0.9137 (+/- 0.0383)
-Recall:     0.8850 (+/- 0.0515)
+Random Forest (TF-IDF Pipeline):
+  Accuracy:   0.8750 (+/- 0.0316)
+  F1 (macro): 0.8747 (+/- 0.0311)
+  Precision:  0.9023 (+/- 0.0358)
+  Recall:     0.8750 (+/- 0.0316)
 
-Per-Class Report:
+Semantic (all-MiniLM-L6-v2 + LogisticRegression):
+  Accuracy:   0.9900 (+/- 0.0122)
+  F1 (macro): 0.9898 (+/- 0.0124)
+  Precision:  0.9920 (+/- 0.0098)
+  Recall:     0.9900 (+/- 0.0122)
+
+Best Model Per-Class Report (Semantic (all-MiniLM-L6-v2 + LogReg)):
                      precision    recall  f1-score   support
 
-ASSIGNMENT_WORKFLOW       0.89      0.85      0.87        20
-     BREAK_WORKFLOW       0.83      0.75      0.79        20
-    CODING_WORKFLOW       0.78      0.90      0.84        20
+ASSIGNMENT_WORKFLOW       1.00      1.00      1.00        20
+     BREAK_WORKFLOW       0.95      1.00      0.98        20
+    CODING_WORKFLOW       1.00      1.00      1.00        20
       CREATE_FOLDER       1.00      1.00      1.00        20
-        END_SESSION       0.61      0.85      0.71        20
-       OPEN_CHATGPT       0.95      0.95      0.95        20
-       OPEN_YOUTUBE       1.00      0.85      0.92        20
-      SEARCH_GOOGLE       0.95      0.95      0.95        20
-     STUDY_WORKFLOW       1.00      0.80      0.89        20
-    TAKE_SCREENSHOT       1.00      0.95      0.97        20
+        END_SESSION       0.95      0.95      0.95        20
+       OPEN_CHATGPT       1.00      1.00      1.00        20
+       OPEN_YOUTUBE       1.00      1.00      1.00        20
+      SEARCH_GOOGLE       1.00      1.00      1.00        20
+     STUDY_WORKFLOW       1.00      0.95      0.97        20
+    TAKE_SCREENSHOT       1.00      1.00      1.00        20
 
-           accuracy                           0.89       200
-          macro avg       0.90      0.89      0.89       200
-       weighted avg       0.90      0.89      0.89       200
+           accuracy                           0.99       200
+          macro avg       0.99      0.99      0.99       200
+       weighted avg       0.99      0.99      0.99       200
+
+
+Random Forest Per-Class Report:
+                     precision    recall  f1-score   support
+
+ASSIGNMENT_WORKFLOW       0.89      0.80      0.84        20
+     BREAK_WORKFLOW       0.75      0.75      0.75        20
+    CODING_WORKFLOW       0.76      0.80      0.78        20
+      CREATE_FOLDER       1.00      1.00      1.00        20
+        END_SESSION       0.63      0.85      0.72        20
+       OPEN_CHATGPT       0.95      1.00      0.98        20
+       OPEN_YOUTUBE       0.94      0.85      0.89        20
+      SEARCH_GOOGLE       1.00      0.95      0.97        20
+     STUDY_WORKFLOW       1.00      0.80      0.89        20
+    TAKE_SCREENSHOT       0.95      0.95      0.95        20
+
+           accuracy                           0.88       200
+          macro avg       0.89      0.88      0.88       200
+       weighted avg       0.89      0.88      0.88       200

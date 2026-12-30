@@ -19,7 +19,7 @@
     {
       "id": 3,
       "action": "open_browser_url",
-      "params": { "url": "https://scholar.google.com" },
+      "params": { "url_config_key": "scholar_url", "url": "https://scholar.google.com" },
       "critical": false,
       "description": "Open research references"
     },
@@ -29,13 +29,6 @@
       "params": { "checklist_config_key": "assignment_checklist" },
       "critical": false,
       "description": "Display assignment checklist"
-    },
-    {
-      "id": 5,
-      "action": "log_session",
-      "params": { "workflow_type": "ASSIGNMENT_WORKFLOW" },
-      "critical": true,
-      "description": "Log session start to database"
     }
   ]
 }

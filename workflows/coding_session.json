@@ -19,7 +19,7 @@
     {
       "id": 3,
       "action": "open_browser_url",
-      "params": { "url": "https://docs.python.org" },
+      "params": { "url_config_key": "docs_url", "url": "https://docs.python.org/3/" },
       "critical": false,
       "description": "Open documentation"
     },
@@ -29,13 +29,6 @@
       "params": { "duration_seconds": 3600, "label": "Coding Session" },
       "critical": false,
       "description": "Start 60-min focus timer"
-    },
-    {
-      "id": 5,
-      "action": "log_session",
-      "params": { "workflow_type": "CODING_WORKFLOW" },
-      "critical": true,
-      "description": "Log session start to database"
     }
   ]
 }

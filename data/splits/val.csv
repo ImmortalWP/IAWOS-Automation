@@ -1,0 +1,205 @@
+text,normalized,intent,workflow_category,entities_json,source
+open powerpoint slides,open powerpoint slides,OPEN_APP,DESKTOP,"{""app"": ""powerpoint""}",curated_v2
+lock the computer,lock the computer,LOCK_COMPUTER,DESKTOP,{},curated_v2
+find textbook notes on automata theory,find textbook notes on automata theory,STUDENT_SEARCH_TOPIC,STUDENT,"{""query"": ""automata theory""}",curated_v2
+run windows notepad,run windows notepad,OPEN_NOTEPAD,STUDENT,"{""app"": ""notepad""}",curated_v2
+watch youtube lecture on database indexing,watch youtube lecture on database indexing,STUDENT_EDU_YOUTUBE,STUDENT,"{""query"": ""database indexing lecture""}",curated_v2
+search youtube for lo fi beats,search youtube for lo fi beats,SEARCH_YOUTUBE,WEB,"{""query"": ""lo fi beats""}",curated_v2
+research topic logistic regression math,research topic logistic regression math,STUDENT_SEARCH_TOPIC,STUDENT,"{""query"": ""logistic regression math""}",curated_v2
+i need notepad open,i need notepad open,OPEN_NOTEPAD,STUDENT,"{""app"": ""notepad""}",curated_v2
+create folder for my code,create folder for my code,CREATE_FOLDER,DESKTOP,"{""folder_name"": ""code""}",curated_v2
+run break routine,run break routine,BREAK_WORKFLOW,MACRO,{},curated_v2
+search and digest results for federated learning,search and digest results for federated learning,SEARCH_AND_SUMMARIZE,WEB,"{""query"": ""federated learning""}",curated_v2
+click the mouse,click the mouse,GUI_AUTOMATION,DESKTOP,"{""gui_action"": ""click""}",curated_v2
+launch my dev workspace,launch my dev workspace,CODING_WORKFLOW,MACRO,{},curated_v2
+start my study dashboard,start my study dashboard,STUDY_WORKFLOW,MACRO,{},curated_v2
+record a study note saying review backpropagation,record a study note saying review backpropagation,CREATE_STUDY_NOTE,STUDENT,"{""note_text"": ""review backpropagation""}",curated_v2
+enable study environment,enable study environment,STUDY_WORKFLOW,MACRO,{},curated_v2
+go to google.com,go to google.com,OPEN_GOOGLE,WEB,"{""url"": ""https://google.com""}",curated_v2
+need to stretch take a break,need to stretch take a break,BREAK_WORKFLOW,MACRO,{},curated_v2
+put me in coding mode,put me in coding mode,CODING_WORKFLOW,MACRO,{},curated_v2
+bring up command prompt,bring up command prompt,OPEN_APP,DESKTOP,"{""app"": ""cmd""}",curated_v2
+save a study note remembering chapter 4 formulas,save a study note remembering chapter 4 formulas,CREATE_STUDY_NOTE,STUDENT,"{""note_text"": ""chapter 4 formulas""}",curated_v2
+find on google,find on google,SEARCH_GOOGLE,WEB,{},seed_original
+do you know what time it is,do what time it is,GET_DATE_TIME,STUDENT,{},curated_v2
+begin homework routine,begin homework routine,ASSIGNMENT_WORKFLOW,MACRO,"{""tasks"": [""homework""]}",curated_v2
+find on google django rest framework,find on google django rest framework,SEARCH_GOOGLE,WEB,"{""query"": ""django rest framework""}",curated_v2
+chat with ai,chat with ai,OPEN_CHATGPT,WEB,{},seed_original
+find youtube video about robotics demo,find youtube video about robotics demo,SEARCH_YOUTUBE,WEB,"{""query"": ""robotics demo""}",curated_v2
+open development environment,open development environment,CODING_WORKFLOW,MACRO,{},seed_original
+shut down excel,shut down excel,CLOSE_APP,DESKTOP,"{""app"": ""excel""}",curated_v2
+exit command prompt,exit command prompt,CLOSE_APP,DESKTOP,"{""app"": ""cmd""}",curated_v2
+go to www.python.org,go to www.python.org,OPEN_URL,WEB,"{""url"": ""https://www.python.org""}",curated_v2
+search youtube for stand up comedy,search youtube for stand up comedy,SEARCH_YOUTUBE,WEB,"{""query"": ""stand up comedy""}",curated_v2
+store a study note on transformers,store a study note on transformers,CREATE_STUDY_NOTE,STUDENT,"{""note_text"": ""transformers""}",curated_v2
+work on my assignment,work on my assignment,ASSIGNMENT_WORKFLOW,MACRO,{},seed_original
+launch sublime text,launch sublime text,OPEN_APP,DESKTOP,"{""app"": ""sublime""}",curated_v2
+open homework tools,open homework tools,ASSIGNMENT_WORKFLOW,MACRO,{},seed_original
+open calculator program,open calculator program,OPEN_CALCULATOR,STUDENT,"{""app"": ""calculator""}",curated_v2
+clock out my session,clock out my session,END_SESSION,MACRO,{},curated_v2
+search web and provide bullet summary of vector databases,search web and provide bullet summary of vector databases,SEARCH_AND_SUMMARIZE,WEB,"{""query"": ""vector databases""}",curated_v2
+look up online how solar panels work,look up online how solar panels work,WEB_SEARCH_INFO,WEB,"{""query"": ""how solar panels work""}",curated_v2
+start the calc utility,start the calc utility,OPEN_CALCULATOR,STUDENT,"{""app"": ""calculator""}",curated_v2
+google world cup schedule,google world cup schedule,SEARCH_GOOGLE,WEB,"{""query"": ""world cup schedule""}",curated_v2
+let me browse youtube,let me browse youtube,OPEN_YOUTUBE,WEB,{},curated_v2
+find info online about electric planes,find info online about electric planes,WEB_SEARCH_INFO,WEB,"{""query"": ""electric planes""}",curated_v2
+start ai chatbot,start ai chatbot,OPEN_CHATGPT,WEB,{},curated_v2
+go to google,go to google,SEARCH_GOOGLE,WEB,{},seed_original
+lock workstation,lock workstation,LOCK_COMPUTER,DESKTOP,{},curated_v2
+write a new text file test.txt,write a new text file test.txt,CREATE_TEXT_FILE,DESKTOP,"{""file_name"": ""test.txt""}",curated_v2
+lets write some code,let us write some code,CODING_WORKFLOW,MACRO,{},seed_original
+open google,open google,SEARCH_GOOGLE,WEB,{},seed_original
+load the pdf handbook.pdf,load the pdf handbook.pdf,READ_DOCUMENT,STUDENT,"{""file_name"": ""handbook.pdf""}",curated_v2
+open file test_notes.txt,open file test_notes.txt,OPEN_FILE_OR_DIR,DESKTOP,"{""target_path"": ""test_notes.txt""}",curated_v2
+make a study note for physics chapter 2,make a study note for physics chapter 2,CREATE_STUDY_NOTE,STUDENT,"{""note_text"": ""physics chapter 2""}",curated_v2
+pull up windows explorer,pull up windows explorer,OPEN_FILE_EXPLORER,DESKTOP,{},curated_v2
+boot up calculator,boot up calculator,OPEN_CALCULATOR,STUDENT,"{""app"": ""calculator""}",curated_v2
+create study note machine learning definitions,create study note machine learning definitions,CREATE_STUDY_NOTE,STUDENT,"{""note_text"": ""machine learning definitions""}",curated_v2
+turn on study mode please,turn on study mode,STUDY_WORKFLOW,MACRO,{},curated_v2
+open installed app chrome,open installed app chrome,OPEN_APP,DESKTOP,"{""app"": ""chrome""}",curated_v2
+set audio to max,set audio to max,ADJUST_VOLUME,DESKTOP,"{""volume_action"": ""set"", ""volume_level"": 100}",curated_v2
+translate hello to spanish,translate hello to spanish,UNKNOWN,UNKNOWN,{},curated_v2
+set up directory homework,set up directory homework,CREATE_FOLDER,DESKTOP,"{""folder_name"": ""homework""}",curated_v2
+play some random board game,play some random board game,UNKNOWN,UNKNOWN,{},curated_v2
+open the youtube website,open the youtube website,OPEN_YOUTUBE,WEB,{},curated_v2
+search for topic binary trees on google,search for topic binary trees on google,STUDENT_SEARCH_TOPIC,STUDENT,"{""query"": ""binary trees""}",curated_v2
+research transformer architecture on google,research transformer architecture on google,STUDENT_SEARCH_TOPIC,STUDENT,"{""query"": ""transformer architecture""}",curated_v2
+open my email,open my email,OPEN_GMAIL,WEB,{},curated_v2
+make folder on desktop called demo,make folder on desktop called demo,CREATE_FOLDER,DESKTOP,"{""folder_name"": ""demo""}",curated_v2
+record screenshot,record screenshot,TAKE_SCREENSHOT,DESKTOP,{},curated_v2
+initiate assignment workspace,initiate assignment workspace,ASSIGNMENT_WORKFLOW,MACRO,{},curated_v2
+lock windows,lock windows,LOCK_COMPUTER,DESKTOP,{},curated_v2
+play educational video on neural networks,play educational video on neural networks,STUDENT_EDU_YOUTUBE,STUDENT,"{""query"": ""neural networks explained""}",curated_v2
+turn up the volume,turn up the volume,ADJUST_VOLUME,DESKTOP,"{""volume_action"": ""up""}",curated_v2
+terminate edge browser,terminate edge browser,CLOSE_APP,DESKTOP,"{""app"": ""edge""}",curated_v2
+show downloads,show downloads,OPEN_FILE_EXPLORER,DESKTOP,"{""target_path"": ""downloads""}",curated_v2
+volume lower,volume lower,ADJUST_VOLUME,DESKTOP,"{""volume_action"": ""down""}",curated_v2
+run the calculator,run the calculator,OPEN_CALCULATOR,STUDENT,"{""app"": ""calculator""}",curated_v2
+launch https://vercel.com,launch https vercel.com,OPEN_URL,WEB,"{""url"": ""https://vercel.com""}",curated_v2
+find information online about 5g towers,find information online about 5g towers,WEB_SEARCH_INFO,WEB,"{""query"": ""5g towers""}",curated_v2
+youtube please,youtube,OPEN_YOUTUBE,WEB,{},seed_original
+load calculator,load calculator,OPEN_CALCULATOR,STUDENT,"{""app"": ""calculator""}",curated_v2
+open and read assignment.pdf,open and read assignment.pdf,READ_DOCUMENT,STUDENT,"{""file_name"": ""assignment.pdf""}",curated_v2
+set timer for 60 minutes study session,set timer for 60 minutes study session,SET_STUDY_REMINDER,STUDENT,"{""duration_seconds"": 3600}",curated_v2
+open my academic folder,open my academic folder,OPEN_STUDY_FOLDER,STUDENT,"{""folder_name"": ""study""}",curated_v2
+activate assignment mode,activate assignment mode,ASSIGNMENT_WORKFLOW,MACRO,{},curated_v2
+visit discord web,visit discord web,OPEN_WEBSITE,WEB,"{""website"": ""discord""}",curated_v2
+create empty folder temp,create empty folder temp,CREATE_FOLDER,DESKTOP,"{""folder_name"": ""temp""}",curated_v2
+thank you very much goodbye,thank you very much goodbye,UNKNOWN,UNKNOWN,{},curated_v2
+open openai chat,open openai chat,OPEN_CHATGPT,WEB,{},seed_original
+take me to vs code,take me to vscode,OPEN_VSCODE,STUDENT,"{""app"": ""vscode""}",curated_v2
+capture display,capture display,TAKE_SCREENSHOT,DESKTOP,{},seed_original
+go check email,go check email,OPEN_GMAIL,WEB,{},curated_v2
+open google page,open google page,OPEN_GOOGLE,WEB,{},curated_v2
+view directory training/results,view directory training results,OPEN_FILE_OR_DIR,DESKTOP,"{""target_path"": ""training/results""}",curated_v2
+go to leetcode,go to leetcode,OPEN_WEBSITE,WEB,"{""website"": ""leetcode""}",curated_v2
+remind me to study in 30 minutes,remind me to study in 30 minutes,SET_STUDY_REMINDER,STUDENT,"{""duration_seconds"": 1800, ""reminder_text"": ""study""}",curated_v2
+browse search results and summarize microservices,browse search results and summarize microservices,SEARCH_AND_SUMMARIZE,WEB,"{""query"": ""microservices""}",curated_v2
+execute vs code,execute vscode,OPEN_VSCODE,STUDENT,"{""app"": ""vscode""}",curated_v2
+browse the web for bitcoin price,browse the web for bitcoin price,WEB_SEARCH_INFO,WEB,"{""query"": ""bitcoin price""}",curated_v2
+start paint,start paint,OPEN_APP,DESKTOP,"{""app"": ""paint""}",curated_v2
+get my programming tools ready,get my programming tools ready,CODING_WORKFLOW,MACRO,{},curated_v2
+start my study routine,start my study routine,STUDY_WORKFLOW,MACRO,{},seed_original
+create a reminder for 5 minutes,create a reminder for 5 minutes,SET_STUDY_REMINDER,STUDENT,"{""duration_seconds"": 300}",curated_v2
+look up football highlights on youtube,look up football highlights on youtube,SEARCH_YOUTUBE,WEB,"{""query"": ""football highlights""}",curated_v2
+open youtube for python programming course,open youtube for python programming course,STUDENT_EDU_YOUTUBE,STUDENT,"{""query"": ""python programming course""}",curated_v2
+search google and summarize machine learning basics,search google and summarize machine learning basics,SEARCH_AND_SUMMARIZE,WEB,"{""query"": ""machine learning basics""}",curated_v2
+hello how are you doing today,hello how are you doing today,UNKNOWN,UNKNOWN,{},curated_v2
+launch microsoft word,launch word,OPEN_APP,DESKTOP,"{""app"": ""word""}",curated_v2
+maximize window,maximize window,GUI_AUTOMATION,DESKTOP,"{""gui_action"": ""hotkey"", ""keys"": [""win"", ""up""]}",curated_v2
+open user documents,open user documents,OPEN_FILE_EXPLORER,DESKTOP,"{""target_path"": ""documents""}",curated_v2
+exit microsoft edge,exit microsoft edge,CLOSE_APP,DESKTOP,"{""app"": ""edge""}",curated_v2
+can you lock my computer,lock my computer,LOCK_COMPUTER,DESKTOP,{},curated_v2
+go to youtube website,go to youtube website,OPEN_YOUTUBE,WEB,{},seed_original
+show desktop,show desktop,GUI_AUTOMATION,DESKTOP,"{""gui_action"": ""hotkey"", ""keys"": [""win"", ""d""]}",curated_v2
+google search python asyncio,google search python asyncio,SEARCH_GOOGLE,WEB,"{""query"": ""python asyncio""}",curated_v2
+say the current time,say the current time,GET_DATE_TIME,STUDENT,{},curated_v2
+time for a break,time for a break,BREAK_WORKFLOW,MACRO,{},seed_original
+go to figma,go to figma,OPEN_WEBSITE,WEB,"{""website"": ""figma""}",curated_v2
+visit mdn web docs,visit mdn web docs,OPEN_WEBSITE,WEB,"{""website"": ""mdn""}",curated_v2
+screenshot please,screenshot,TAKE_SCREENSHOT,DESKTOP,{},seed_original
+internet search for earthquake safety tips,internet search for earthquake safety tips,WEB_SEARCH_INFO,WEB,"{""query"": ""earthquake safety tips""}",curated_v2
+take me to gpt,take me to gpt,OPEN_CHATGPT,WEB,{},curated_v2
+create a plain text file,create a plain text file,CREATE_TEXT_FILE,DESKTOP,{},curated_v2
+open the dbms study folder,open the dbms study folder,OPEN_STUDY_FOLDER,STUDENT,"{""folder_name"": ""dbms""}",curated_v2
+open directory projects/iawos,open directory projects iawos,OPEN_FILE_OR_DIR,DESKTOP,"{""target_path"": ""projects/iawos""}",curated_v2
+set up a new folder lab work,set up a new folder lab work,CREATE_FOLDER,DESKTOP,"{""folder_name"": ""lab work""}",curated_v2
+boot up notepad,boot up notepad,OPEN_NOTEPAD,STUDENT,"{""app"": ""notepad""}",curated_v2
+turn audio up please,turn audio up,ADJUST_VOLUME,DESKTOP,"{""volume_action"": ""up""}",curated_v2
+visit https://matplotlib.org,visit https matplotlib.org,OPEN_URL,WEB,"{""url"": ""https://matplotlib.org""}",curated_v2
+start youtube in browser,start youtube in browser,OPEN_YOUTUBE,WEB,{},curated_v2
+get vs code running,get vscode running,OPEN_VSCODE,STUDENT,"{""app"": ""vscode""}",curated_v2
+fire up visual studio code,fire up vscode,OPEN_VSCODE,STUDENT,"{""app"": ""vscode""}",curated_v2
+exit notion,exit notion,CLOSE_APP,DESKTOP,"{""app"": ""notion""}",curated_v2
+whats today's date,whats today date,GET_DATE_TIME,STUDENT,{},curated_v2
+open textbook and slides folder,open textbook and slides folder,OPEN_STUDY_FOLDER,STUDENT,"{""folder_name"": ""study""}",curated_v2
+bring up chatgpt,bring up chatgpt,OPEN_CHATGPT,WEB,{},curated_v2
+set a study reminder,set a study reminder,SET_STUDY_REMINDER,STUDENT,{},curated_v2
+look up topic cryptographic hashing,look up topic cryptographic hashing,STUDENT_SEARCH_TOPIC,STUDENT,"{""query"": ""cryptographic hashing""}",curated_v2
+pause and relax,pause and relax,BREAK_WORKFLOW,MACRO,{},curated_v2
+order a coffee from starbucks,order a coffee from starbucks,UNKNOWN,UNKNOWN,{},curated_v2
+open study folder,open study folder,OPEN_STUDY_FOLDER,STUDENT,"{""folder_name"": ""study""}",curated_v2
+pop open gmail,pop open gmail,OPEN_GMAIL,WEB,{},curated_v2
+visit https://huggingface.co,visit https huggingface.co,OPEN_URL,WEB,"{""url"": ""https://huggingface.co""}",curated_v2
+open blank notepad,open blank notepad,OPEN_NOTEPAD,STUDENT,"{""app"": ""notepad""}",curated_v2
+shoot my screen,shoot my screen,TAKE_SCREENSHOT,DESKTOP,{},curated_v2
+please begin study workflow,begin study workflow,STUDY_WORKFLOW,MACRO,{},curated_v2
+close all tools,close all tools,END_SESSION,MACRO,{},seed_original
+call it a day,call it a day,END_SESSION,MACRO,{},curated_v2
+how tall is the eiffel tower,how tall is the eiffel tower,UNKNOWN,UNKNOWN,{},curated_v2
+create a blank text document,create a blank text document,CREATE_TEXT_FILE,DESKTOP,{},curated_v2
+run file explorer,run file explorer,OPEN_FILE_EXPLORER,DESKTOP,{},curated_v2
+show me my lecture slides folder,show me my lecture slides folder,OPEN_STUDY_FOLDER,STUDENT,"{""folder_name"": ""lecture slides""}",curated_v2
+open google homepage,open google homepage,OPEN_GOOGLE,WEB,{},curated_v2
+lets do the assignment,let us do the assignment,ASSIGNMENT_WORKFLOW,MACRO,{},seed_original
+open gmail website,open gmail website,OPEN_GMAIL,WEB,{},curated_v2
+decrease speaker volume,decrease speaker volume,ADJUST_VOLUME,DESKTOP,"{""volume_action"": ""down""}",curated_v2
+open up google,open up google,OPEN_GOOGLE,WEB,{},curated_v2
+take screen capture,take screen capture,TAKE_SCREENSHOT,DESKTOP,{},seed_original
+close my active session,close my active session,END_SESSION,MACRO,{},curated_v2
+activate study mode,activate study mode,STUDY_WORKFLOW,MACRO,{},seed_original
+open the file readme.md,open the file readme.md,OPEN_FILE_OR_DIR,DESKTOP,"{""target_path"": ""readme.md""}",curated_v2
+that is enough work for today,that is enough work for today,END_SESSION,MACRO,{},curated_v2
+give me five minutes to rest,give me five minutes to rest,BREAK_WORKFLOW,MACRO,"{""duration_seconds"": 300}",curated_v2
+activate lock screen,activate lock screen,LOCK_COMPUTER,DESKTOP,{},curated_v2
+make text file report.txt,make text file report.txt,CREATE_TEXT_FILE,DESKTOP,"{""file_name"": ""report.txt""}",curated_v2
+open learning tools,open learning tools,STUDY_WORKFLOW,MACRO,{},seed_original
+remind me in 1 hour to submit assignment,remind me in 1 hour to submit assignment,SET_STUDY_REMINDER,STUDENT,"{""duration_seconds"": 3600, ""reminder_text"": ""submit assignment""}",curated_v2
+tell me what time it is now,tell me what time it is now,GET_DATE_TIME,STUDENT,{},curated_v2
+search and summarize python asyncio,search and summarize python asyncio,SEARCH_AND_SUMMARIZE,WEB,"{""query"": ""python asyncio""}",curated_v2
+open https://www.kaggle.com,open https www.kaggle.com,OPEN_URL,WEB,"{""url"": ""https://www.kaggle.com""}",curated_v2
+tell me what day of the week it is,tell me what day of the week it is,GET_DATE_TIME,STUDENT,{},curated_v2
+take a screenshot,take a screenshot,TAKE_SCREENSHOT,DESKTOP,{},seed_original
+complete and close session,complete and close session,END_SESSION,MACRO,{},curated_v2
+launch ai assistant chatgpt,launch ai assistant chatgpt,OPEN_CHATGPT,WEB,{},curated_v2
+set up coding environment,set up coding environment,CODING_WORKFLOW,MACRO,{},seed_original
+minimize window,minimize window,GUI_AUTOMATION,DESKTOP,"{""gui_action"": ""hotkey"", ""keys"": [""win"", ""down""]}",curated_v2
+launch file script.bat,launch file script.bat,OPEN_FILE_OR_DIR,DESKTOP,"{""target_path"": ""script.bat""}",curated_v2
+open pictures folder,open pictures folder,OPEN_FILE_EXPLORER,DESKTOP,"{""target_path"": ""pictures""}",curated_v2
+show pdf document exam_schedule.pdf,show pdf document exam_schedule.pdf,READ_DOCUMENT,STUDENT,"{""file_name"": ""exam_schedule.pdf""}",curated_v2
+pop open notepad,pop open notepad,OPEN_NOTEPAD,STUDENT,"{""app"": ""notepad""}",curated_v2
+open document report.pdf,open document report.pdf,READ_DOCUMENT,STUDENT,"{""file_name"": ""report.pdf""}",curated_v2
+display the pdf file overview.pdf,display the pdf file overview.pdf,READ_DOCUMENT,STUDENT,"{""file_name"": ""overview.pdf""}",curated_v2
+time for assignment,time for assignment,ASSIGNMENT_WORKFLOW,MACRO,{},seed_original
+type my name is iawos,type my name is iawos,GUI_AUTOMATION,DESKTOP,"{""gui_action"": ""type_text"", ""text"": ""my name is iawos""}",curated_v2
+pause session and relax,pause session and relax,BREAK_WORKFLOW,MACRO,{},curated_v2
+watch khan academy style videos on youtube,watch khan academy style videos on youtube,STUDENT_EDU_YOUTUBE,STUDENT,"{""query"": ""khan academy""}",curated_v2
+make folder named test,make folder named test,CREATE_FOLDER,DESKTOP,"{""folder_name"": ""test""}",curated_v2
+we are done for tonight,we are done for tonight,END_SESSION,MACRO,{},curated_v2
+go to google classroom,go to google classroom,OPEN_WEBSITE,WEB,"{""website"": ""classroom""}",curated_v2
+tell me today's full date,tell me today full date,GET_DATE_TIME,STUDENT,{},curated_v2
+i need to do my assignment,do my assignment,ASSIGNMENT_WORKFLOW,MACRO,{},seed_original
+google javascript closures,google javascript closures,SEARCH_GOOGLE,WEB,"{""query"": ""javascript closures""}",curated_v2
+search on google for best laptop 2026,search on google for best laptop 2026,SEARCH_GOOGLE,WEB,"{""query"": ""best laptop 2026""}",curated_v2
+create empty txt file,create empty txt file,CREATE_TEXT_FILE,DESKTOP,{},curated_v2
+open image screenshot.png,open image screenshot.png,OPEN_FILE_OR_DIR,DESKTOP,"{""target_path"": ""screenshot.png""}",curated_v2
+prepare everything for coding,prepare everything for coding,CODING_WORKFLOW,MACRO,{},curated_v2
+search youtube for educational course on algorithms,search youtube for educational course on algorithms,STUDENT_EDU_YOUTUBE,STUDENT,"{""query"": ""algorithms course""}",curated_v2
+create folder downloads backup,create folder downloads backup,CREATE_FOLDER,DESKTOP,"{""folder_name"": ""downloads backup""}",curated_v2
+look up definition of polymorphism in java,look up definition of polymorphism in java,STUDENT_SEARCH_TOPIC,STUDENT,"{""query"": ""polymorphism in java""}",curated_v2
+create a study note,create a study note,CREATE_STUDY_NOTE,STUDENT,"{""note_text"": """"}",curated_v2
+head to youtube,head to youtube,OPEN_YOUTUBE,WEB,{},seed_original
+youtube search chess endgame video,youtube search chess endgame video,SEARCH_YOUTUBE,WEB,"{""query"": ""chess endgame""}",curated_v2
+take me to gmail,take me to gmail,OPEN_GMAIL,WEB,{},curated_v2
+let us take a breather,let us take a breather,BREAK_WORKFLOW,MACRO,{},curated_v2
+open wikipedia,open wikipedia,OPEN_WEBSITE,WEB,"{""website"": ""wikipedia""}",curated_v2
